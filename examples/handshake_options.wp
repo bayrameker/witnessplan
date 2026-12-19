@@ -1,0 +1,9 @@
+read connected 1
+read first_page_seen 1
+read final_page_seen 2
+read change_seen 1
+read debug_mode 1
+case starting   10000 -> await_catalog
+case current    11100 -> use
+case stale      11110 -> refresh
+case incomplete 11000 -> retry

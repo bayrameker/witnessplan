@@ -1,0 +1,6 @@
+# A closed task stream alone does not establish artifact coverage.
+read completed 1
+read markers_match 2
+case incomplete 00 -> wait
+case missing    10 -> reconcile
+case intact     11 -> deliver

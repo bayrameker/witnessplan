@@ -1,0 +1,4 @@
+read completed 1
+case incomplete 0 -> wait
+case missing    1 -> reconcile
+case intact     1 -> deliver

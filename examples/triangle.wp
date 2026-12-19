@@ -1,0 +1,5 @@
+# Agreements in pairs do not imply a common action.
+read terminal 1
+case first  1 -> publish wait
+case second 1 -> wait reconcile
+case third  1 -> publish reconcile

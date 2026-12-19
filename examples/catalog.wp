@@ -1,0 +1,8 @@
+read all_names_present 1
+read uniform_schema 2
+read latest_revision 1
+case partial  000 -> refresh
+case mixed    100 -> refresh
+case stale    110 -> refresh
+case current  111 -> install
+case overlap  101 -> refresh

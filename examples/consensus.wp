@@ -1,0 +1,4 @@
+# No query is needed when all possible cases admit the same action.
+read hot_cache 4
+case cold 0 -> load rebuild
+case hot  1 -> load reuse

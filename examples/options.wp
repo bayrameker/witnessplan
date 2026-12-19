@@ -1,0 +1,8 @@
+# The first column is the current interface. The other columns are proposals.
+read completed 1
+read stream_closed 1
+read markers_match 2
+read full_replay_matches 8
+case incomplete 0000 -> wait
+case missing    1100 -> reconcile
+case intact     1111 -> deliver

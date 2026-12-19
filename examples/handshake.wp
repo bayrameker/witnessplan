@@ -1,0 +1,6 @@
+# Every informative column separates a different pair of cases.
+read connected 1
+case starting   1 -> await_catalog
+case current    1 -> use
+case stale      1 -> refresh
+case incomplete 1 -> retry

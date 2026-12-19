@@ -1,0 +1,12 @@
+# A local job was submitted but its acknowledgement never arrived.
+# Fields in each row correspond to the reads below, in order.
+read accepted 1
+read completed 3
+read input_valid 2
+read debug_flag 5
+
+case rejected   0000 -> repair
+case not_sent   0010 -> submit
+case running    1010 -> wait
+case stored     1110 -> fetch
+case archived   1111 -> fetch inspect
