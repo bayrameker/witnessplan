@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="308" viewBox="0 0 1040 308" role="img" aria-labelledby="title description">
+<title id="title">Which observation separates the two outcomes?</title>
+<desc id="description">The index, closure and receipt bits agree. The audit bit separates retry from use_receipt.</desc>
+<style>
+text { font: 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill:#152f43 }
+.heading { font-weight:600; font-size:23px }
+.caption { font-size:18px; fill:#465d70 }
+.code { font: 600 19px "IBM Plex Mono", monospace }
+.yes { fill:#086557 }
+.no { fill:#a03623 }
+</style>
+<rect width="1040" height="308" fill="#f7f9fa"/>
+<rect x="250" y="21" width="406" height="232" rx="8" fill="#e6edf2"/>
+<rect x="674" y="21" width="122" height="232" rx="8" fill="#d9efe8"/>
+<text class="heading" text-anchor="start" x="26" y="57">Actual state</text>
+<text class="heading" text-anchor="middle" x="914" y="57">Action</text>
+<text class="heading" text-anchor="middle" x="320" y="57">Index hit</text>
+<text class="heading" text-anchor="middle" x="453" y="57">Closed</text>
+<text class="heading" text-anchor="middle" x="586" y="57">Receipt</text>
+<text class="heading" text-anchor="middle" x="735" y="57">Audit</text>
+<text class="" text-anchor="start" x="26" y="120">Never accepted</text>
+<path d="M239 114H818" stroke="#24518c" stroke-width="2.5"/>
+<path d="M808 108l12 6-12 6" fill="#24518c"/>
+<text class="code" text-anchor="start" x="836" y="120">retry</text>
+<circle cx="320" cy="114" r="23" stroke="#24518c" stroke-width="2" fill="white"/>
+<text x="320" y="121" text-anchor="middle" class="code" style="fill:#24518c">0</text>
+<circle cx="453" cy="114" r="23" stroke="#24518c" stroke-width="2" fill="white"/>
+<text x="453" y="121" text-anchor="middle" class="code" style="fill:#24518c">1</text>
+<circle cx="586" cy="114" r="23" stroke="#24518c" stroke-width="2" fill="white"/>
+<text x="586" y="121" text-anchor="middle" class="code" style="fill:#24518c">0</text>
+<circle cx="735" cy="114" r="23" stroke="#24518c" stroke-width="2" fill="#24518c"/>
+<text x="735" y="121" text-anchor="middle" class="code" style="fill:white">0</text>
+<text class="" text-anchor="start" x="26" y="210">Already committed</text>
+<path d="M239 204H818" stroke="#006656" stroke-width="2.5"/>
+<path d="M808 198l12 6-12 6" fill="#006656"/>
+<text class="code" text-anchor="start" x="836" y="210">use_receipt</text>
+<circle cx="320" cy="204" r="23" stroke="#006656" stroke-width="2" fill="white"/>
+<text x="320" y="211" text-anchor="middle" class="code" style="fill:#006656">0</text>
+<circle cx="453" cy="204" r="23" stroke="#006656" stroke-width="2" fill="white"/>
+<text x="453" y="211" text-anchor="middle" class="code" style="fill:#006656">1</text>
+<circle cx="586" cy="204" r="23" stroke="#006656" stroke-width="2" fill="white"/>
+<text x="586" y="211" text-anchor="middle" class="code" style="fill:#006656">0</text>
+<circle cx="735" cy="204" r="23" stroke="#006656" stroke-width="2" fill="#006656"/>
+<text x="735" y="211" text-anchor="middle" class="code" style="fill:white">1</text>
+<text class="caption" text-anchor="middle" x="453" y="284">Identical answers</text>
+<text class="caption" text-anchor="middle" x="735" y="284">Decisive bit</text>
+</svg>

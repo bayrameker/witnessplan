@@ -3,12 +3,13 @@
 
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from witnessplan import parse, synthesize, verify
-from witnessplan_antt import emit
+from pathlib import Path
+
+from witnessplan import audit, parse, restrict, synthesize, verify, verify_audit
+from witnessplan.antt import emit
 
 ROOT = Path(__file__).parent
 
@@ -62,6 +63,23 @@ def fail(log):
     raise RuntimeError(log)
 
 
+def check_availability():
+    """Type-check every node in the README availability diagram."""
+    for name in ("dispatch", "dispatch_stale"):
+        model = parse((ROOT / "examples" / (name + ".wp")).read_text(encoding="utf-8"))
+        subset = restrict(model, {"lookup_hit": 0, "attempt_closed": 1})
+        report = audit(subset)
+        verify_audit(subset, report)
+        for hidden in ([], ["receipt_exists"], ["audit_receipt"], list(subset.reads)):
+            visible = restrict(subset, {}, hidden)
+            ok = any(set(group) <= set(visible.reads) for group in report["sufficient"])
+            theorem = "sound" if ok else "impossible"
+            cert = synthesize(visible)
+            verify(visible, cert)
+            check(emit(visible, cert), theorem)
+            print(f"{name} {visible.reads} {theorem}  both kernels passed")
+
+
 def main():
     files = [Path(s) for s in sys.argv[1:]] or sorted((ROOT / "examples").glob("*.wp"))
     for source in files:
@@ -73,6 +91,7 @@ def main():
         check(code, theorem)
         print(f"{source.name}  {theorem}  both kernels passed")
     if len(sys.argv) == 1:
+        check_availability()
         for name, given, hidden, theorem in (
             (
                 "dispatch_stale",

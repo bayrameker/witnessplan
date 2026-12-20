@@ -2,9 +2,25 @@
 """Render an offline lab from observed results. Run from the repository root."""
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
 from examples.dispatch_lab import MODEL, REVISED, SCENARIOS, matrix, trial
+from examples.figures import GIVEN
+from witnessplan import audit, restrict, verify_audit
+
+
+def availability(model):
+    subset = restrict(model, GIVEN)
+    report = audit(subset)
+    verify_audit(subset, report)
+    return dict(
+        report=report,
+        rows=[
+            dict(case=r.name, bits=r.bits, actions=sorted(r.actions))
+            for r in subset.cases
+        ],
+    )
 
 
 def capture():
@@ -36,7 +52,11 @@ def capture():
                 )
             pairs.append(pair)
         runs[case] = pairs
-    return dict(runs=runs, matrix=matrix(1)["rows_per_trial"])
+    return dict(
+        runs=runs,
+        matrix=matrix(1)["rows_per_trial"],
+        availability=[availability(m) for m in (MODEL, REVISED)],
+    )
 
 
 if __name__ == "__main__":

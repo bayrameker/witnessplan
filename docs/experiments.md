@@ -37,7 +37,7 @@ A separate [trace](results/trace.json) makes the primary endpoint return HTTP 50
 
 ### Inspect the figures
 
-Open the generated HTML file offline. Its first panel uses 160 recorded decisions from five scenarios, 16 budgets and two contracts. Its second panel uses a separate 12-trial matrix with the original contract and budget 15. The selector only changes the first panel. The README figures are screenshots of these panels at 1024 CSS pixels with 2× scaling. The [renderer](../examples/render_lab.py) embeds the results into a [local template](../examples/lab.html). There are no browser network requests for data or libraries.
+Open the generated HTML file offline. Its first panel uses 160 recorded decisions from five scenarios, 16 budgets and two contracts. Its second panel uses a separate 12-trial matrix with the original contract and budget 15. The scenario selector only changes the first panel. In the third panel, toggle the two receipt sources to compare the visible bits after a closed attempt and an index miss. It uses the two checked audits and ignores budget. See the [comparison panel](assets/compare.png) and [row counts](assets/counts.png) for screenshots. The README uses separate [generated diagrams](../examples/figures.py). The [renderer](../examples/render_lab.py) embeds the results into a [local template](../examples/lab.html). There are no browser network requests for data or libraries.
 
 ## Exercise SDK tool calls
 
@@ -73,6 +73,7 @@ The controlled schedules `legacy-paused`, `legacy-ready` and `default-paused` yi
 
 ## Related work
 
+- [Temporal’s guidance on idempotent Activities](https://docs.temporal.io/activity-definition) explains why durable workflows must account for repeated execution. WitnessPlan focuses on the evidence a caller has when recovering.
 - [AWS on idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) discusses how a service can recognize repeated intent. The keyed control illustrates the simplest local version of this idea.
 - [MCP Retry Lab](https://github.com/mekala27-45/mcp-retry-lab) checks the booking ledger after a lost response. [AgentReplayGuard](https://github.com/HangChi/AgentReplayGuard) exercises retries and replay paths in LangGraph. Their failure schedules can inform the rows of an observation contract. WitnessPlan asks which observations suffice to choose a permitted action across those rows.
 - [Javdani et al.](https://proceedings.mlr.press/v33/javdani14.html) study decision regions under uncertainty. WitnessPlan uses a finite worst-case objective with no probability distribution. [Planning under partial observability](https://ijcai.org/proceedings/2011/324) provides broader context. A WitnessPlan session fixes the state while it collects evidence.

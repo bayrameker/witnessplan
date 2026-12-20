@@ -17,7 +17,7 @@ case intact     1 -> deliver
 With Python 3.10+ and a checkout, run the following command. No dependencies or API keys are required.
 
 ```sh
-python3 witnessplan.py compile examples/blind.wp
+python3 -m witnessplan compile examples/blind.wp
 ```
 
 ```json
@@ -27,17 +27,17 @@ python3 witnessplan.py compile examples/blind.wp
 Both completed cases look identical. Returning either action unconditionally violates one row. The [full example](../examples/options.wp) offers three possible extra reads. Which would actually help?
 
 ```sh
-python3 witnessplan.py extend examples/blind.wp examples/options.wp
+python3 -m witnessplan extend examples/blind.wp examples/options.wp
 ```
 
 The compiler selects **markers_match** at cost 2. Knowing that the stream closed costs less but leaves the same ambiguity. Comparing a full replay also resolves it at cost 8. These are illustrative weights. The returned source is equivalent to [subscriber.wp](../examples/subscriber.wp).
 
 ```sh
-python3 witnessplan.py step examples/subscriber.wp
+python3 -m witnessplan step examples/subscriber.wp
 # {"read": "completed"}
-python3 witnessplan.py step examples/subscriber.wp '{"completed":1}'
+python3 -m witnessplan step examples/subscriber.wp '{"completed":1}'
 # {"read": "markers_match"}
-python3 witnessplan.py step examples/subscriber.wp '{"completed":1,"markers_match":0}'
+python3 -m witnessplan step examples/subscriber.wp '{"completed":1,"markers_match":0}'
 # {"act": "reconcile"}
 ```
 
@@ -48,7 +48,7 @@ The same decision works with a real SDK trace. The [report bridge](../examples/f
 A submitted job disappears from a lookup. The [first contract](../examples/dispatch_before.wp) assumes the index is current. The [second contract](../examples/dispatch.wp) adds one case where a job was accepted but its index entry is late. Compare the old policy against every new row.
 
 ```sh
-python3 witnessplan.py compare examples/dispatch_before.wp examples/dispatch.wp
+python3 -m witnessplan compare examples/dispatch_before.wp examples/dispatch.wp
 ```
 
 This exits 1. Only `delayed_index` fails. With a lookup miss and a closed attempt the old policy chooses `retry`. The new case requires `use_receipt`. Both results are visible in [one AnTT module](../examples/dispatch_regression.antt). The policy satisfies the original table and fails on the added case. Generate it with the same command plus `--antt`.
@@ -58,11 +58,11 @@ This exits 1. Only `delayed_index` fails. With a lookup miss and a closed attemp
 Here the attempt is closed, the index missed and the normal receipt service is offline. The backup costs nine units.
 
 ```sh
-python3 witnessplan.py plan examples/dispatch.wp \
+python3 -m witnessplan plan examples/dispatch.wp \
   --given '{"lookup_hit":0,"attempt_closed":1}' \
   --without receipt_exists --budget 9 > plan.json
 
-python3 witnessplan.py check-plan examples/dispatch.wp plan.json \
+python3 -m witnessplan check-plan examples/dispatch.wp plan.json \
   --given '{"lookup_hit":0,"attempt_closed":1}' \
   --without receipt_exists --budget 9
 ```
@@ -92,12 +92,38 @@ The [session API](sessions.md) handles this bookkeeping. When using the single-s
 
 Every pair has a way forward. The intersection of all three sets is empty. Dropping any one row makes the problem look solvable. Inspect the [generated AnTT refutation](../proof/src/Lib.antt), a self-contained example with no imports.
 
+## Audit the interface
+
+An audit asks which sets of available reads suffice for some valid policy. Each reported set is inclusion-minimal. Removing even one member makes that set insufficient. Different sets can have different prices or sizes. Use `plan` to enforce a budget.
+
+```sh
+python3 -m witnessplan audit examples/dispatch_stale.wp \
+  --given '{"lookup_hit":0,"attempt_closed":1}' > audit.json
+python3 -m witnessplan check-audit examples/dispatch_stale.wp audit.json \
+  --given '{"lookup_hit":0,"attempt_closed":1}'
+```
+
+Open the [recorded report](results/revised.json). The remaining reads are the primary receipt and the audit ledger. Only the ledger alone suffices. Losing it leaves the two cases in the conflict with an identical visible zero. To inspect the impossibility theorem for that outage, run the following command.
+
+```sh
+python3 -m witnessplan antt examples/dispatch_stale.wp \
+  --given '{"lookup_hit":0,"attempt_closed":1}' --without audit_receipt
+```
+
+- `sufficient` lists minimal sets of available reads. An empty list means no policy exists even with all remaining reads. A list containing the empty set means an action is already possible without reading anything.
+- `cuts` lists minimal sets of lost reads. Each entry contains `without` and an impossibility certificate called `conflict`. An empty outage is possible when the contract already contains a conflict.
+- A successful audit exits 0 even if it finds a blocking outage. An empty scope exits 1. Replay with an independently selected contract and the same evidence. The report certifies the availability claims for that scope. It does not record where the observations came from.
+
+The [verification notes](../VERIFICATION.md#availability-audits) explain how the checker detects a report that omits an entire outage.
+
 ## Language and commands
 
 Each `read NAME COST` declares a deterministic binary observation of the same stable snapshot. Each `case NAME BITS -> ACTION ...` lists the answers in declaration order and at least one permissible action. Names match `[a-z][a-z0-9_]{0,47}`. Costs are integers from 1 to 999999. A hash starts a comment.
 
-| Command after `python3 witnessplan.py` | Result |
+| Command after `python3 -m witnessplan` | Result |
 | --- | --- |
+| `audit MODEL [--given JSON]` | Enumerate minimal sufficient read sets and minimal blocking outages |
+| `check-audit MODEL FILE [--given JSON]` | Check an audit, its conflict certificates and coverage. Use - for stdin |
 | `compile MODEL [--optimal]` | A tree minimizing worst-case read cost, or an inclusion-minimal conflicting group. Add `--optimal` for a lower bound |
 | `check MODEL CERTIFICATE [--optimal]` | Replay a JSON certificate independently of search. Use - for stdin |
 | `plan MODEL` | Condition on known bits and replan with optional unavailable reads and budget |
@@ -115,9 +141,9 @@ Exit 0 means success, including verification of a valid impossibility certificat
 ## Check the compiler's output
 
 ```sh
-python3 witnessplan.py compile examples/recovery.wp --optimal | python3 witnessplan.py check examples/recovery.wp - --optimal
+python3 -m witnessplan compile examples/recovery.wp --optimal | python3 -m witnessplan check examples/recovery.wp - --optimal
 python3 -m unittest -v
-python3 witnessplan.py antt examples/triangle.wp
+python3 -m witnessplan antt examples/triangle.wp
 ```
 
 With `antt` and `antt-core` on PATH, run `python3 check_antt.py`. The optional runner creates a new cache per contract, requires both kernels, and checks that three intentionally altered certificates fail type checking. See [verification and limits](../VERIFICATION.md) for toolchain revisions and the trust boundary.

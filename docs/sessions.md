@@ -4,8 +4,7 @@ Use `run_session` when an adapter can answer one question at a time. A session i
 
 ```python
 from pathlib import Path
-from witnessplan import parse
-from witnessplan_session import run_session, verify_trace
+from witnessplan import parse, run_session, verify_trace
 
 model = parse(Path("examples/dispatch.wp").read_text())
 scope = {"snapshot": "job-7.v1", "budget": 15}

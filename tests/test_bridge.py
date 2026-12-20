@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import unittest
-from examples.from_a2a import decide, COMPLETED
+
+from examples.from_a2a import COMPLETED, decide
 
 
 class BridgeTests(unittest.TestCase):

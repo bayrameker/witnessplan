@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-from pathlib import Path
 import unittest
+from pathlib import Path
+
 import witnessplan as wp
 
 
 def model(key):
-    return wp.parse((Path(__file__).parent / "examples" / (key + ".wp")).read_text())
+    return wp.parse(
+        (Path(__file__).resolve().parents[1] / "examples" / (key + ".wp")).read_text()
+    )
 
 
 class PlanningTests(unittest.TestCase):
@@ -94,7 +97,7 @@ class PlanningTests(unittest.TestCase):
 
         m = model("dispatch")
         report = wp.plan(m, {"lookup_hit": 0})
-        with patch.object(wp, "synthesize", side_effect=AssertionError):
+        with patch("witnessplan.planning.synthesize", side_effect=AssertionError):
             wp.verify_plan(m, report, {"lookup_hit": 0})
             self.assertRaises(
                 ValueError, wp.verify_plan, m, report, {"lookup_hit": 0}, budget=1
@@ -188,11 +191,11 @@ class PlanningTests(unittest.TestCase):
 
     def test_cli_plan_replay(self):
         import json
+        from contextlib import redirect_stderr, redirect_stdout
         from io import StringIO
-        from contextlib import redirect_stdout, redirect_stderr
         from unittest.mock import patch
 
-        path = str(Path(__file__).parent / "examples/dispatch.wp")
+        path = str(Path(__file__).resolve().parents[1] / "examples/dispatch.wp")
         options = ["--given", '{"lookup_hit":0}', "--budget", "5"]
         out = StringIO()
         with redirect_stdout(out):

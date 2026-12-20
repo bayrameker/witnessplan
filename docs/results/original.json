@@ -1,0 +1,31 @@
+{
+  "format": "witnessplan/audit-v1",
+  "reads": [
+    "receipt_exists",
+    "audit_receipt"
+  ],
+  "sufficient": [
+    [
+      "receipt_exists"
+    ],
+    [
+      "audit_receipt"
+    ]
+  ],
+  "cuts": [
+    {
+      "without": [
+        "receipt_exists",
+        "audit_receipt"
+      ],
+      "conflict": {
+        "status": "impossible",
+        "observations": "",
+        "cases": [
+          "delayed_index",
+          "never_accepted"
+        ]
+      }
+    }
+  ]
+}

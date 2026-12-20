@@ -50,13 +50,13 @@ python3 check_antt.py examples/triangle.wp
 (cd proof && ANTT_NO_PROJECT_YAML=1 antt check --no-cache src)
 ```
 
-Each toolchain accepted nine policies and three impossibility results for the full examples, five conditional modules and two regression modules using both kernels. Both surface checkers rejected an altered decision branch, an altered observation table and an altered counterexample. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
+In 27 runs per toolchain, each accepted nine policies and three impossibility results for the full examples, five conditional examples, eight checks of diagram nodes and two regression examples using both kernels. Both surface checkers rejected an altered decision branch, an altered observation table and an altered counterexample. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
 
 For manual review, place the output of the antt command in src/Lib.antt in a disposable copy of the proof project. Run `antt check src` with a fresh ANTT_CACHE_DIR. Then use `antt-core --kernel both --show witness.sound "$ANTT_CACHE_DIR"` or substitute witness.impossible. Follow upstream guidance and use trusted local inputs and isolated caches.
 
 ## Checking optimality without rerunning synthesis
 
-A legal tree proves an **upper bound** by giving a strategy. To establish a matching lower bound L, the producer includes a response to each possible cheaper first read. The verifier in [witnessplan_check.py](witnessplan_check.py) has no dependency on the optimizer.
+A legal tree proves an **upper bound** by giving a strategy. To establish a matching lower bound L, the producer includes a response to each possible cheaper first read. The verifier in [check.py](witnessplan/check.py) has no dependency on the optimizer.
 
 The `lower_bound` object maps a lowercase hexadecimal subset mask to a positive integer `bound` and an `answers` object. Bit zero denotes the first case, bit one the second, and so on. In a conditioned report the surviving rows are renumbered in source order. The empty object proves the trivial bound of zero.
 
@@ -83,6 +83,23 @@ For a disallowed action, `compare --antt` requires all original columns. The emi
 
 ## Session replay
 
-The [session checker](witnessplan_session.py) applies the plan checker before consuming each event. Each selected read belongs to the remaining columns and is removed after one attempt. Its cost cannot exceed the remaining budget because the verified tree fits that budget. A valid bit restricts the rows. Unavailability removes only the column. A changed label ends the session before the value can enter the evidence. A complete trace therefore has at most one attempt per declared read.
+The [session checker](witnessplan/session.py) applies the plan checker before consuming each event. Each selected read belongs to the remaining columns and is removed after one attempt. Its cost cannot exceed the remaining budget because the verified tree fits that budget. A valid bit restricts the rows. Unavailability removes only the column. A changed label ends the session before the value can enter the evidence. A complete trace therefore has at most one attempt per declared read.
 
-The [session tests](test_session.py) enumerate 4 dispatch cases × 16 outage masks × 17 budgets, including zero. For each of these 1,088 runs the test checks spend, uniqueness and the permitted actions of every row consistent with the successful reads. Separate cases alter the transcript, change the snapshot and disable synthesis during replay. The [HTTP experiments](docs/experiments.md) test the observation assumptions separately. The AnTT checks cover the finite policies, conflicts and regression examples. Session execution and the HTTP adapters remain outside those proofs.
+The [session tests](tests/test_session.py) enumerate 4 dispatch cases × 16 outage masks × 17 budgets, including zero. For each of these 1,088 runs the test checks spend, uniqueness and the permitted actions of every row consistent with the successful reads. Separate cases alter the transcript, change the snapshot and disable synthesis during replay. The [HTTP experiments](docs/experiments.md) test the observation assumptions separately. The AnTT checks cover the finite policies, conflicts and regression examples. Session execution and the HTTP adapters remain outside those proofs.
+
+## Availability audits
+
+For a fixed nonempty set of rows and a set of visible columns S, call S sufficient when each group of identical visible answers admits a common action. This property is monotone. Adding observations can only split groups, and the original common action remains available to each smaller group. Equivalently, a blocking outage remains blocking when more columns are lost.
+
+The [producer](witnessplan/outages.py) evaluates projections onto every subset of remaining reads. With n reads there are 2ⁿ projections, at most 65,536. It tests immediate predecessors to retain only inclusion-minimal sufficient sets and inclusion-minimal blocking outages. Each blocking outage includes a conflict certificate. This audit asks which observations must be available. It ignores prices, read budgets, failure probabilities and the order in which outages occur.
+
+The [checker](witnessplan/audit_check.py) independently verifies each sufficient set by grouping tuples of answers. It checks each negative witness against the contract with the claimed reads hidden. It then propagates both families to supersets. If a smaller claim implies a larger one in the same family, the larger claim violates minimality. For each availability mask, exactly one of the following must hold.
+
+1. The visible reads contain a reported sufficient set.
+2. The missing reads contain a reported blocking outage.
+
+Any omission of a minimal claim leaves its own mask uncovered. Overlapping positive and negative claims violate consistency. The checker performs bounded set operations without calling the producer or synthesizing a tree.
+
+The [exhaustive test](tests/test_audit.py) enumerates 2,401 assignments of action sets across four two-bit worlds. For each of the four visibility masks it directly tries mappings from views to actions, checking 9,604 classifications. This oracle also covers contracts in which only the intersection of three or more action sets is empty.
+
+For the [availability diagram](docs/assets/availability.svg), the runner conditions each dispatch contract on a closed attempt and an index miss. It checks all four combinations of receipt sources for each contract. Five nodes admit a policy and three admit an impossibility proof. One of these checks also appears in the conditional examples. The total counts executions, including that repeat. AnTT checks each generated finite instance. Completeness of the audit for arbitrary inputs relies on the Python checker and the argument above.

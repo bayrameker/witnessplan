@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-from copy import deepcopy
-from itertools import product
 import json
-from pathlib import Path
 import subprocess
 import sys
 import unittest
+from copy import deepcopy
+from itertools import product
+from pathlib import Path
 from unittest.mock import patch
 
 from witnessplan import parse
@@ -30,7 +30,7 @@ class SessionTests(unittest.TestCase):
         )
         self.assertEqual(trace["spent"], 15)
         self.assertEqual(trace["next"], {"act": "use_receipt"})
-        with patch("witnessplan.synthesize", side_effect=AssertionError):
+        with patch("witnessplan.planning.synthesize", side_effect=AssertionError):
             self.assertEqual(verify_trace(MODEL, trace, **SCOPE), trace["next"])
         for budget, stop in [(14, "budget_exceeded"), (15, "insufficient_evidence")]:
             seen = []

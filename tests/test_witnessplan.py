@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-from contextlib import redirect_stdout, redirect_stderr
-from io import StringIO
-from itertools import product, combinations
-from pathlib import Path
 import tempfile
 import unittest
-from witnessplan import parse, synthesize, verify, step, extend, main, Limit
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from itertools import combinations, product
+from pathlib import Path
+
+from witnessplan import Limit, extend, main, parse, step, synthesize, verify
 from witnessplan_antt import emit
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def example(key):

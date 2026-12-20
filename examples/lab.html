@@ -57,6 +57,19 @@ footer{padding:0 12px 25px;color:var(--soft);font-size:15px}
  .tag,small,label{font-size:12px;letter-spacing:.5px}
  .path{min-height:0}p,.note{font-size:16px}.brand{font-size:17px}
 }
+#sources input{width:20px;height:20px;accent-color:var(--green)}
+#sources label{cursor:pointer;letter-spacing:0;font:500 18px "IBM Plex Sans",sans-serif;text-transform:none;color:var(--ink)}
+#sources .controls{justify-content:flex-start;gap:22px}
+#sources .out{margin:12px 0}
+#sources table{width:100%;border-collapse:collapse;text-align:left;font:15px/1.6 "IBM Plex Mono",monospace}
+#sources th{color:var(--soft);font:500 16px "IBM Plex Sans",sans-serif}
+#sources td,#sources th{padding:7px 3px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#sources td:nth-child(2){font-weight:600;letter-spacing:.15em}
+#sources .conflict{color:var(--red);background:#fff4ef}
+@media(max-width:500px){
+ #sources table{font-size:12px}#sources th{font-size:13px}
+ #sources .controls{gap:8px}#sources .out{font-size:14px}
+}
 </style>
 <main>
 <section id="compare">
@@ -84,6 +97,17 @@ footer{padding:0 12px 25px;color:var(--soft);font-size:15px}
 <div class="line"><b>Response strategy</b><span>Already committed</span><span>Never accepted</span><span>Still in flight</span></div>
 </div>
 <p class="note">Each trial starts with an empty ledger. A pending write finishes after the decision. The keyed server enforces a unique job key. The planned runs use an authoritative receipt and a closure signal.</p>
+</section>
+<section id="sources">
+<header><div class="brand">WitnessPlan</div><span class="tag">03 / Evidence audit</span></header>
+<h2>Which source can you afford to lose?</h2>
+<p>The attempt has closed and the index missed. Toggle the available sources and compare the answers an agent can see. This check ignores cost.</p>
+<div class="controls">
+<label><input id="receipt_exists" type="checkbox" checked>Primary receipt</label>
+<label><input id="audit_receipt" type="checkbox">Audit ledger</label>
+</div>
+<div class="grid" id="availability" aria-live="polite"></div>
+<p class="note">Bits follow the selected sources from left to right. Highlighted cases give identical answers but require different actions. A dash means no read is available.</p>
 </section>
 <footer>Offline results from controlled HTTP requests to a local SQLite service. Costs are illustrative. No model or external provider was used. Generated with WitnessPlan · AGPL-3.0-only · Bayram Eker</footer>
 </main>
@@ -116,6 +140,23 @@ function render(){
 }
 for(let i=0;i<=15;i++)el("budget").add(new Option(i+(i===1?" unit":" units"),i,false,i===15));
 el("budget").onchange=el("scenario").onchange=render;
+function renderAvailability(){
+ const panels=data.availability.map(({report,rows},index)=>{
+  const available=report.reads.filter(name=>el(name).checked);
+  const ok=report.sufficient.some(group=>group.every(name=>available.includes(name)));
+  const visible=rows.map(row=>available.map(name=>row.bits[report.reads.indexOf(name)]).join("")||"–");
+  const lines=rows.map((row,i)=>{
+   const conflict=!row.actions.some(a=>rows.every((other,j)=>visible[i]!==visible[j]||other.actions.includes(a)));
+   return '<tr class="'+(conflict?'conflict':'')+'"><td>'+row.case+'</td><td>'+visible[i]+'</td><td>'+row.actions.join(", ")+'</td></tr>';
+  });
+  return '<div><h3>'+(index?'Revised contract':'Original contract')+'</h3>'+
+   '<div class="out '+(ok?'':'bad')+'">'+(ok?'Decidable':'Blocked')+'</div>'+
+   '<table><thead><tr><th>Case</th><th>Bits</th><th>Action</th></tr></thead><tbody>'+lines.join("")+'</tbody></table></div>';
+ });
+ el("availability").innerHTML=panels.join("");
+}
+el("receipt_exists").onchange=el("audit_receipt").onchange=renderAvailability;
+renderAvailability();
 const strategies={retry:"Always retry",skip:"Never retry",keyed:"Retry with a key",plan:"WitnessPlan"};
 for(const [k,rows] of Object.entries(data.matrix)){
  el("table").insertAdjacentHTML("beforeend",'<div class="line"><b>'+strategies[k]+'</b>'+rows.map(n=>'<strong class="'+(n===2?'err':n===0?'miss':'')+'">'+n+(n===1?' row':' rows')+'</strong>').join("")+'</div>');

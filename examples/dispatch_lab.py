@@ -2,16 +2,15 @@
 """Controlled HTTP 504 schedules. Each trial gets a fresh SQLite ledger."""
 
 import argparse
-from contextlib import contextmanager, closing
+import json
+import sqlite3
+from contextlib import closing, contextmanager
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, HTTPServer
-import json
 from pathlib import Path
-import sqlite3
 from threading import Thread
 
-from witnessplan import parse
-from witnessplan_session import run_session
+from witnessplan import parse, run_session
 
 MODEL = parse(Path(__file__).with_name("dispatch.wp").read_text())
 REVISED = parse(Path(__file__).with_name("dispatch_stale.wp").read_text())

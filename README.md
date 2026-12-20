@@ -1,85 +1,85 @@
 # WitnessPlan
 
-**What must an agent observe before it can safely retry a write?**
+**Can an agent tell when it is safe to retry?**
 
-A job submission returns HTTP 504. The search index is empty. The job might already be in the database, still on its way, or gone for good. Each state calls for a different action. Which question should the agent ask next?
+A tool submits a job. The caller gets HTTP 504. The attempt has closed, the index is empty, and the receipt endpoint says the job is missing.
 
-WitnessPlan compiles a small table of possible states, observable facts and allowed actions into a decision tree. It minimizes the worst-case cost of gathering evidence. If the interface cannot support a decision, the compiler shows you **which cases look identical and disagree on what to do**.
+In one execution, the server never accepted the job. In another, it committed the job before the timeout and the receipt is late. **The agent sees the same three answers. Retrying is correct in only one execution.**
 
-[Run the offline lab](https://github.com/bayrameker/witnessplan/releases/download/v0.3.0/dispatch-lab.html) · [Language and CLI](docs/guide.md) · [Python API](docs/sessions.md) · [Experiments](docs/experiments.md) · [Verification](VERIFICATION.md)
+![Two executions share index, closure and receipt bits 0, 1, 0. Only the audit bit separates retry from use_receipt.](docs/assets/collision.svg)
 
-![A committed job with a stale receipt. The original contract retries and writes twice. Adding one case directs the agent to the audit ledger and leaves one row.](docs/assets/compare.png)
+WitnessPlan is a small language and compiler for reviewing agent tools. Describe what can happen, what the agent can observe and which actions each case permits. It finds a decision tree with the lowest worst-case read cost, or shows which cases make a correct decision impossible.
+
+[Offline lab](https://github.com/bayrameker/witnessplan/releases/download/v0.4.0/dispatch-lab.html) · [CLI](docs/guide.md) · [Python](docs/sessions.md) · [Source map](docs/architecture.md) · [Verification](VERIFICATION.md)
 
 ## Reproduce the duplicate
 
-From a checkout, run these commands with Python 3.10 or later. The lab starts a temporary server on loopback and writes to SQLite. It needs no packages, API keys or model.
+Run one command from the checkout with Python 3.10+. It starts a loopback HTTP server, submits a job and counts committed SQLite rows. No external service, model or package is required.
 
 ```sh
-python3 -m examples.dispatch_lab
-python3 -m examples.render_lab > dispatch-lab.html
+python3 -m examples.reproduce
 ```
-
-Open `dispatch-lab.html` locally. Choose **Stale primary receipt**. The first request committed before the 504. Both the index and the normal receipt endpoint are behind.
-
-The [original contract](examples/dispatch.wp) treats the receipt as authoritative. It sees a closed attempt and no receipt, retries and creates a duplicate. The [revision](examples/dispatch_stale.wp) adds a single possibility. Read the bits from left to right.
 
 ```text
-read lookup_hit 1
-read attempt_closed 2
-read receipt_exists 4
-read audit_receipt 9
-
-case acknowledged    1111 -> use_receipt
-case delayed_index   0111 -> use_receipt
-case never_accepted  0100 -> retry
-case still_in_flight 0000 -> wait
-case stale_receipt   0101 -> use_receipt
+original  receipt_exists    retry         2 SQLite rows
+revised   audit_receipt     use_receipt   1 SQLite row
+Verified both audits, both diagrams and the HTTP 503 trace.
 ```
 
-Compare `0100` with `0101`. Only the audit ledger separates the two. The revised policy asks whether the attempt is closed, then consults the ledger if needed. The worst-case cost rises from **6 to 11** in illustrative units. Those five extra units buy the distinction that rules out the duplicate in this example.
+The difference is one row in the [contract](examples/dispatch_stale.wp). Each bit answers a read in declaration order. The numbers beside the reads are illustrative costs.
+
+```diff
+ read lookup_hit 1
+ read attempt_closed 2
+ read receipt_exists 4
+ read audit_receipt 9
+
+ case acknowledged    1111 -> use_receipt
+ case delayed_index   0111 -> use_receipt
+ case never_accepted  0100 -> retry
+ case still_in_flight 0000 -> wait
++case stale_receipt   0101 -> use_receipt
+```
+
+The [original policy](examples/dispatch.wp) checks closure and the primary receipt. Once `0101` is possible, only the audit ledger separates it from `0100`. The revised policy checks closure and then, if needed, the ledger. Its worst-case cost rises from **6 to 11**. An open attempt still costs just 2 to recognize.
+
+## When does a backup become essential?
+
+Suppose the attempt is closed and the index missed. Try switching off the audit ledger in the [offline lab](https://github.com/bayrameker/witnessplan/releases/download/v0.4.0/dispatch-lab.html). Start at the top of either diagram. Each edge down removes one source of evidence. A green node means some policy works for every remaining case.
+
+![When the primary receipt is authoritative, either source suffices. When it may lag, losing the audit ledger blocks the decision even if the primary remains online.](docs/assets/availability.svg)
+
+**Only one node changes.** If the primary can lag, losing the audit ledger alone makes the decision impossible. The service can be up, returning successful responses, and still lack the information the agent needs.
 
 ```sh
-python3 witnessplan.py compare examples/dispatch.wp examples/dispatch_stale.wp
+python3 -m witnessplan audit examples/dispatch_stale.wp \
+  --given '{"lookup_hit":0,"attempt_closed":1}'
 ```
 
-The comparison exits 1 intentionally. It names `stale_receipt`, the old path, the action it selected and the permitted alternative. Use this check when an API changes its consistency guarantees. Add `--antt` to generate a machine-checkable counterexample.
+Compare the [original](docs/results/original.json) and [revised](docs/results/revised.json) reports. The audit lists every minimal set of reads that suffices and every minimal outage that blocks a decision. A separate [checker](witnessplan/audit_check.py) verifies the examples and checks that no combination was omitted.
 
-## What happens when evidence is unavailable?
+## Why this matters for long-running agents
 
-Select **Primary offline** and lower the budget to 14. The original policy spends 2 checking closure and 4 on a failed receipt read. The audit costs 9. With only 8 left, the session stops. The revised policy goes straight from closure to audit and finishes within budget.
+A worker may resume on another machine after the original request has left the process. Its checkpoint records what the worker saw. The remote service owns the facts about what committed. [A discussion in the OpenAI Agents SDK](https://github.com/openai/openai-agents-python/issues/6735#issuecomment-7874075051) identifies the two guarantees a retry needs here. The original attempt must be unable to commit later, and the lookup must cover everything it could have committed.
 
-With 15 units the original policy can recover too. Replay the entire session, including the HTTP 503, without running the optimizer again.
+That makes the tool interface part of the recovery design. Before deploying a new agent or changing a provider, add the failure mode to the table and replay the old policy. This example exits 1 and names the exact case where the old decision fails.
 
 ```sh
-python3 -m examples.dispatch_lab --trace > trace.json
-python3 witnessplan.py check-trace examples/dispatch.wp trace.json \
-  --snapshot job-7.v1 --budget 15
-# {"verified": "trace", "next": {"act": "use_receipt"}}
+python3 -m witnessplan compare examples/dispatch.wp examples/dispatch_stale.wp
 ```
 
-An unavailable read contributes no bit. A changed snapshot label stops the session. The [Python adapter](docs/sessions.md) calls only the read function you supply. Your application decides whether to execute an action.
+Use stable operation keys and server-side deduplication wherever possible. WitnessPlan checks a finite model. It cannot authenticate observations, prevent racing writers or guarantee exactly-once execution. A missing case can make an unsafe policy pass.
 
-## Count the writes
+## Inspect the evidence
 
-![Final rows after a 504 across committed, rejected and pending jobs. Always retry gives 2, 1, 2. Never retry gives 1, 0, 1. Server deduplication and the modeled policy each give 1, 1, 1.](docs/assets/counts.png)
+| Question | Reproducible result |
+| --- | --- |
+| What actually reached the database? | [240 local HTTP trials and two stale-receipt controls](docs/experiments.md#reproduce-the-ledger) |
+| What happens at a framework boundary? | [12 LangGraph and OpenAI Agents SDK tool trials](docs/experiments.md#exercise-sdk-tool-calls) with no live model |
+| Can a failed read be mistaken for a negative result? | [Replay the 503 trace](docs/sessions.md#replay-a-recorded-decision) with the original budget |
+| How do we know the diagram is correct? | [Eight AnTT checks](VERIFICATION.md#availability-audits) cover every node. The SVGs are [generated from the contracts](examples/figures.py). |
+| Does this apply beyond retries? | [A completed task with missing output](docs/guide.md#a-completed-task-with-missing-output) and a [three-way conflict](docs/guide.md#an-example-that-defeats-pairwise-checks) |
 
-The [240 local trials](docs/results/matrix.json) repeat three controlled schedules under four strategies. The table assumes an accurate receipt. The stale-receipt experiment above deliberately breaks that assumption. [Twelve SDK trials](docs/results/sdk.json) exercise LangGraph and OpenAI Agents tool calls against the same service. See the [experiment design](docs/experiments.md) for the retry settings, controls and limits.
+Install with `python3 -m pip install .` or download the [release wheel](https://github.com/bayrameker/witnessplan/releases/tag/v0.4.0). The core has no runtime dependencies. Examples and the proof runner live in the source checkout.
 
-If you control the write endpoint, give each logical operation a stable key and enforce uniqueness there. WitnessPlan helps with the separate decision of whether to wait, recover a result, retry or stop when the caller has incomplete information.
-
-## Try it on your own interface
-
-1. **Find a missing observation.** [A completed task](examples/blind.wp) can still have missing artifacts. Run `python3 witnessplan.py extend examples/blind.wp examples/options.wp` to find the cheapest sufficient set of proposed fields.
-2. **Check every allowed action.** [Three cases](examples/triangle.wp) can agree in pairs while sharing no single action. Inspect the [AnTT impossibility proof](proof/src/Lib.antt).
-3. **Verify the cost.** Pipe a policy and its lower bound to the independent checker.
-
-```sh
-python3 witnessplan.py compile examples/dispatch_stale.wp --optimal |
-  python3 witnessplan.py check examples/dispatch_stale.wp - --optimal
-```
-
-The language models finite, stable snapshots with deterministic binary observations. A missing case can make a wrong decision look valid. A checker cannot authenticate a receipt, rule out a concurrent write or guarantee exactly-once execution. [Verification and limits](VERIFICATION.md) describes the search bounds and the scope of the AnTT proofs.
-
-Install the CLI with `python3 -m pip install .` or use the [release wheel](https://github.com/bayrameker/witnessplan/releases/tag/v0.3.0). The core has no runtime dependencies. Examples and proof tooling live in the source checkout.
-
-[Background and related work](docs/experiments.md#related-work) · [Contributing](CONTRIBUTING.md) · [AGPL-3.0-only](LICENSE) · Bayram Eker
+[Related work](docs/experiments.md#related-work) · [Contributing](CONTRIBUTING.md) · [AGPL-3.0-only](LICENSE) · Bayram Eker

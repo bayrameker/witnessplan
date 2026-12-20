@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img" aria-labelledby="title description">
+<title id="title">What happens when receipt sources go offline?</title>
+<desc id="description">Each step down loses one data source. Only the primary-only state changes from decidable to blocked.</desc>
+<style>
+text { font: 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill:#152f43 }
+.heading { font-weight:600; font-size:23px }
+.caption { font-size:18px; fill:#465d70 }
+.code { font: 600 19px "IBM Plex Mono", monospace }
+.yes { fill:#086557 }
+.no { fill:#a03623 }
+</style>
+<rect width="1040" height="400" fill="#f7f9fa"/>
+<path d="M520 25V380" stroke="#bccbd5"/>
+<text class="heading" text-anchor="middle" x="260" y="42">Primary is authoritative</text>
+<path d="M260 108l-128 113 128 113 128-113Z" fill="none" stroke="#748897" stroke-width="2.5"/>
+<rect x="162" y="73" width="196" height="70" rx="7" stroke="#549686" fill="#d9efe8"/>
+<text class="heading" text-anchor="middle" x="260" y="103">Both</text>
+<text class="yes" text-anchor="middle" x="260" y="129">Decidable</text>
+<rect x="34" y="186" width="196" height="70" rx="7" stroke="#549686" fill="#d9efe8"/>
+<text class="heading" text-anchor="middle" x="132" y="216">Primary only</text>
+<text class="yes" text-anchor="middle" x="132" y="242">Decidable</text>
+<rect x="290" y="186" width="196" height="70" rx="7" stroke="#549686" fill="#d9efe8"/>
+<text class="heading" text-anchor="middle" x="388" y="216">Audit only</text>
+<text class="yes" text-anchor="middle" x="388" y="242">Decidable</text>
+<rect x="162" y="299" width="196" height="70" rx="7" stroke="#c58770" fill="#fbe7df"/>
+<text class="heading" text-anchor="middle" x="260" y="329">Neither</text>
+<text class="no" text-anchor="middle" x="260" y="355">Blocked</text>
+<text class="heading" text-anchor="middle" x="780" y="42">Primary may lag</text>
+<path d="M780 108l-128 113 128 113 128-113Z" fill="none" stroke="#748897" stroke-width="2.5"/>
+<rect x="682" y="73" width="196" height="70" rx="7" stroke="#549686" fill="#d9efe8"/>
+<text class="heading" text-anchor="middle" x="780" y="103">Both</text>
+<text class="yes" text-anchor="middle" x="780" y="129">Decidable</text>
+<rect x="554" y="186" width="196" height="70" rx="7" stroke="#c58770" fill="#fbe7df"/>
+<text class="heading" text-anchor="middle" x="652" y="216">Primary only</text>
+<text class="no" text-anchor="middle" x="652" y="242">Blocked</text>
+<rect x="810" y="186" width="196" height="70" rx="7" stroke="#549686" fill="#d9efe8"/>
+<text class="heading" text-anchor="middle" x="908" y="216">Audit only</text>
+<text class="yes" text-anchor="middle" x="908" y="242">Decidable</text>
+<rect x="682" y="299" width="196" height="70" rx="7" stroke="#c58770" fill="#fbe7df"/>
+<text class="heading" text-anchor="middle" x="780" y="329">Neither</text>
+<text class="no" text-anchor="middle" x="780" y="355">Blocked</text>
+</svg>

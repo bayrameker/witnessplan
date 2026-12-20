@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import json
-from pathlib import Path
 import unittest
+from pathlib import Path
+
 from examples.dispatch_lab import (
     MODEL,
     REVISED,
@@ -56,7 +57,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(unknown["trace"]["next"], {"stop": "budget_exceeded"})
 
     def test_published_trace_and_stale_control(self):
-        results = Path(__file__).parent / "docs/results"
+        results = Path(__file__).resolve().parents[1] / "docs/results"
         trace = json.loads((results / "trace.json").read_text())
         self.assertEqual(
             verify_trace(MODEL, trace, snapshot=SNAPSHOT, budget=15),
