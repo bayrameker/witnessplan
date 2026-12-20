@@ -1,0 +1,28 @@
+# Six possible routes. A closed attempt wrote one order or none.
+read high 1
+read middle 1
+read low 1
+read s0_0 1
+read s0_1 1
+read s1_0 1
+read s1_1 1
+read s2_0 1
+read s2_1 1
+read s3_0 1
+read s3_1 1
+read s4_0 1
+read s4_1 1
+read s5_0 1
+read s5_1 1
+case route0_effect0 000000000000000 -> hold retry
+case route0_effect1 000110000000000 -> hold
+case route1_effect0 001000000000000 -> hold retry
+case route1_effect1 001001100000000 -> hold
+case route2_effect0 010000000000000 -> hold retry
+case route2_effect1 010000011000000 -> hold
+case route3_effect0 011000000000000 -> hold retry
+case route3_effect1 011000000110000 -> hold
+case route4_effect0 100000000000000 -> hold retry
+case route4_effect1 100000000001100 -> hold
+case route5_effect0 101000000000000 -> hold retry
+case route5_effect1 101000000000011 -> hold

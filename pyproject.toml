@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "witnessplan"
-version = "0.6.0"
-description = "Compile finite observation contracts into decision trees or checkable impossibility witnesses."
+version = "0.7.0"
+description = "Plan and check what an agent must read and retain to recover a decision under failures."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "AGPL-3.0-only"

@@ -478,8 +478,73 @@ def retry_evidence():
     )
 
 
+def retention():
+    """Show why individual route pairs fit, yet the worker needs three tags."""
+    run = json.loads((ASSETS.parent / "results/restart.json").read_text())
+    choices = run["frontier"]
+    groups = {}
+    for trial in run["runs"]:
+        groups.setdefault(trial["tag"], set()).add(trial["route"])
+    parts = [
+        _text(35, 44, "What must survive a restart?", "heading", "start"),
+        _text(
+            35,
+            78,
+            "Six routes   /   One possible failed read   /   Every attempt costs one",
+            "caption",
+            "start",
+        ),
+        '<path d="M34 104H1006M34 312H1006" stroke="#bfd1d9"/>',
+    ]
+    for y, label in ((144, "Read budget"), (208, "Tags needed"), (272, "Bits per tag")):
+        parts.append(_text(35, y, label, "heading", "start"))
+    for i, point in enumerate(choices):
+        x = 278 + 114 * i
+        selected = point["budget"] == run["max_cost"]
+        if selected:
+            parts.append(
+                f'<rect x="{x - 48}" y="114" width="96" height="186" rx="8" fill="#c5ece3"/>'
+            )
+        for y, field in ((144, "budget"), (208, "messages"), (272, "bits")):
+            v = point[field]
+            parts.append(
+                _text(
+                    x,
+                    y,
+                    "×" if v is None else v,
+                    "code " + ("no" if v is None else "yes" if selected else ""),
+                )
+            )
+    parts.append(_text(35, 358, "At three reads", "heading yes", "start"))
+    for tag, routes in sorted(groups.items()):
+        x = 242 + 261 * tag
+        label = " or ".join(map(str, sorted(routes)))
+        parts.extend(
+            [
+                f'<rect x="{x}" y="326" width="242" height="48" rx="6" fill="#e1eaef"/>',
+                _text(x + 121, 357, f"{tag:02b}  →  route {label}", "code"),
+            ]
+        )
+    parts.append(
+        _text(
+            35,
+            416,
+            "×   No exact decision fits. Bits count route information only. The host still needs the intent and policy version.",
+            "caption",
+            "start",
+        )
+    )
+    return _svg(
+        "Durable route information versus recovery reads",
+        "Three reads require three labels. Four reads require two labels. Seven reads need no route information.",
+        448,
+        "\n".join(parts),
+    )
+
+
 def figures():
     return {
+        "retention.svg": retention(),
         "evidence.svg": retry_evidence(),
         "order.svg": retry_trace(),
         "first-reads.svg": first_reads(),

@@ -18,6 +18,8 @@ from .preflight import preflight
 from .preflight_check import verify_preflight
 from .resilience import resilience
 from .resilience_check import run_resilient, verify_resilient_policy
+from .retention import retain
+from .retention_check import RecoveryPlan, verify_retention
 from .reviews import review, verify_review
 from .revision import compare, extend
 from .session import run_session, verify_trace
@@ -27,6 +29,7 @@ __all__ = [
     "Case",
     "Limit",
     "Model",
+    "RecoveryPlan",
     "assess",
     "audit",
     "audit_incident_policy",
@@ -44,6 +47,7 @@ __all__ = [
     "require",
     "resilience",
     "restrict",
+    "retain",
     "review",
     "run_incident",
     "run_resilient",
@@ -59,5 +63,6 @@ __all__ = [
     "verify_trace",
     "verify_incident_policy",
     "verify_resilient_policy",
+    "verify_retention",
     "verify_review",
 ]

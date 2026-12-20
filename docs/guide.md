@@ -6,6 +6,7 @@ Run these commands from the repository root. [Start with the dispatch lab](../RE
 
 | Question | Command |
 | --- | --- |
+| How much early information must survive a restart? | [retain and check-retention](retention.md) |
 | What must be captured before dispatch? | [preflight](preflight.md) |
 | Is the action the agent proposed permitted given the current evidence? | [assess](decisions.md) |
 | What should the application do next if any allowed action will do? | [plan](#replan-from-what-is-already-known) |

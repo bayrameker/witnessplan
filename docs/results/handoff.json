@@ -1,0 +1,32 @@
+{
+  "examples": [
+    {
+      "failures": 0,
+      "budget": 1,
+      "messages_by_early_budget": [
+        null,
+        null,
+        4,
+        2,
+        2
+      ],
+      "diagonal_messages": 2
+    },
+    {
+      "failures": 1,
+      "budget": 2,
+      "messages_by_early_budget": [
+        null,
+        null,
+        4,
+        2,
+        2
+      ],
+      "diagonal_messages": 2
+    }
+  ],
+  "tables": 256,
+  "comparisons": 1024,
+  "impossible": 592,
+  "feasible": 432
+}

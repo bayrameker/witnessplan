@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="448" viewBox="0 0 1040 448" role="img" aria-labelledby="title description">
+<title id="title">Durable route information versus recovery reads</title>
+<desc id="description">Three reads require three labels. Four reads require two labels. Seven reads need no route information.</desc>
+<style>
+text { font: 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill:#152f43 }
+.heading { font-weight:600; font-size:23px }
+.caption { font-size:18px; fill:#465d70 }
+.code { font: 600 19px "IBM Plex Mono", monospace }
+.yes { fill:#086557 }
+.no { fill:#a03623 }
+</style>
+<rect width="1040" height="448" fill="#f7f9fa"/>
+<text class="heading" text-anchor="start" x="35" y="44">What must survive a restart?</text>
+<text class="caption" text-anchor="start" x="35" y="78">Six routes   /   One possible failed read   /   Every attempt costs one</text>
+<path d="M34 104H1006M34 312H1006" stroke="#bfd1d9"/>
+<text class="heading" text-anchor="start" x="35" y="144">Read budget</text>
+<text class="heading" text-anchor="start" x="35" y="208">Tags needed</text>
+<text class="heading" text-anchor="start" x="35" y="272">Bits per tag</text>
+<text class="code " text-anchor="middle" x="278" y="144">1</text>
+<text class="code no" text-anchor="middle" x="278" y="208">×</text>
+<text class="code no" text-anchor="middle" x="278" y="272">×</text>
+<text class="code " text-anchor="middle" x="392" y="144">2</text>
+<text class="code " text-anchor="middle" x="392" y="208">6</text>
+<text class="code " text-anchor="middle" x="392" y="272">3</text>
+<rect x="458" y="114" width="96" height="186" rx="8" fill="#c5ece3"/>
+<text class="code yes" text-anchor="middle" x="506" y="144">3</text>
+<text class="code yes" text-anchor="middle" x="506" y="208">3</text>
+<text class="code yes" text-anchor="middle" x="506" y="272">2</text>
+<text class="code " text-anchor="middle" x="620" y="144">4</text>
+<text class="code " text-anchor="middle" x="620" y="208">2</text>
+<text class="code " text-anchor="middle" x="620" y="272">1</text>
+<text class="code " text-anchor="middle" x="734" y="144">5</text>
+<text class="code " text-anchor="middle" x="734" y="208">2</text>
+<text class="code " text-anchor="middle" x="734" y="272">1</text>
+<text class="code " text-anchor="middle" x="848" y="144">6</text>
+<text class="code " text-anchor="middle" x="848" y="208">2</text>
+<text class="code " text-anchor="middle" x="848" y="272">1</text>
+<text class="code " text-anchor="middle" x="962" y="144">7</text>
+<text class="code " text-anchor="middle" x="962" y="208">1</text>
+<text class="code " text-anchor="middle" x="962" y="272">0</text>
+<text class="heading yes" text-anchor="start" x="35" y="358">At three reads</text>
+<rect x="242" y="326" width="242" height="48" rx="6" fill="#e1eaef"/>
+<text class="code" text-anchor="middle" x="363" y="357">00  →  route 0 or 5</text>
+<rect x="503" y="326" width="242" height="48" rx="6" fill="#e1eaef"/>
+<text class="code" text-anchor="middle" x="624" y="357">01  →  route 1 or 4</text>
+<rect x="764" y="326" width="242" height="48" rx="6" fill="#e1eaef"/>
+<text class="code" text-anchor="middle" x="885" y="357">10  →  route 2 or 3</text>
+<text class="caption" text-anchor="start" x="35" y="416">×   No exact decision fits. Bits count route information only. The host still needs the intent and policy version.</text>
+</svg>

@@ -21,6 +21,8 @@ from .preflight import preflight
 from .preflight_check import verify_preflight
 from .reporting import render
 from .resilience import resilience
+from .retention import retain
+from .retention_check import verify_retention
 from .reviews import review, verify_review
 from .revision import compare, extend
 from .solver import synthesize
@@ -40,6 +42,8 @@ def _arguments(argv):
             "check-incidents",
             "Test a saved tree against the installed routes without replanning",
         ),
+        ("retain", "Minimize the number of early values retained as recovery tags"),
+        ("check-retention", "Check a recovery partition and prove its tag count"),
         (
             "preflight",
             "Find the least evidence needed before a write to permit recovery",
@@ -71,7 +75,7 @@ def _arguments(argv):
         if name in ("assess", "check-decision"):
             p.add_argument("action", help="proposed action declared by the model")
             p.add_argument("--snapshot", required=True)
-        if name in ("preflight", "check-preflight"):
+        if name in ("preflight", "check-preflight", "retain", "check-retention"):
             p.add_argument("action", help="action to classify after dispatch")
             p.add_argument(
                 "--before",
@@ -92,8 +96,8 @@ def _arguments(argv):
                 default=0,
                 help="number of possible failed recovery reads",
             )
-            if name == "check-preflight":
-                p.add_argument("file", help="preflight JSON or - for stdin")
+            if name in ("check-preflight", "check-retention"):
+                p.add_argument("file", help="saved plan JSON or - for stdin")
         if name == "diagnose":
             p.add_argument("--format", choices=("json", "antt"), default="json")
             p.add_argument(
@@ -317,13 +321,17 @@ def _run(args, model):
         if hasattr(args, "given")
         else {}
     )
-    if args.command in ("preflight", "check-preflight"):
+    if args.command in ("preflight", "check-preflight", "retain", "check-retention"):
         params = dict(before=args.before, budget=args.budget, failures=args.failures)
-        if args.command == "check-preflight":
+        if args.command == "check-retention":
+            report = _load(args.file)
+            verify_retention(model, args.action, report, **params)
+        elif args.command == "check-preflight":
             report = _load(args.file)
             verify_preflight(model, args.action, report, **params)
         else:
-            report = preflight(model, args.action, **params)
+            planner = retain if args.command == "retain" else preflight
+            report = planner(model, args.action, **params)
             print(json.dumps(report, indent=2))
         return int(report["status"] != "feasible")
     if args.command in ("diagnose", "check-incidents"):

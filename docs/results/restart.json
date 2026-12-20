@@ -1,0 +1,3123 @@
+{
+  "frontier": [
+    {
+      "budget": 1,
+      "messages": null,
+      "bits": null
+    },
+    {
+      "budget": 2,
+      "messages": 6,
+      "bits": 3
+    },
+    {
+      "budget": 3,
+      "messages": 3,
+      "bits": 2
+    },
+    {
+      "budget": 4,
+      "messages": 2,
+      "bits": 1
+    },
+    {
+      "budget": 5,
+      "messages": 2,
+      "bits": 1
+    },
+    {
+      "budget": 6,
+      "messages": 2,
+      "bits": 1
+    },
+    {
+      "budget": 7,
+      "messages": 1,
+      "bits": 0
+    }
+  ],
+  "process_pairs": 12,
+  "schedules": 156,
+  "max_cost": 3,
+  "wrong_tag_false_allows": 6,
+  "runs": [
+    {
+      "route": 0,
+      "committed": false,
+      "tag": 0,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s0_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s5_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s1_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s4_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": true,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 0,
+      "committed": true,
+      "tag": 0,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s0_1",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s1_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s4_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": false,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 1,
+      "committed": false,
+      "tag": 1,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s1_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s4_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s2_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s3_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": true,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 1,
+      "committed": true,
+      "tag": 1,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s1_1",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s2_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s3_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": false,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 2,
+      "committed": false,
+      "tag": 2,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s2_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s3_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s0_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s5_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": true,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 2,
+      "committed": true,
+      "tag": 2,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s2_1",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 1,
+          "next": {
+            "act": "deny"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s0_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s5_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": false,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 3,
+      "committed": false,
+      "tag": 2,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s2_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s3_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s0_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s5_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": true,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 3,
+      "committed": true,
+      "tag": 2,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s2_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s3_1",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s2_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s3_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s0_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s5_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": false,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 4,
+      "committed": false,
+      "tag": 1,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s1_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s4_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s2_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s3_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": true,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 4,
+      "committed": true,
+      "tag": 1,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s1_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s4_1",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s1_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s4_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s2_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s3_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": false,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 5,
+      "committed": false,
+      "tag": 0,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s0_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s5_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "allow"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "allow"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s1_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s4_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": true,
+      "repeated_written": false,
+      "final_orders": 1
+    },
+    {
+      "route": 5,
+      "committed": true,
+      "tag": 0,
+      "traces": [
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s0_1",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": null
+            },
+            {
+              "read": "s5_1",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 3,
+          "next": {
+            "act": "deny"
+          }
+        },
+        {
+          "events": [
+            {
+              "read": "s0_0",
+              "snapshot": "one-closed-intent",
+              "value": 0
+            },
+            {
+              "read": "s5_0",
+              "snapshot": "one-closed-intent",
+              "value": 1
+            }
+          ],
+          "spent": 2,
+          "next": {
+            "act": "deny"
+          }
+        }
+      ],
+      "wrong_tag": {
+        "events": [
+          {
+            "read": "s1_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          },
+          {
+            "read": "s4_0",
+            "snapshot": "one-closed-intent",
+            "value": 0
+          }
+        ],
+        "spent": 2,
+        "next": {
+          "act": "allow"
+        }
+      },
+      "wrong_tag_written": false,
+      "stale_written": false,
+      "first_written": false,
+      "repeated_written": false,
+      "final_orders": 1
+    }
+  ]
+}

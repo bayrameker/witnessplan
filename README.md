@@ -6,7 +6,7 @@ The order request times out. The account now shows **18 orders**.
 
 Perhaps it had 17 and the last request succeeded. Perhaps it had 18 and nothing happened. A second lookup still says 18. The most useful read was the one the agent could have made **before** sending the request.
 
-WitnessPlan checks a proposed action against a finite model of your system. It finds the cheapest evidence to retain before dispatch, builds a recovery plan for a given budget and shows two conflicting histories when no decision is possible. An independent checker can replay the plan and the argument that a cheaper one fails. Your application controls every write.
+WitnessPlan checks a proposed action against a finite model of your system. It can find the cheapest reads before dispatch or, given those observations, compute how many bits must survive a restart. It builds a recovery plan for each possible record and explains when the budget is too small. An independent checker can replay the plan and the argument that a cheaper one fails. Your application controls every write.
 
 [Quick start](#try-a-four-row-contract) · [Evidence from published traces](docs/retry-replay.md) · [Design a recovery plan](docs/preflight.md) · [Run the incident lab](docs/incidents.md) · [Verification](VERIFICATION.md) · [Architecture](docs/architecture.md)
 
@@ -19,6 +19,18 @@ In a reanalysis of **637 first retries** from [SafeRetry-Bench](https://arxiv.or
 The difficult cases cut both ways. Withholding all 214 uncertain retries would also withhold 98 necessary ones. We replayed each prefix in the mock service under both possible outcomes. A further lookup alone resolved none of those 428 replays. With a baseline before the write and a lookup afterward, all 428 became distinguishable.
 
 The analysis treats each initial aggregate as unknown and stable except for this write. A rule written specifically for these tasks reached the same decisions as our replay. [Inspect the controls, assumptions and reproduction commands](docs/retry-replay.md). Counts are our analysis of Boao Dong’s [published run data](https://github.com/markd88/saferetry-bench/tree/0a0a61da5186bad2d0c6d6ca904bf6160d167ee7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## What if a different worker has to finish the job?
+
+An order could land on any of six shards. The first worker knows the destination. Its replacement has three lookups, one of which might fail. **How much of the route must the first worker save?**
+
+Two bits suffice. Save a tag identifying a pair of shards. If the first lookup fails, try its alternate reader. If both shards report absence, the closed attempt did not commit. The same three attempts cannot rule out a commit on a third shard.
+
+![Minimum route information for six destinations with one possible failure. A budget of two needs three bits, three needs two bits, four needs one bit and seven needs none.](docs/assets/retention.svg)
+
+Every pair of routes can share a tag. **No triple can.** Testing pairs alone would miss the storage requirement entirely. The [planner and checker](docs/retention.md) agree on the minimum and supply a recovery tree for each tag.
+
+We terminated 12 writers after their attempts closed and started fresh workers against SQLite. All 156 scheduled decisions were correct. When we substituted another valid tag, **all six committed orders received a false retry permission**. Comparing the supplied tag with the original record inside the write transaction stopped every one. [Read the traces](docs/results/restart.json) or [run the experiment](examples/restart_lab.py).
 
 ## Try a four-row contract
 
@@ -33,7 +45,8 @@ python3 -m witnessplan check-preflight examples/counter.wp retry plan.json --bef
 
 | Your decision | Start here |
 | --- | --- |
-| What evidence must survive dispatch? | [Plan before the write](docs/preflight.md) |
+| How many bits must survive a restart? | [Size a recovery record](docs/retention.md) |
+| What must the first worker read? | [Plan before the write](docs/preflight.md) |
 | Could a stale read fool our existing policy? | [Replay the policy](docs/incidents.md#check-a-saved-rule) |
 | Which source should we upgrade? | [Price a repair](docs/incidents.md#price-the-repair) |
 | May this particular proposal proceed? | [Check a snapshot](docs/decisions.md) |
@@ -158,7 +171,7 @@ python3 -m examples.reproduce
 original  receipt_exists    retry         2 SQLite rows
 revised   audit_receipt     use_receipt   1 SQLite row
 Current policy passed 4/5 cases. Candidate passed 5/5.
-Verified both audits, seven diagrams and the HTTP 503 trace.
+Verified both audits, eight diagrams and the HTTP 503 trace.
 ```
 
 The counts come from controlled HTTP and SQLite runs. Costs are illustrative weights. [Generate a review](docs/review.md) to compare both paths or [run the same review in CI](docs/review.md#make-the-check-useful-in-ci).
