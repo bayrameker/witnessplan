@@ -1,0 +1,40 @@
+{
+  "packing_comparisons": 721,
+  "six_shards": [
+    {
+      "receipt_cost": 1,
+      "messages_by_budget_1_to_8": [
+        null,
+        6,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "receipt_cost": 2,
+      "messages_by_budget_1_to_8": [
+        null,
+        null,
+        6,
+        3,
+        2,
+        2,
+        2,
+        1
+      ]
+    }
+  ],
+  "lost_reader_witnesses": {
+    "shard0": "000",
+    "shard1": "001",
+    "shard2": "010",
+    "shard3": "011",
+    "shard4": "100",
+    "shard5": "101",
+    "receipt0": "000"
+  }
+}

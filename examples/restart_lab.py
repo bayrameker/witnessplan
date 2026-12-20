@@ -60,15 +60,40 @@ def writer(route, effect):
     os._exit(73)  # Only called in the disposable writer subprocess.
 
 
-def apply_once(db, decision, tag, *, revision=REVISION):
-    """The host binds a decision to a durable row and consumes it atomically."""
-    if decision["next"] != {"act": "allow"}:
+def evaluate(db, plan, tag, *, closed, missing=None):
+    def observe(key):
+        if key == missing:
+            return LABEL, None
+        shard = int(key.split("_")[0][1:])
+        (found,) = db.execute(
+            "SELECT EXISTS(SELECT 1 FROM orders WHERE shard=?)", (shard,)
+        ).fetchone()
+        return LABEL, found
+
+    return plan.recover(tag, observe, snapshot=LABEL, closed=closed)
+
+
+def apply_once(db, *, tag, revision=REVISION):
+    """Use only the installed plan and fresh reads from the write transaction."""
+    if type(tag) is not int or revision != REVISION:
         return False
+    plan = installed()
     with db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute(
+            "SELECT tag FROM recovery WHERE intent=? AND policy=? AND state='closed'",
+            (LABEL, REVISION),
+        ).fetchone()
+        if row is None or row[0] != tag:
+            return False
+        # A caller cannot pair an allow from a different tag with this record.
+        decision = evaluate(db, plan, row[0], closed=True)
+        if decision["next"] != {"act": "allow"}:
+            return False
         cursor = db.execute(
             "UPDATE recovery SET state='consumed' WHERE intent=? "
             "AND policy=? AND tag=? AND state='closed'",
-            (LABEL, revision, tag),
+            (LABEL, REVISION, row[0]),
         )
         if cursor.rowcount != 1:
             return False
@@ -85,16 +110,7 @@ def reader():
     ).fetchone()
 
     def run(missing, value):
-        def observe(key):
-            if key == missing:
-                return LABEL, None
-            shard = int(key.split("_")[0][1:])
-            (found,) = db.execute(
-                "SELECT EXISTS(SELECT 1 FROM orders WHERE shard=?)", (shard,)
-            ).fetchone()
-            return LABEL, found
-
-        return plan.recover(value, observe, snapshot=LABEL, closed=state == "closed")
+        return evaluate(db, plan, value, closed=state == "closed", missing=missing)
 
     traces = [run(key, tag) for key in (None, *MODEL.reads[len(BEFORE) :])]
     # Deliberately substitute another well-formed label. This control shows
@@ -103,11 +119,11 @@ def reader():
     db.close()
     db = sqlite3.connect("attempt.db")
     try:
-        # Keep the no-outage decision fixed across two attempts to consume it.
-        rejected = apply_once(db, wrong, (tag + 1) % 3)
-        stale = apply_once(db, traces[0], tag, revision="outdated")
-        first = apply_once(db, traces[0], tag)
-        repeated = apply_once(db, traces[0], tag)
+        # The transactional attempts do not accept a precomputed decision.
+        rejected = apply_once(db, tag=(tag + 1) % 3)
+        stale = apply_once(db, tag=tag, revision="outdated")
+        first = apply_once(db, tag=tag)
+        repeated = apply_once(db, tag=tag)
         (orders,) = db.execute("SELECT count(*) FROM orders").fetchone()
     finally:
         db.close()

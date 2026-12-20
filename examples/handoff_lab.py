@@ -3,6 +3,7 @@
 
 from functools import cache
 import json
+from itertools import product
 
 from witnessplan.model import Case, Model, parse
 from witnessplan.retention import retain
@@ -113,12 +114,12 @@ def study():
     for seed in range(256):
         text, before = sample(seed)
         model = parse(text)
-        for e in (0, 2, 4, 9):
+        for e, k in product((0, 2, 4, 9), (0, 1)):
             args = dict(
                 before=before,
                 budget=(seed // 16) % 7 + 1,
                 early_budget=e,
-                failures=(seed // 8) % 2,
+                failures=k,
             )
             result = joint(model, "go", **args)
             reference = oracle(model, "go", **args)

@@ -30,7 +30,9 @@ Two bits suffice. Save a tag identifying a pair of shards. If the first lookup f
 
 Every pair of routes can share a tag. **No triple can.** Testing pairs alone would miss the storage requirement entirely. The [planner and checker](docs/retention.md) agree on the minimum and supply a recovery tree for each tag.
 
-We terminated 12 writers after their attempts closed and started fresh workers against SQLite. All 156 scheduled decisions were correct. When we substituted another valid tag, **all six committed orders received a false retry permission**. Comparing the supplied tag with the original record inside the write transaction stopped every one. [Read the traces](docs/results/restart.json) or [run the experiment](examples/restart_lab.py).
+We terminated 12 writers after their attempts closed and started fresh workers against SQLite. All 156 scheduled decisions were correct. When we substituted another valid tag, **all six committed orders received a false retry permission**. The host checked the original record and recomputed permission inside the write transaction. No duplicate was inserted. [Read the traces](docs/results/restart.json) or [run the experiment](examples/restart_lab.py).
+
+**Does each shard need two readers?** In a second contract, six shard lookups and one shared receipt give the same guarantees as twelve shard lookups. The receipt must cover every shard and cost one unit. Raise that cost to two and the three-unit budget now needs six tags. [Compare the designs](docs/retention.md#can-one-shared-receipt-replace-six-alternates).
 
 ## Try a four-row contract
 

@@ -26,7 +26,7 @@
     }
   ],
   "tables": 256,
-  "comparisons": 1024,
-  "impossible": 592,
-  "feasible": 432
+  "comparisons": 2048,
+  "impossible": 1335,
+  "feasible": 713
 }

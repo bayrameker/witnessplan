@@ -6,11 +6,21 @@ from copy import deepcopy
 from io import StringIO
 import json
 from pathlib import Path
+import sqlite3
 import unittest
 from unittest.mock import patch
 
+from examples.pooled_lab import study as pooled
 from examples.handoff_lab import study as handoff
-from examples.restart_lab import MODEL, OPTIONS, experiment
+from examples.restart_lab import (
+    LABEL,
+    REVISION,
+    MODEL,
+    OPTIONS,
+    apply_once,
+    evaluate,
+    experiment,
+)
 from examples.retention_oracle import oracle, sample, study
 from witnessplan import Limit, RecoveryPlan, main, parse, retain, verify_retention
 
@@ -28,6 +38,14 @@ class Retention(unittest.TestCase):
 
     def test_joint_early_cost_and_message_limit(self):
         self.assertEqual(handoff(), fixture("handoff"))
+
+    def test_shared_receipts_and_weighted_packing(self):
+        results = pooled()
+        self.assertEqual(results, fixture("pooled"))
+        self.assertEqual(len(results["lost_reader_witnesses"]), 7)
+        self.assertEqual(
+            [x["messages_by_budget_1_to_8"][2] for x in results["six_shards"]], [3, 6]
+        )
 
     def test_pairwise_separation_is_insufficient(self):
         self.assertEqual(MODEL, parse((ROOT / "examples/routes.wp").read_text()))
@@ -123,6 +141,32 @@ class Retention(unittest.TestCase):
         self.assertEqual(
             m["messages"], oracle(model, "go", before=keys, budget=4, failures=1)
         )
+
+    def test_foreign_verdict_cannot_be_paired_with_the_stored_tag(self):
+        plan = RecoveryPlan(MODEL, "retry", self.plan, **OPTIONS)
+        tag = plan.encode({"high": 0, "middle": 0, "low": 0})
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE orders(shard INTEGER)")
+        db.execute(
+            "CREATE TABLE recovery(intent TEXT, policy TEXT, tag INTEGER, state TEXT)"
+        )
+        with db:
+            db.execute(
+                "INSERT INTO recovery VALUES (?,?,?,'closed')", (LABEL, REVISION, tag)
+            )
+            db.execute("INSERT INTO orders VALUES (0)")
+        wrong = evaluate(db, plan, (tag + 1) % 3, closed=True)
+        self.assertEqual(wrong["next"], {"act": "allow"})
+        with patch("examples.restart_lab.installed", return_value=plan):
+            with self.assertRaises(TypeError):
+                apply_once(db, wrong, tag)
+            self.assertFalse(apply_once(db, tag=tag))
+            self.assertFalse(apply_once(db, tag=(tag + 1) % 3))
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM orders").fetchone(), (1,))
+            self.assertEqual(
+                db.execute("SELECT state FROM recovery").fetchone(), ("closed",)
+            )
 
     def test_writer_termination_and_guarded_retry(self):
         self.assertEqual(experiment(), fixture("restart"))
