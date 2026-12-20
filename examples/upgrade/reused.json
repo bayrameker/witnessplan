@@ -1,0 +1,12 @@
+{
+  "budget": 1,
+  "readers": {
+    "shard_0": ["berlin", "bremen"],
+    "shard_1": ["hamburg"],
+    "archive": ["berlin", "hamburg"]
+  },
+  "plan": {
+    "0": ["shard_0"],
+    "1": ["shard_0"]
+  }
+}

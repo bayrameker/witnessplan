@@ -26,6 +26,7 @@ from .reviews import review, verify_review
 from .revision import compare, extend
 from .session import run_session, verify_trace
 from .solver import common, conflict, synthesize
+from .upgrade import check_upgrade
 
 __all__ = [
     "Case",
@@ -37,6 +38,7 @@ __all__ = [
     "assess",
     "audit",
     "audit_incident_policy",
+    "check_upgrade",
     "common",
     "compare",
     "conflict",

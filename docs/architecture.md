@@ -28,6 +28,7 @@ The producer and checker share model parsing, projection and the translation to 
 
 | Task | Implementation | Start with this test |
 | --- | --- | --- |
+| Check a [deployment](upgrade.md) | [Lookup coverage and minimum covers](../witnessplan/upgrade.py) | [Exhaustive reader subsets and CLI tests](../tests/test_upgrade.py) |
 | Size a [recovery tag](retention.md) | [Partition search](../witnessplan/retention.py) and [checker and runner](../witnessplan/retention_check.py) | [Explicit partitions](../examples/retention_oracle.py) and [restart tests](../tests/test_retention.py) |
 | Price [evidence before dispatch](preflight.md) | [Two-stage planner](../witnessplan/preflight.py) and [proof checker](../witnessplan/preflight_check.py) | [Explicit hidden failures](../tests/test_preflight.py) |
 | Reanalyze [archived retry attempts](retry-replay.md) | [Two-hypothesis replay](../examples/retry_replay.py) | [Counter controls](../tests/test_retry_replay.py) |

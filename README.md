@@ -1,6 +1,6 @@
 # WitnessPlan
 
-**Test what happens when an AI agent retries a write.** Python 3.10+ · Standard library · Runs offline
+**Test how AI agents recover interrupted work.** Python 3.10+ · Standard library · Runs offline
 
 An order request times out. Two workers take over. Each looks up the order and correctly finds nothing. Each places the order. The customer gets two.
 
@@ -25,6 +25,17 @@ python3 -m witnessplan race --html > retry-lab.html
 | Applies a saved local intent with `SQLiteEffects` | 0 | 60 | 0 |
 
 **The third rule prevents every duplicate and still loses 16 orders.** Both workers checked too early and nobody went back. Each row covers the same 30 event sequences with two possible outcomes of the first attempt. These counts describe the experiment. [Inspect the assumptions, traces and exit codes](docs/recovery.md).
+
+## Can a new worker finish yesterday’s order?
+
+A checkpoint says to check shard `0`. After a deployment, Hamburg orders live on shard `1`. The checkpoint loads, the lookup succeeds, and the worker can still miss a book that has already shipped.
+
+[Check a deployment before old jobs resume](docs/upgrade.md). The first example shows the missed receipt and exits 1. The second uses an existing archive to resolve the same order within the same one-read budget.
+
+```sh
+python3 -m witnessplan upgrade examples/upgrade/saved.json examples/upgrade/reused.json
+python3 -m witnessplan upgrade examples/upgrade/saved.json examples/upgrade/repaired.json
+```
 
 ## Test your rule in Python
 
@@ -51,6 +62,7 @@ The example trusts an earlier lookup. [Change the rule and add a final check](do
 | You own a local SQLite write | [Save the intent and recover it after a crash](docs/recovery.md#recover-a-local-write). |
 | The only evidence is a total or balance | [Plan what to read before the write](docs/preflight.md). |
 | A different worker may take over | [Compute what must survive a restart](docs/retention.md). |
+| A deployment changes the meaning of a saved tag | [Check the new worker’s lookup plan](docs/upgrade.md). |
 | A successful lookup can be stale | [Replay the policy under lag and outages](docs/incidents.md). |
 
 A fresh HTTP request ID cannot tell you whether an earlier order committed. If an earlier request can still finish and the provider cannot suppress duplicates, keep the task unresolved until you can reconcile it. SQLite cannot make a remote tool call atomic.

@@ -26,6 +26,7 @@ from .retention_check import verify_retention
 from .reviews import review, verify_review
 from .revision import compare, extend
 from .solver import synthesize
+from .upgrade import InvalidUpgrade, check_upgrade, summarize_upgrade
 
 
 def unique(pairs):
@@ -37,6 +38,12 @@ def unique(pairs):
 def _arguments(argv):
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="command", required=True)
+    upgrade = sub.add_parser(
+        "upgrade", help="Check a new worker's lookup plan for saved tags"
+    )
+    upgrade.add_argument("saved", type=Path, help="frozen tag-to-route map")
+    upgrade.add_argument("candidate", type=Path, help="readers, plan and budget")
+    upgrade.add_argument("--json", action="store_true", help="emit per-tag results")
     race = sub.add_parser("race", help="Replay two workers recovering the same order")
     fmt = race.add_mutually_exclusive_group()
     fmt.add_argument(
@@ -510,10 +517,19 @@ def main(argv=None):
         print(json.dumps(results, indent=2) if args.json else summarize(results))
         return 0
     try:
+        if args.command == "upgrade":
+            result = check_upgrade(_load(args.saved), _load(args.candidate))
+            print(
+                json.dumps(result, indent=2) if args.json else summarize_upgrade(result)
+            )
+            return int(not result["passed"])
         return _run(args, parse(args.model.read_text(encoding="utf-8")))
     except Limit as e:
         print(str(e), file=sys.stderr)
         return 3
+    except InvalidUpgrade as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     except (OSError, ValueError, RecursionError) as exc:
         # Only parser diagnostics created here may expose a line number.
         message = (
