@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="342" viewBox="0 0 1040 342" role="img" aria-labelledby="title description">
+<title id="title">A duplicate write and a checked alternative</title>
+<desc id="description">The stale primary leads to retry and two rows. The audit ledger leads to using the existing receipt and one row.</desc>
+<style>
+text { font: 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill:#152f43 }
+.heading { font-weight:600; font-size:23px }
+.caption { font-size:18px; fill:#465d70 }
+.code { font: 600 19px "IBM Plex Mono", monospace }
+.yes { fill:#086557 }
+.no { fill:#a03623 }
+</style>
+<rect width="1040" height="342" fill="#f7f9fa"/>
+<rect width="1040" height="74" fill="#132f40"/>
+<text x="30" y="46" class="heading" style="fill:white">One job committed before the HTTP 504.</text>
+<text x="1010" y="46" text-anchor="end" class="code" style="fill:#a3e6cf">INDEX MISS  /  ATTEMPT CLOSED</text>
+<text class="caption" text-anchor="middle" x="117" y="116">Policy</text>
+<text class="caption" text-anchor="middle" x="365" y="116">Receipt check</text>
+<text class="caption" text-anchor="middle" x="651" y="116">Decision</text>
+<text class="caption" text-anchor="middle" x="909" y="116">SQLite result</text>
+<text class="heading" text-anchor="middle" x="117" y="171">Current</text>
+<text class="caption" text-anchor="middle" x="117" y="197">6 units</text>
+<path d="M204 176H820" stroke="#79919d" stroke-width="2"/>
+<rect x="231" y="146" width="268" height="60" rx="6" fill="white" stroke="#adc2ce"/>
+<text class="code" text-anchor="middle" x="365" y="183">receipt_exists = 0</text>
+<rect x="547" y="146" width="208" height="60" rx="6" fill="white" stroke="#adc2ce"/>
+<text class="code" text-anchor="middle" x="651" y="183">retry</text>
+<rect x="814" y="146" width="190" height="60" rx="6" fill="#fbe7df"/>
+<text x="909" y="183" text-anchor="middle" class="heading" style="fill:#a03623">2 rows</text>
+<path d="M218 171l10 5-10 5" fill="#79919d"/>
+<path d="M534 171l10 5-10 5" fill="#79919d"/>
+<path d="M801 171l10 5-10 5" fill="#79919d"/>
+<text class="heading" text-anchor="middle" x="117" y="272">Candidate</text>
+<text class="caption" text-anchor="middle" x="117" y="298">11 units</text>
+<path d="M204 277H820" stroke="#79919d" stroke-width="2"/>
+<rect x="231" y="247" width="268" height="60" rx="6" fill="white" stroke="#adc2ce"/>
+<text class="code" text-anchor="middle" x="365" y="284">audit_receipt = 1</text>
+<rect x="547" y="247" width="208" height="60" rx="6" fill="white" stroke="#adc2ce"/>
+<text class="code" text-anchor="middle" x="651" y="284">use_receipt</text>
+<rect x="814" y="247" width="190" height="60" rx="6" fill="#d9efe8"/>
+<text x="909" y="284" text-anchor="middle" class="heading" style="fill:#086557">1 row</text>
+<path d="M218 272l10 5-10 5" fill="#79919d"/>
+<path d="M534 272l10 5-10 5" fill="#79919d"/>
+<path d="M801 272l10 5-10 5" fill="#79919d"/>
+</svg>

@@ -1,10 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Replay the README counterexample and verify both diagrams locally."""
+"""Replay the README counterexample and verify three diagrams locally."""
 
 import json
 from pathlib import Path
 
-from witnessplan import audit, compare, restrict, verify_audit, verify_trace
+from witnessplan import (
+    audit,
+    compare,
+    restrict,
+    review,
+    verify_audit,
+    verify_review,
+    verify_trace,
+)
 
 from .dispatch_lab import MODEL, REVISED, SNAPSHOT, stale_control, trial
 from .figures import ASSETS, GIVEN, figures
@@ -32,6 +40,15 @@ def reproduce():
         saved = json.loads((RESULTS / (label + ".json")).read_text())
         if saved != report:
             raise ValueError("availability audit changed")
+    report = review(MODEL, REVISED)
+    if verify_review(MODEL, REVISED, report) != "block":
+        raise ValueError("the baseline should fail the revised contract")
+    rerun = review(REVISED, REVISED, report["candidate"])
+    if rerun["gate"] != "pass":
+        raise ValueError("the candidate failed replay")
+    print(
+        f"Current policy passed {len(report['cases']) - report['failed']}/{len(report['cases'])} cases. Candidate passed {len(rerun['cases'])}/{len(rerun['cases'])}."
+    )
     for name, svg in figures().items():
         if (ASSETS / name).read_bytes() != svg.encode():
             raise ValueError(f"{name} is out of date")
@@ -39,7 +56,7 @@ def reproduce():
     verify_trace(MODEL, trace, snapshot=SNAPSHOT, budget=15)
     if trace != json.loads((RESULTS / "trace.json").read_text()):
         raise ValueError("outage trace changed")
-    print("Verified both audits, both diagrams and the HTTP 503 trace.")
+    print("Verified both audits, three diagrams and the HTTP 503 trace.")
 
 
 if __name__ == "__main__":

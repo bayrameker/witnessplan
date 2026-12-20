@@ -13,6 +13,7 @@ Start with [the two dispatch contracts](../examples/dispatch_stale.wp) and [the 
 
 | Task | Implementation | Start with this test |
 | --- | --- | --- |
+| Review the baseline and candidate | [reviews.py](../witnessplan/reviews.py) and [reporting.py](../witnessplan/reporting.py) | [Costs, missing reads and forged reports](../tests/test_review.py) |
 | Find every minimal set of required sources | [outages.py](../witnessplan/outages.py) | [Two contracts with different dependencies](../tests/test_audit.py) |
 | Check all outage claims without calling the producer | [audit_check.py](../witnessplan/audit_check.py) | [Missing, redundant and forged claims](../tests/test_audit.py) |
 | Select added reads or replay an old policy | [revision.py](../witnessplan/revision.py) | [Changed contracts](../tests/test_planning.py) |

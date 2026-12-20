@@ -12,6 +12,8 @@ from .check import require, verify
 from .model import Limit, parse, restrict
 from .outages import audit
 from .planning import plan, step, verify_plan
+from .reporting import render
+from .reviews import review, verify_review
 from .revision import compare, extend
 from .solver import synthesize
 
@@ -26,6 +28,8 @@ def _arguments(argv):
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="command", required=True)
     for name, help_text in [
+        ("review", "Review a policy change and propose a checked alternative"),
+        ("check-review", "Replay a JSON review without search"),
         ("audit", "Find minimal sufficient read sets and blocking outages"),
         ("check-audit", "Verify all outage witnesses and coverage"),
         ("compile", "Optimize a complete contract"),
@@ -71,13 +75,24 @@ def _arguments(argv):
             p.add_argument("--budget", type=int, required=True)
         if name == "step":
             p.add_argument("answers", nargs="?", default="{}")
-        if name == "compare":
+        if name in ("review", "check-review", "compare"):
             p.add_argument("updated", type=Path)
             p.add_argument(
                 "--policy",
                 type=Path,
-                help="saved policy, defaults to compiling the old contract",
+                help="pin the original policy certificate",
             )
+        if name in ("review", "check-review"):
+            p.add_argument(
+                "--budget", type=int, help="maximum read cost per revised case"
+            )
+        if name == "check-review":
+            p.add_argument("file", help="JSON review or - for stdin")
+        if name == "review":
+            p.add_argument(
+                "--format", choices=("markdown", "json", "html"), default="markdown"
+            )
+        if name == "compare":
             p.add_argument(
                 "--antt",
                 action="store_true",
@@ -88,15 +103,29 @@ def _arguments(argv):
     return cli.parse_args(argv)
 
 
-def _compare(args, model):
+def _revision(args, model):
     updated = parse(args.updated.read_text(encoding="utf-8"))
     cert = (
-        synthesize(model)
+        None
         if args.policy is None
         else json.loads(
             args.policy.read_text(encoding="utf-8"), object_pairs_hook=unique
         )
     )
+    if args.policy is not None:
+        require(isinstance(cert, dict))
+    if args.command == "check-review":
+        gate = verify_review(
+            model, updated, _load(args.file), policy=cert, budget=args.budget
+        )
+        print(json.dumps({"verified": "review", "gate": gate}))
+        return 0
+    if args.command == "review":
+        report = review(model, updated, cert, budget=args.budget)
+        print(render(report, args.format))
+        return int(report["gate"] == "block")
+    if cert is None:
+        cert = synthesize(model)
     result = compare(model, updated, cert)
     if args.antt:
         from .antt import regression
@@ -113,13 +142,17 @@ def _compare(args, model):
     return int(not result["compatible"])
 
 
-def _check(args, model, evidence):
+def _load(filename):
     raw = (
         sys.stdin.read()
-        if args.file == "-"
-        else Path(args.file).read_text(encoding="utf-8")
+        if filename == "-"
+        else Path(filename).read_text(encoding="utf-8")
     )
-    cert = json.loads(raw, object_pairs_hook=unique)
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def _check(args, model, evidence):
+    cert = _load(args.file)
     if args.command == "check-audit":
         verify_audit(model, cert)
         print(json.dumps({"verified": "audit"}))
@@ -174,8 +207,8 @@ def _run(args, model):
             return 1
     if args.command in ("check", "check-plan", "check-trace", "check-audit"):
         return _check(args, model, evidence)
-    if args.command == "compare":
-        return _compare(args, model)
+    if args.command in ("compare", "review", "check-review"):
+        return _revision(args, model)
     if args.command == "antt":
         return _emit(args, model, evidence)
     if args.command == "audit":

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "witnessplan"
-version = "0.4.0"
+version = "0.5.0"
 description = "Compile finite observation contracts into decision trees or checkable impossibility witnesses."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -23,3 +23,6 @@ Issues = "https://github.com/bayrameker/witnessplan/issues"
 [tool.setuptools]
 packages = ["witnessplan"]
 py-modules = ["witnessplan_antt", "witnessplan_check", "witnessplan_session"]
+
+[tool.setuptools.package-data]
+witnessplan = ["review.html"]

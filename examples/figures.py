@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Render the two dispatch figures from contract rows and checked audits."""
+"""Render the dispatch figures from contract rows and checked audits."""
 
+import json
 import sys
 from html import escape
 from pathlib import Path
 
-from witnessplan import audit, restrict, verify_audit
+from witnessplan import audit, restrict, review, verify_audit
 
 from .dispatch_lab import MODEL, REVISED
 
@@ -132,8 +133,72 @@ def availability():
     )
 
 
+def workflow():
+    """Compare policy predictions to the ledger for the same stale-receipt trial."""
+    report = review(MODEL, REVISED)
+    cases = [row for row in report["cases"] if row["issues"]]
+    if len(cases) != 1 or cases[0]["name"] != "stale_receipt":
+        raise ValueError("update the example for the new regression")
+    result = json.loads((ASSETS.parent / "results" / "matrix.json").read_text())[
+        "stale_receipt"
+    ]
+    parts = [
+        '<rect width="1040" height="74" fill="#132f40"/>',
+        '<text x="30" y="46" class="heading" style="fill:white">One job committed before the HTTP 504.</text>',
+        '<text x="1010" y="46" text-anchor="end" class="code" style="fill:#a3e6cf">INDEX MISS  /  ATTEMPT CLOSED</text>',
+    ]
+    for x, label in [
+        (117, "Policy"),
+        (365, "Receipt check"),
+        (651, "Decision"),
+        (909, "SQLite result"),
+    ]:
+        parts.append(_text(x, 116, label, "caption"))
+    for y, key, trial, title, shade, ink in [
+        (171, "current", "original", "Current", "#fbe7df", "#a03623"),
+        (272, "candidate", "revised", "Candidate", "#d9efe8", "#086557"),
+    ]:
+        path = cases[0][key]
+        actual = result[trial]
+        if (
+            actual["action"] != path["action"]
+            or actual["spent"] != path["cost"]
+            or actual["reads"] != [s["read"] for s in path["path"]]
+        ):
+            raise ValueError("ledger run and checked decision disagree")
+        last = path["path"][-1]
+        rows = actual["rows"]
+        parts.extend(
+            [
+                _text(117, y, title, "heading"),
+                _text(117, y + 26, f"{path['cost']} units", "caption"),
+                f'<path d="M204 {y + 5}H820" stroke="#79919d" stroke-width="2"/>',
+                f'<rect x="231" y="{y - 25}" width="268" height="60" rx="6" fill="white" stroke="#adc2ce"/>',
+                _text(365, y + 12, f"{last['read']} = {last['value']}", "code"),
+                f'<rect x="547" y="{y - 25}" width="208" height="60" rx="6" fill="white" stroke="#adc2ce"/>',
+                _text(651, y + 12, path["action"], "code"),
+                f'<rect x="814" y="{y - 25}" width="190" height="60" rx="6" fill="{shade}"/>',
+                f'<text x="909" y="{y + 12}" text-anchor="middle" class="heading" style="fill:{ink}">{rows} '
+                + ("rows" if rows != 1 else "row")
+                + "</text>",
+            ]
+        )
+        for x in (228, 544, 811):
+            parts.append(f'<path d="M{x - 10} {y}l10 5-10 5" fill="#79919d"/>')
+    return _svg(
+        "A duplicate write and a checked alternative",
+        "The stale primary leads to retry and two rows. The audit ledger leads to using the existing receipt and one row.",
+        342,
+        "\n".join(parts),
+    )
+
+
 def figures():
-    return {"collision.svg": collision(), "availability.svg": availability()}
+    return {
+        "workflow.svg": workflow(),
+        "collision.svg": collision(),
+        "availability.svg": availability(),
+    }
 
 
 if __name__ == "__main__":

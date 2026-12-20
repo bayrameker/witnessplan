@@ -8,6 +8,7 @@ from .cli import main, unique
 from .model import Case, Limit, Model, matching, parse, restrict
 from .outages import audit
 from .planning import plan, step, verify_plan
+from .reviews import review, verify_review
 from .revision import compare, extend
 from .session import run_session, verify_trace
 from .solver import common, conflict, synthesize
@@ -27,6 +28,7 @@ __all__ = [
     "plan",
     "require",
     "restrict",
+    "review",
     "run_session",
     "step",
     "synthesize",
@@ -35,4 +37,5 @@ __all__ = [
     "verify_audit",
     "verify_plan",
     "verify_trace",
+    "verify_review",
 ]

@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WitnessPlan · Policy review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e40;--muted:#516677;--mint:#036658;--rust:#a93418;--line:#d5dfe3;--paper:#f6f8f9}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main,header>div{max-width:1160px;margin:auto;padding:0 32px}
+header{background:#102b3e;color:white}
+header>div,.brand,.split,nav,.topline,.node,.end{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{min-height:70px;padding-block:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:600;letter-spacing:-.7px}
+.brand svg{width:32px}
+nav{flex-wrap:wrap}
+button{color:inherit;font:inherit;cursor:pointer;background:white}
+nav button{background:transparent;border:1px solid #79919c;border-radius:6px;padding:7px 14px;font-size:15px;font-weight:500}
+nav button:last-child{background:#b6edda;color:#103e39;border-color:transparent}
+button:hover{filter:brightness(.94)}
+button:focus-visible,summary:focus-visible{outline:3px solid #1589d6;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4.2vw,45px);line-height:1.13;font-weight:600;letter-spacing:-1.6px}
+h2,h3{font-size:20px;font-weight:600;letter-spacing:-.4px}
+code,.mono,small,.flag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px;overflow-wrap:anywhere}
+small,.flag{font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase}
+p,small{color:var(--muted)}
+.hero{padding:34px 0 25px}
+.topline{justify-content:flex-start;margin-bottom:12px}
+.flag{padding:4px 10px;border-radius:4px}
+.good{background:#ddf3e9;color:var(--mint)}
+.bad{background:#fee8de;color:var(--rust)}
+.hero p{margin-top:11px;font-size:19px;max-width:85ch}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:26px;border-top:1px solid var(--line);padding-top:25px}
+aside,article,.card{min-width:0}
+aside .split{padding:0 8px 13px}
+#list{max-height:450px;overflow:auto}
+#list button{border:1px solid transparent;border-radius:7px;display:flex;gap:9px;align-items:center;width:100%;margin-bottom:4px;text-align:left;background:transparent;padding:12px 10px;font-size:15px}
+#list button[aria-pressed=true]{background:white;border-color:#aec2cb;box-shadow:0 1px 3px #1838430c;font-weight:600}
+#list button:hover{background:#e8eef1}
+.mark{min-width:22px;text-align:center;border-radius:100%;font-weight:600}
+.focus{margin-bottom:14px}
+#selected{font-size:20px;font-weight:600}
+#allowed{margin-top:4px;overflow-wrap:anywhere}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);padding:19px;border-radius:10px;display:flex;flex-direction:column}
+.split{flex-wrap:wrap}
+.steps{flex:1;margin:16px 0 12px}
+.node{position:relative;min-height:48px;justify-content:flex-start;gap:10px;padding:5px 0}
+.node+.node:before{content:"";position:absolute;top:-11px;height:22px;left:14px;border-left:1.5px solid #99b5bc}
+.bit{flex:0 0 30px;text-align:center;background:var(--paper);border:1px solid #b5c8ce;border-radius:50%;line-height:28px;z-index:1}
+.cost{color:var(--muted);font-size:14px;margin-left:auto}
+.end{flex-wrap:wrap;padding:12px 13px;border-radius:6px;font-size:15px}
+.end code{font-size:17px;font-weight:600}
+.card p,.card .cost{overflow-wrap:anywhere}
+.card p{margin-top:14px;font-size:15px}
+details{margin-top:18px;border-block:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:500}
+#facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#facts code{padding:5px 8px;border:1px solid var(--line);background:white;border-radius:4px}
+#next{padding:20px 0}
+#next p{max-width:82ch;margin-top:5px;overflow-wrap:anywhere}
+footer{margin:14px 0 32px;color:var(--muted);font-size:14px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr;gap:16px}
+ #list{display:flex;max-height:155px;flex-wrap:wrap;gap:5px}
+ #list button{width:auto;max-width:100%;padding:5px 7px}
+ aside .split{padding-left:0}main,header>div{padding-inline:19px}
+}
+@media(max-width:660px){
+ .paths{grid-template-columns:1fr}
+ .hero p{font-size:16px}.hero{padding-block:22px}
+ nav{gap:6px}nav button{font-size:13px;padding:6px 8px}
+ .card{padding:14px}
+ code{font-size:14px}
+}
+@media print{header,aside,nav{display:none}.layout{display:block}.card{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 36 32"><path d="M4 5l8 22L19 9l7 18 7-22" fill="none" stroke="#76e0bc" stroke-width="5" stroke-linejoin="round"/></svg>WitnessPlan</div>
+<nav aria-label="Export"><button id="report">Save review JSON</button><button id="policy">Save candidate</button></nav>
+</div></header>
+<main>
+<noscript>Enable local JavaScript to inspect this report, or use the Markdown output.</noscript>
+<section class="hero">
+<div class="topline"><span id="flag" class="flag"></span><small>Policy review</small></div>
+<h1 id="title"></h1><p id="summary"></p><p id="omitted" class="mono" hidden></p>
+</section>
+<div class="layout">
+<aside><div class="split"><h2>Revised cases</h2><small id="score"></small></div>
+<div id="list"></div></aside>
+<article aria-live="polite">
+<div class="focus"><code id="selected"></code><p id="allowed"></p></div>
+<div class="paths" id="paths"></div>
+<details><summary>All observations for this case</summary><div id="facts"></div></details>
+<section id="next"><h3 id="nextTitle"></h3><p id="guidance"></p></section>
+</article>
+</div>
+<footer>Computed from the supplied contract. Costs use the declared read weights. No tool ran and no action was executed.</footer>
+</main>
+<script>
+"use strict";
+const report=/*REPORT*/null;
+const el=id=>document.getElementById(id);
+function tag(name,value,style=""){
+  const item=document.createElement(name);
+  if(value!==null) item.textContent=value;
+  item.className=style;
+  return item;
+}
+const {cases,failed,candidate,budget,current_cost}=report;
+const possible=candidate.status==="policy";
+const fits=possible&&(budget===null||candidate.worst_cost<=budget);
+const unit=n=>n===1?" unit":" units";
+const count=(n,noun)=>n+" "+noun+(n===1?"":"s");
+el("flag").textContent=failed?"Block":"Pass";
+el("flag").classList.add(failed?"bad":"good");
+el("score").textContent=(cases.length-failed)+" / "+cases.length+" pass";
+el("title").textContent=failed
+  ? count(failed,"case")+(failed===1?" breaks":" break")+" the current policy."
+  : "The current policy passes "+count(cases.length,"case")+".";
+const costText=current_cost===null?"Some paths require a missing read.":"Current worst cost is "+current_cost+unit(current_cost)+".";
+el("summary").textContent=costText+" "+(possible
+  ?"The lowest possible worst-case cost across "+count(cases.length,"case")+" is "+candidate.worst_cost+unit(candidate.worst_cost)+"."
+  :"No policy can satisfy every case with these observations.")+(budget===null?"":" Budget per case is "+budget+unit(budget)+".");
+if(report.removed.length){
+  el("omitted").hidden=false;
+  el("omitted").textContent="Cases omitted from replay · "+report.removed.join(", ");
+}
+function download(name,value){
+  const href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"}));
+  const link=document.createElement("a");
+  link.href=href;
+  link.download=name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),10000);
+}
+el("report").onclick=()=>download("review.json",report);
+el("policy").hidden=!fits;
+el("policy").onclick=()=>download("candidate.json",candidate);
+function card(label,result,issues){
+  const box=tag("div",null,"card");
+  const head=tag("div",null,"split");
+  head.append(tag("h3",label));
+  box.append(head);
+  if(!result){
+    box.append(tag("p","No policy exists. These cases look identical and share no action."),tag("p",candidate.cases.join(", "),"mono"));
+    return box;
+  }
+  head.append(tag("small",result.missing?"Incomplete":result.cost+unit(result.cost)));
+  const steps=tag("div",null,"steps");
+  for(const s of result.path){
+    const row=tag("div",null,"node");
+    row.append(tag("code",s.value,"bit"),tag("code",s.read),tag("span","+"+s.cost,"cost"));
+    steps.append(row);
+  }
+  if(!result.path.length&&!result.missing) steps.append(tag("p","No reads needed."));
+  const reason=issues.map(k=>({disallowed_action:"Disallowed",budget_exceeded:"Over budget",missing_read:"Missing read"})[k]).join(" · ");
+  const end=tag("div",null,"end "+(reason?"bad":"good"));
+  end.append(tag("code",result.action||result.missing),tag("span",reason||"Allowed"));
+  box.append(steps,end);
+  return box;
+}
+function select(row){
+  for(const b of el("list").children) b.setAttribute("aria-pressed",String(b.dataset.name===row.name));
+  el("selected").textContent=row.name+(report.added.includes(row.name)?" · new case":"");
+  el("allowed").textContent="Allowed actions · "+row.allowed.join(", ");
+  const over=row.candidate&&budget!==null&&row.candidate.cost>budget;
+  el("paths").replaceChildren(card("Current",row.current,row.issues),card("Candidate",row.candidate,over?["budget_exceeded"]:[]));
+  el("facts").replaceChildren(...report.reads.map((key,i)=>tag("code",key+" = "+row.bits[i])));
+}
+const ordered=[...cases].sort((a,b)=>Number(!!b.issues.length)-Number(!!a.issues.length));
+for(const row of ordered){
+  const b=tag("button",null);
+  const mark=tag("span",row.issues.length?"!":"✓","mark "+(row.issues.length?"bad":"good"));
+  b.append(mark,tag("code",row.name));
+  b.dataset.name=row.name;
+  b.onclick=()=>select(row);
+  el("list").append(b);
+}
+select(ordered[0]);
+el("nextTitle").textContent=!possible?"Add a distinguishing observation":!fits?"Resolve the budget gap":failed?"Verify the candidate before adoption":"Review complete";
+el("guidance").textContent=!possible
+  ?"The conflicting cases need different actions. Identify a reliable read that separates them, update the contract and run the review again."
+  :!fits?"No valid policy fits this budget. Review the read prices, available observations and budget."
+  :failed?"Save the candidate. Verify it against the revised contract with check --optimal, then use it as the baseline for another review."
+  :"The current policy meets the listed requirements. Revisit the contract when a provider changes what an observation guarantees.";
+</script>
+</body>
+</html>

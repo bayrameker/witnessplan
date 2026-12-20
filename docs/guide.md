@@ -122,6 +122,8 @@ Each `read NAME COST` declares a deterministic binary observation of the same st
 
 | Command after `python3 -m witnessplan` | Result |
 | --- | --- |
+| `review OLD NEW [--policy FILE] [--budget N] [--format FORMAT]` | [Gate the current policy and inspect a checked candidate](review.md) |
+| `check-review OLD NEW FILE [--policy FILE] [--budget N]` | Replay a JSON review with no search. Use - for stdin |
 | `audit MODEL [--given JSON]` | Enumerate minimal sufficient read sets and minimal blocking outages |
 | `check-audit MODEL FILE [--given JSON]` | Check an audit, its conflict certificates and coverage. Use - for stdin |
 | `compile MODEL [--optimal]` | A tree minimizing worst-case read cost, or an inclusion-minimal conflicting group. Add `--optimal` for a lower bound |
@@ -136,7 +138,7 @@ Each `read NAME COST` declares a deterministic binary observation of the same st
 
 For an installed CLI, run `python3 -m pip install .` and use `witnessplan`. Examples and the proof runner live in the source checkout.
 
-Exit 0 means success, including verification of a valid impossibility certificate. Exit 1 indicates an impossible compile, an insufficient extension, a stopped plan, an incompatible comparison, a requested counterexample that cannot be emitted, or observations outside the model. Exit 2 indicates invalid data or invocation. Exit 3 is a search or size limit. No decision follows from a limit.
+Exit 0 means success, including verification of a valid impossibility certificate. Exit 1 indicates an impossible compile, an insufficient extension, a stopped plan, an incompatible comparison or blocked policy review, a requested counterexample that cannot be emitted, or observations outside the model. Exit 2 indicates invalid data or invocation. Exit 3 is a search or size limit. No decision follows from a limit.
 
 ## Check the compiler's output
 

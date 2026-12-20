@@ -54,39 +54,48 @@ def extend(model, proposal):
     }
 
 
+def replay(model, tree, row):
+    """Follow a tree by read name and charge the target model's prices."""
+    path = []
+    cost = 0
+    while "read" in tree:
+        key = tree["read"]
+        if key not in model.reads:
+            return dict(path=path, action=None, cost=None, missing=key)
+        j = model.reads.index(key)
+        value = row.bits[j]
+        path.append(dict(read=key, value=int(value), cost=model.costs[j]))
+        cost += model.costs[j]
+        tree = tree[value]
+    return dict(path=path, action=tree["act"], cost=cost, missing=None)
+
+
 def compare(before, after, cert=None):
     """Test the prior policy on each revised case. Match reads by name."""
     if cert is None:
         cert = synthesize(before)
     verify(before, cert)
     require(cert["status"] == "policy")
-    columns = {name: i for i, name in enumerate(after.reads)}
     failures = []
     costs = []
     for row in after.cases:
-        node = cert["tree"]
-        path = {}
-        cost = 0
-        while "read" in node:
-            key = node["read"]
-            if key not in columns:
-                failures.append({"case": row.name, "path": path, "missing_read": key})
-                break
-            j = columns[key]
-            path[key] = int(row.bits[j])
-            cost += after.costs[j]
-            node = node[row.bits[j]]
-        else:
-            costs.append(cost)
-            if node["act"] not in row.actions:
-                failures.append(
-                    {
-                        "case": row.name,
-                        "path": path,
-                        "selected": node["act"],
-                        "allowed": sorted(row.actions),
-                    }
+        result = replay(after, cert["tree"], row)
+        path = {step["read"]: step["value"] for step in result["path"]}
+        if result["missing"]:
+            failures.append(
+                dict(case=row.name, path=path, missing_read=result["missing"])
+            )
+            continue
+        costs.append(result["cost"])
+        if result["action"] not in row.actions:
+            failures.append(
+                dict(
+                    case=row.name,
+                    path=path,
+                    selected=result["action"],
+                    allowed=sorted(row.actions),
                 )
+            )
     return {
         "compatible": not failures,
         "checked": len(after.cases),
