@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>WitnessPlan · Retry lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px 4%;background:#fbfaf7;color:#152e38;font:16px/1.48 system-ui,sans-serif}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbd4d3;padding-bottom:15px}header b{font-size:20px;letter-spacing:-.7px}b i{color:#00665c;font-style:normal}
+header span,h2,small{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:#45616a}
+h1{font:normal clamp(30px,5vw,47px)/1.07 Georgia,serif;letter-spacing:-1px;margin:32px 0 12px}
+p{margin:8px 0 17px;max-width:78ch}button,select{background:white;color:inherit;font:inherit;border:1px solid #adc1c3;border-radius:6px;padding:8px 12px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#00665c}button[aria-pressed=true]{background:#153942;color:white}
+nav{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin:24px 0 14px}
+section{margin:22px 0;border-top:1px solid #cbd4d3;padding-top:10px}
+h2{font-size:13px;margin:12px 0}.line{gap:7px}.line label{font-size:14px;font-weight:600}
+#timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:9px 0 16px}
+li{background:#e8eeed;padding:12px;min-height:110px;border-radius:5px;font-size:15px}li strong{display:block;color:#146159;font:600 14px/1.6 ui-monospace,monospace;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{border:1px solid #cbd4d3;background:#fff;padding:18px;border-radius:8px}
+article h3{margin:12px 0 6px;font-size:21px}article p{font-size:15px;margin-bottom:0}
+output{display:block;font:normal 32px/1.3 Georgia,serif;color:#00665c}output.bad{color:#973f26}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:9px;text-align:right;border-bottom:1px solid #dfe4e3}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:14px}td.bad{color:#973f26;font-weight:bold}td.good{color:#00665c;font-weight:bold}
+footer{color:#506871;font-size:14px;margin:16px 0 24px}#summary{font-size:15px}
+@media(max-width:870px){.line{display:grid;grid-template-columns:1fr}.line select{width:100%;min-width:0}#timeline,.grid{grid-template-columns:1fr}li{min-height:0;padding:7px 10px;display:grid;grid-template-columns:115px 1fr;align-items:center}li strong{display:inline-block;width:115px;margin:0;font-size:12px}body{padding:14px}th,td{font-size:13px;padding:8px 3px}article{padding:13px}select{font-size:14px}}
+</style>
+<header><b>Witness<i>Plan</i></b><span>Retry lab &nbsp; / &nbsp; Offline</span></header>
+<main>
+<h1>One order. Two workers.<br>Who should write?</h1>
+<p>Both workers can see an empty receipt and still place two orders. Pick an event sequence to see which change prevents a duplicate and which one finishes a missed order.</p>
+<nav aria-label="Example schedules">
+<button data-order="FabAB" data-effect="false">Both read before writing</button>
+<button data-order="aAbBF" data-effect="false">Both check too early</button>
+<button data-order="abABF" data-effect="true">Original commits late</button>
+</nav>
+<div class="line"><label for="schedule">All 60 schedules</label><select id="schedule"></select><label for="rule">Test a rule</label><select id="rule"></select></div>
+<section aria-live="polite">
+<h2>Event order</h2>
+<ol id="timeline"></ol>
+<div class="grid">
+<article><small>Selected rule</small><h3 id="leftTitle"></h3><output id="left"></output><p id="reason"></p></article>
+<article><small>Comparison · same events</small><h3 id="rightTitle"></h3><output id="right"></output><p id="change"></p></article>
+</div></section>
+<section>
+<h2>All schedules · final order counts</h2>
+<table aria-label="Counts across 60 schedules per rule"><thead><tr><th>Rule</th><th>Missing</th><th>One</th><th>Duplicate</th></tr></thead><tbody></tbody></table>
+</section>
+<footer>Each row covers 30 event orders and two possible outcomes of the first attempt. These are controlled SQLite runs. Real services must provide their own completion and write guarantees. No request leaves this page.</footer>
+</main>
+<script id="data" type="application/json">__TRACES__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const names={timeout:'Trust the timeout',closed:'Wait for closure',atomic:'Recheck on write',revisit:'Recheck and revisit',key:'Server uniqueness',stored:'SQLiteEffects'};
+const notes={timeout:'An empty receipt is enough to submit, even when the first request could still finish.',
+closed:'A worker that sees an open request steps aside. A worker that sees a closed request uses its earlier lookup.',
+atomic:'A worker checks again inside the write transaction. Work observed too early stays deferred.',
+revisit:'After the original attempt finishes, one final transaction revisits any deferred work.',
+key:'Each writer uses the same intent. A uniqueness constraint prevents a second insertion.',
+stored:'Each writer applies the same saved intent. SQLite commits the change and its receipt together.'};
+const byId=id=>document.getElementById(id);
+const chooser=byId('schedule'),rule=byId('rule'),buttons=[...document.querySelectorAll('nav button')];
+const steps={a:['A','Lookup slot'],b:['B','Lookup slot'],A:['A','Write slot'],B:['B','Write slot']};
+const cases=data.timeout.cases;
+cases.forEach((v,i)=>chooser.add(new Option(String(i+1).padStart(2,'0')+' / '+v.order+' / '+(v.original_would_commit?'original tries to commit':'original leaves no order'),i)));
+for(const [id,title] of Object.entries(names)){
+ rule.add(new Option(title,id));
+ const row=document.querySelector('tbody').insertRow();row.insertCell().textContent=title;
+ for(const [k,n] of Object.entries(data[id].counts)){const c=row.insertCell();c.textContent=n;c.className=k==='one'?'good':n?'bad':'';}
+}
+function output(where,id,index){
+ const writers=data[id].cases[index].writers,el=byId(where);
+ el.className=writers.length===1?'':'bad';
+ el.textContent=writers.length===0?'No order':writers.length+' order'+(writers.length===1?'':'s');
+ const people={a:'worker A',b:'worker B',original:'original request',sweep:'final check'};
+ byId(where==='left'?'reason':'change').textContent=notes[id]+' '+(writers.length?'Written by '+writers.map(w=>people[w]).join(', ')+'.':'Nobody wrote.');
+}
+function draw(){
+ const i=+chooser.value,v=cases[i],r=rule.value;
+ const comparison={timeout:'revisit',closed:'atomic',atomic:'revisit',revisit:'key',key:'stored',stored:'revisit'};
+ let other=comparison[r];
+ if(r==='closed'&&data.closed.cases[i].writers.length===0)other='revisit';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.order===v.order&&b.dataset.effect===String(v.original_would_commit))));
+ byId('timeline').replaceChildren();
+ [...v.order].forEach((s,j)=>{
+ const item=document.createElement('li'),t=document.createElement('strong');
+ t.textContent=(j+1)+' / '+(s==='F'?'Original':'Worker '+steps[s][0]);item.append(t);
+ item.append(s==='F'?(v.original_would_commit?'Attempts to commit':'Closes without writing'):data[r].cases[i].events[j].substring(2).replace(/^./, c=>c.toUpperCase()));byId('timeline').append(item);
+ });
+ byId('leftTitle').textContent=names[r];byId('rightTitle').textContent=names[other];
+ output('left',r,i);output('right',other,i);
+}
+buttons.forEach((b,j)=>b.onclick=()=>{chooser.value=cases.findIndex(v=>b.dataset.order===v.order&&b.dataset.effect===String(v.original_would_commit));rule.value=['closed','atomic','timeout'][j];draw();});
+chooser.onchange=rule.onchange=draw;buttons[0].click();
+</script></html>

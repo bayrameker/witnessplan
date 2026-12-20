@@ -2,6 +2,10 @@
 
 There are two entry points for an agent integration. [Verify a specific proposal](decisions.md) when the agent has already chosen an action. [Plan a next step](sessions.md) when your application can choose any permitted action. Both use the same finite contract.
 
+## Recover a write
+
+[Retry replay](../witnessplan/race.py) enumerates legal orderings and records the actual writers for each rule. [SQLiteEffects](../witnessplan/effects.py) binds one authorized local mutation to a durable intent. The original worker and every replacement use the same transaction protocol. See [the assumptions and public interface](recovery.md).
+
 ## Follow a proposal from input to effect
 
 | Boundary | Code | Invariant |

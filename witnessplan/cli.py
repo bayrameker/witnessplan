@@ -37,6 +37,19 @@ def unique(pairs):
 def _arguments(argv):
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="command", required=True)
+    race = sub.add_parser("race", help="Replay two workers recovering the same order")
+    fmt = race.add_mutually_exclusive_group()
+    fmt.add_argument(
+        "--json", action="store_true", help="include every scheduled trace"
+    )
+    fmt.add_argument(
+        "--html", action="store_true", help="build an offline interactive comparison"
+    )
+    race.add_argument(
+        "--rule",
+        choices=("timeout", "closed", "atomic", "revisit", "key", "stored"),
+        help="gate one rule, returning 1 on missing or duplicate writes",
+    )
     for name, help_text in [
         (
             "check-incidents",
@@ -210,7 +223,10 @@ def _arguments(argv):
             )
         if name == "extend":
             p.add_argument("proposal", type=Path)
-    return cli.parse_args(argv)
+    parsed = cli.parse_args(argv)
+    if parsed.command == "race" and parsed.html and parsed.rule:
+        race.error("--html compares all rules. Use --rule separately.")
+    return parsed
 
 
 def _revision(args, model):
@@ -463,6 +479,36 @@ def _run(args, model):
 
 def main(argv=None):
     args = _arguments(argv)
+    if args.command == "race":
+        from .race import compare_rules, summarize
+
+        results = compare_rules()
+        if args.html:
+            from importlib.resources import files
+
+            page = (
+                files("witnessplan").joinpath("race.html").read_text(encoding="utf-8")
+            )
+            print(
+                page.replace(
+                    "__TRACES__",
+                    json.dumps(results, separators=(",", ":")).replace("<", "\\u003c"),
+                )
+            )
+            return 0
+        if args.rule:
+            result = results[args.rule]
+            if args.json:
+                print(json.dumps(result, indent=2))
+            else:
+                print(args.rule, result["counts"])
+                for case in result["cases"]:
+                    if len(case["writers"]) != 1:
+                        print(" -> ".join(case["events"]))
+                        break
+            return int(not result["passed"])
+        print(json.dumps(results, indent=2) if args.json else summarize(results))
+        return 0
     try:
         return _run(args, parse(args.model.read_text(encoding="utf-8")))
     except Limit as e:

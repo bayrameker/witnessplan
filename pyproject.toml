@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "witnessplan"
-version = "0.7.0"
-description = "Plan and check what an agent must read and retain to recover a decision under failures."
+version = "0.8.0"
+description = "Test agent retries, plan the evidence they need and recover local SQLite writes."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "AGPL-3.0-only"
@@ -25,4 +25,4 @@ packages = ["witnessplan"]
 py-modules = ["witnessplan_antt", "witnessplan_check", "witnessplan_session"]
 
 [tool.setuptools.package-data]
-witnessplan = ["review.html"]
+witnessplan = ["review.html", "race.html"]

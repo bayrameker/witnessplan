@@ -7,6 +7,7 @@ from .check import require, verify
 from .cli import main, unique
 from .decision_check import verify_decision
 from .decisions import assess
+from .effects import SQLiteEffects
 from .incident_audit import audit_incident_policy
 from .incident_check import verify_incident_policy, run_incident
 from .incident_model import overlap_incidents
@@ -16,6 +17,7 @@ from .outages import audit
 from .planning import plan, step, verify_plan
 from .preflight import preflight
 from .preflight_check import verify_preflight
+from .race import Receipt, retry_race
 from .resilience import resilience
 from .resilience_check import run_resilient, verify_resilient_policy
 from .retention import retain
@@ -29,7 +31,9 @@ __all__ = [
     "Case",
     "Limit",
     "Model",
+    "Receipt",
     "RecoveryPlan",
+    "SQLiteEffects",
     "assess",
     "audit",
     "audit_incident_policy",
@@ -47,6 +51,7 @@ __all__ = [
     "require",
     "resilience",
     "restrict",
+    "retry_race",
     "retain",
     "review",
     "run_incident",
