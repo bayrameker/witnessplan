@@ -22,7 +22,7 @@ The extension command answers a different question about interface design. It en
 
 ## Three levels of checking
 
-1. The Python verifier walks the supplied JSON tree against the model, checks every leaf and recomputes worst-case cost. Every branch must be reachable. This tests legality and the reported cost. It accepts a legal, honestly priced, suboptimal tree.
+1. The Python verifier walks the supplied JSON tree against the model, checks every leaf and recomputes worst-case cost. Every branch must be reachable. Without a lower bound this checks legality and the reported cost only. With `--optimal` a policy must include a lower bound. If a bound is present the verifier always checks it.
 2. A separate unit test enumerates all 2,401 assignments of nonempty subsets of three actions to the four two-bit worlds. A direct cost oracle compares the best one-read solution to reading both. This tests optimality for that family.
 3. AnTT checks a generated theorem about a finite type of worlds, an observation function and an allowed-action relation. In the positive case the emitted tree is a function on views. In the negative case the proof rules out **every** function on views. There are no native extensions or additional axioms in these examples.
 
@@ -50,6 +50,33 @@ python3 check_antt.py examples/triangle.wp
 (cd proof && ANTT_NO_PROJECT_YAML=1 antt check --no-cache src)
 ```
 
-Each toolchain accepted six policies and three impossibility results using both kernels. Both rejected a modified decision branch and a modified observation table in the surface checker. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
+Each toolchain accepted eight policies and three impossibility results for the full examples, four conditional modules and one regression module using both kernels. Both surface checkers rejected an altered decision branch, an altered observation table and an altered counterexample. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
 
 For manual review, place the output of the antt command in src/Lib.antt in a disposable copy of the proof project. Run `antt check src` with a fresh ANTT_CACHE_DIR. Then use `antt-core --kernel both --show witness.sound "$ANTT_CACHE_DIR"` or substitute witness.impossible. Follow upstream guidance and use trusted local inputs and isolated caches.
+
+## Checking optimality without rerunning synthesis
+
+A legal tree proves an **upper bound** by giving a strategy. To establish a matching lower bound L, the producer includes a response to each possible cheaper first read. The verifier in [witnessplan_check.py](witnessplan_check.py) has no dependency on the optimizer.
+
+The `lower_bound` object maps a lowercase hexadecimal subset mask to a positive integer `bound` and an `answers` object. Bit zero denotes the first case, bit one the second, and so on. In a conditioned report the surviving rows are renumbered in source order. The empty object proves the trivial bound of zero.
+
+For every required positive claim, the verifier checks the following.
+
+1. No common action exists. A shared leaf would cost zero.
+2. Every splitting read with price p below the claim L has a supplied answer. The verifier computes the corresponding nonempty child directly from the table.
+3. That child has a checked lower bound of at least L − p. A read costing at least L already meets the bound. A constant read can be deleted from any purported cheaper tree without changing its decisions.
+4. Subsets strictly shrink. When a child is shared, its bound must meet every incoming obligation. Unused claims and extraneous answers fail validation.
+
+By induction every possible first choice has a response forcing cost at least L. The root must prove at least the exact worst cost of the supplied legal tree. This establishes optimal worst-case cost under the finite snapshot semantics. This is a separate Python certificate check. The AnTT theorems concern permitted actions and their impossibility.
+
+## Conditioning and budget
+
+A restriction filters rows by the bits supplied by the caller, then removes known and unavailable columns. Removing an unavailable column can make formerly different rows indistinguishable. A zero-column view is legal. Empty support yields `outside_model` with no theorem. Nonempty support with no policy yields `insufficient_evidence` even if an individual answer could have been favorable. A policy over budget is returned as evidence alongside `budget_exceeded`. A plan uses a worst-case budget, so it may stop even when some paths would fit.
+
+The scoped report does not authenticate its origin. Replaying a report asks whether it is valid for independently supplied evidence, availability and budget. A report that is also valid under another scope can pass there. Reads must refer to the same snapshot. No timestamp or concurrency guarantee is inferred.
+
+## Replaying a revision
+
+`compare` validates the supplied policy on the original contract, or synthesizes one if none is supplied. Every new row follows the original tree using read names, even if columns have moved. A missing read matters only if a path reaches it. Replayed cost uses updated prices and is unavailable if any path is incomplete. A compatible result means each selected action is permitted. It does not imply cost optimality or require the original branches to remain reachable.
+
+For a disallowed action, `compare --antt` requires all original columns. The emitted module keeps the original `sound` theorem and defines the first failing view and revised action relation. The theorem `regression : RevisedAllowed (decide revised) → Void` rules out that specific old decision. It does not rule out a different policy. A missing column alone is insufficient to emit such a proof.

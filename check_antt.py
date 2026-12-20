@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Run the two AnTT kernels over generated contracts and negative controls."""
 
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -12,7 +13,7 @@ from witnessplan_antt import emit
 ROOT = Path(__file__).parent
 
 
-def check(source, theorem, reject=False):
+def check(source, theorem, reject=None):
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         (root / "src").mkdir()
@@ -30,8 +31,8 @@ def check(source, theorem, reject=False):
         result = run("antt", "check", "src")
         log = result.stdout + result.stderr
         if reject:
-            if result.returncode != 1 or "TypeMismatch" not in log:
-                raise RuntimeError("expected a type mismatch\n" + log)
+            if result.returncode != 1 or reject not in log:
+                raise RuntimeError(f"expected {reject}\n" + log)
             return
         if result.returncode:
             fail(log)
@@ -72,17 +73,66 @@ def main():
         check(code, theorem)
         print(f"{source.name}  {theorem}  both kernels passed")
     if len(sys.argv) == 1:
+        for name, given, hidden, theorem in (
+            ("blind", {"completed": 0}, [], "sound"),
+            ("blind", {"completed": 1}, [], "impossible"),
+            ("dispatch", {"lookup_hit": 0}, ["receipt_exists"], "sound"),
+            (
+                "dispatch",
+                {"lookup_hit": 0, "attempt_closed": 1},
+                ["receipt_exists", "audit_receipt"],
+                "impossible",
+            ),
+        ):
+            cmd = [
+                sys.executable,
+                str(ROOT / "witnessplan.py"),
+                "antt",
+                str(ROOT / "examples" / (name + ".wp")),
+                "--given",
+                json.dumps(given),
+            ]
+            for read in hidden:
+                cmd.extend(["--without", read])
+            code = subprocess.check_output(cmd, text=True)
+            check(code, theorem)
+            print(f"{name} conditioned {theorem}  both kernels passed")
         model = parse((ROOT / "examples/blind.wp").read_text())
         negative = emit(model, synthesize(model)).replace(
             "observe w_missing = bits on", "observe w_missing = bits off"
         )
-        check(negative, "impossible", True)
+        check(negative, "impossible", "TypeMismatch")
         model = parse((ROOT / "examples/subscriber.wp").read_text())
         positive = emit(model, synthesize(model)).replace(
             "a_reconcile a_deliver", "a_reconcile a_reconcile"
         )
-        check(positive, "sound", True)
-        print("Rejected both altered certificates")
+        check(positive, "sound", "TypeMismatch")
+        proof = subprocess.check_output(
+            [
+                sys.executable,
+                str(ROOT / "witnessplan.py"),
+                "compare",
+                str(ROOT / "examples/dispatch_before.wp"),
+                str(ROOT / "examples/dispatch.wp"),
+                "--antt",
+            ],
+            text=True,
+        )
+        if proof != (ROOT / "examples/dispatch_regression.antt").read_text(
+            encoding="utf-8"
+        ):
+            fail("regression example is out of sync")
+        check(proof, "regression")
+        print("dispatch regression  both kernels passed")
+        check(
+            proof.replace(
+                "revisedRule0 : RevisedAllowed a_use_receipt",
+                "revisedRule0 : RevisedAllowed a_retry",
+            ),
+            "regression",
+            "MissingCases",
+        )
+        print("Rejected all three altered certificates")
 
 
 if __name__ == "__main__":

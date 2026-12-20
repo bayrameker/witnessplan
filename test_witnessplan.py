@@ -61,9 +61,9 @@ class CompilerTests(unittest.TestCase):
                 "read x 2\nread y 5\n"
                 + "\n".join(f"case w{i} {i:02b} -> {a}" for i, a in enumerate(actions))
             )
-            cert = synthesize(model)
+            cert = synthesize(model, optimal=True)
             self.assertEqual(cert["worst_cost"], expected)
-            verify(model, cert)
+            verify(model, cert, optimal=True)
 
     def test_pairwise_agreement_insufficient(self):
         m = example("triangle")

@@ -1,0 +1,12 @@
+# Synthetic job handoff. The state is frozen for one decision.
+# A positive lookup is authoritative. A miss can be stale.
+# The receipt and fence are independent authoritative status reads.
+read lookup_hit 1
+read attempt_closed 2
+read receipt_exists 4
+read audit_receipt 9
+
+case acknowledged 1111 -> use_receipt
+case delayed_index 0111 -> use_receipt
+case never_accepted 0100 -> retry
+case still_in_flight 0000 -> wait
