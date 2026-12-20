@@ -1,0 +1,98 @@
+[
+  {
+    "address_bits": 0,
+    "failures": 0,
+    "budget": 0,
+    "rows": 4,
+    "fixed": null,
+    "adaptive": null
+  },
+  {
+    "address_bits": 0,
+    "failures": 0,
+    "budget": 1,
+    "rows": 4,
+    "fixed": 1,
+    "adaptive": 1
+  },
+  {
+    "address_bits": 0,
+    "failures": 1,
+    "budget": 1,
+    "rows": 4,
+    "fixed": null,
+    "adaptive": null
+  },
+  {
+    "address_bits": 0,
+    "failures": 1,
+    "budget": 2,
+    "rows": 4,
+    "fixed": 1,
+    "adaptive": 1
+  },
+  {
+    "address_bits": 1,
+    "failures": 0,
+    "budget": 0,
+    "rows": 16,
+    "fixed": null,
+    "adaptive": null
+  },
+  {
+    "address_bits": 1,
+    "failures": 0,
+    "budget": 1,
+    "rows": 16,
+    "fixed": 3,
+    "adaptive": 2
+  },
+  {
+    "address_bits": 1,
+    "failures": 1,
+    "budget": 1,
+    "rows": 16,
+    "fixed": null,
+    "adaptive": null
+  },
+  {
+    "address_bits": 1,
+    "failures": 1,
+    "budget": 2,
+    "rows": 16,
+    "fixed": 3,
+    "adaptive": 2
+  },
+  {
+    "address_bits": 2,
+    "failures": 0,
+    "budget": 0,
+    "rows": 128,
+    "fixed": null,
+    "adaptive": null
+  },
+  {
+    "address_bits": 2,
+    "failures": 0,
+    "budget": 1,
+    "rows": 128,
+    "fixed": 6,
+    "adaptive": 3
+  },
+  {
+    "address_bits": 2,
+    "failures": 1,
+    "budget": 1,
+    "rows": 128,
+    "fixed": null,
+    "adaptive": null
+  },
+  {
+    "address_bits": 2,
+    "failures": 1,
+    "budget": 2,
+    "rows": 128,
+    "fixed": 6,
+    "adaptive": 3
+  }
+]

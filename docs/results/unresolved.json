@@ -1,0 +1,41 @@
+{
+  "format": "witnessplan/decision-v1",
+  "snapshot": "release-7.rev-b",
+  "action": "deploy",
+  "given": {
+    "tests_passed": 1,
+    "approval_seen": 1
+  },
+  "without": [],
+  "budget": 5,
+  "verdict": "unresolved",
+  "permits": [
+    "approved"
+  ],
+  "forbids": [
+    "stale"
+  ],
+  "next": {
+    "read": "approval_matches"
+  },
+  "basis": null,
+  "certificate": {
+    "status": "policy",
+    "worst_cost": 3,
+    "tree": {
+      "0": {
+        "act": "deny"
+      },
+      "1": {
+        "act": "allow"
+      },
+      "read": "approval_matches"
+    },
+    "lower_bound": {
+      "3": {
+        "bound": 3,
+        "answers": {}
+      }
+    }
+  }
+}

@@ -1,8 +1,19 @@
 # Reading the source
 
-Start with [the two dispatch contracts](../examples/dispatch_stale.wp) and [the local reproduction](../examples/reproduce.py). The reproduction runs a counterexample against SQLite and compares fresh audits, diagrams and a failed-read trace with their checked-in counterparts. It never writes to the checkout.
+There are two entry points for an agent integration. [Verify a specific proposal](decisions.md) when the agent has already chosen an action. [Plan a next step](sessions.md) when your application can choose any permitted action. Both use the same finite contract.
 
-## Follow one decision
+## Follow a proposal from input to effect
+
+| Boundary | Code | Invariant |
+| --- | --- | --- |
+| Host → contract | [model.py](../witnessplan/model.py) | Known bits are integer observations. Hidden reads and supplied evidence are disjoint. |
+| Proposal → record | [decisions.py](../witnessplan/decisions.py) | A mixed set of cases cannot yield an allow. A conclusive answer carries an explanation. |
+| Record → Boolean | [decision_check.py](../witnessplan/decision_check.py) | Recompute membership from the original rows. Recheck each witness and any classifier certificate without search. |
+| Boolean → conditional effect | [git_lab.py](../examples/git_lab.py) | Only the host can execute a write. In this example Git verifies the refs inside the write transaction. |
+
+The producer and checker share model parsing, projection and the translation to a binary membership question. The checker recomputes the verdict from original action sets. [AnTT generation](../witnessplan/antt.py) checks a feasible classifier against the original permissions encoded in its module. [Verification scope](../VERIFICATION.md#proposed-actions) details the shared assumptions.
+
+## Follow a planning session
 
 1. [model.py](../witnessplan/model.py) parses names, costs and allowed actions into immutable `Model` and `Case` values. `restrict` filters rows by known bits and projects away known or unavailable columns. Every later step works on that smaller model.
 2. [solver.py](../witnessplan/solver.py) groups equal views to find conflicts. If the rows admit a policy, it memoizes the cheapest worst-case decision for each reachable set of rows. A lower-bound witness explains why no cheaper tree works.
@@ -13,6 +24,11 @@ Start with [the two dispatch contracts](../examples/dispatch_stale.wp) and [the 
 
 | Task | Implementation | Start with this test |
 | --- | --- | --- |
+| Price [evidence before dispatch](preflight.md) | [Two-stage planner](../witnessplan/preflight.py) and [proof checker](../witnessplan/preflight_check.py) | [Explicit hidden failures](../tests/test_preflight.py) |
+| Reanalyze [archived retry attempts](retry-replay.md) | [Two-hypothesis replay](../examples/retry_replay.py) | [Counter controls](../tests/test_retry_replay.py) |
+| Define [incident modes](incidents.md) and price a repair | [Reply sets](../witnessplan/incident_model.py) and [design search](../witnessplan/incidents.py) | [Full-view oracle](../examples/incident_oracle.py) |
+| Check an installed rule or run a verified tree | [Saved policy audit](../witnessplan/incident_audit.py) and [runtime checks](../witnessplan/incident_check.py) | [Policy matrix](../examples/policy_matrix.py) and [tests](../tests/test_incidents.py) |
+| Price unannounced failures | [resilience.py](../witnessplan/resilience.py) and [resilience_check.py](../witnessplan/resilience_check.py) | [Budgets and corrupt trees](../tests/test_resilience.py) |
 | Review the baseline and candidate | [reviews.py](../witnessplan/reviews.py) and [reporting.py](../witnessplan/reporting.py) | [Costs, missing reads and forged reports](../tests/test_review.py) |
 | Find every minimal set of required sources | [outages.py](../witnessplan/outages.py) | [Two contracts with different dependencies](../tests/test_audit.py) |
 | Check all outage claims without calling the producer | [audit_check.py](../witnessplan/audit_check.py) | [Missing, redundant and forged claims](../tests/test_audit.py) |

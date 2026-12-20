@@ -5,10 +5,12 @@ Use `review` when you can describe the old interface, a revised guarantee and th
 ## Choose a way to run
 
 - From a checkout, use `python3 -m witnessplan`. The examples below use this form.
-- Download [witnessplan.pyz](https://github.com/bayrameker/witnessplan/releases/download/v0.5.0/witnessplan.pyz) and run `python3 witnessplan.pyz --help`. Supply your own contract files. The portable CLI includes the HTML template and needs only Python 3.10+.
-- Install the [wheel](https://github.com/bayrameker/witnessplan/releases/tag/v0.5.0) in a virtual environment and use `witnessplan`. To build the portable file locally, run `python3 scripts/build_zipapp.py` from the repository root.
+- Build a portable CLI with `python3 scripts/build_zipapp.py` and run `python3 dist/witnessplan.pyz --help`. The archive contains the HTML template. Supply your own contracts.
+- Install this checkout with `python3 -m pip install .` in a virtual environment and use `witnessplan`.
 
-The [sample review](https://github.com/bayrameker/witnessplan/releases/download/v0.5.0/review.html) works offline. Download it and open it in a browser with JavaScript enabled. To review a different change, generate a new report with the CLI.
+Generate an offline HTML report with the CLI and open the file in a browser with JavaScript enabled.
+
+![Two cases agree on the first three bits. Only the audit ledger separates the actions.](assets/collision.svg)
 
 ## Start with an actual policy
 
@@ -33,6 +35,8 @@ The second command exits 1. This is the intended result. Select `stale_receipt` 
 | Omitted cases | Old case names absent from the new table. Review these separately before accepting a pass |
 
 A budget is a ceiling on the sum of read weights for **each** path. Try `--budget 10`. The candidate still illustrates which reads would work, but the report disables the candidate download. A verified lower bound of 11 rules out all cheaper policies for this contract. A failed read during a live session requires [separate handling](sessions.md).
+
+![The interactive report compares the failing path with the candidate.](assets/review.png)
 
 ## Verify the candidate
 

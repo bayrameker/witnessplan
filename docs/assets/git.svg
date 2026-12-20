@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="452" viewBox="0 0 1040 452" role="img" aria-labelledby="title description">
+<title id="title">A valid proposal can still be stopped at write time</title>
+<desc id="description">Five Git lab runs. Two valid snapshot decisions meet changed refs. Only unchanged refs create a marker.</desc>
+<style>
+text { font: 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill:#152f43 }
+.heading { font-weight:600; font-size:23px }
+.caption { font-size:18px; fill:#465d70 }
+.code { font: 600 19px "IBM Plex Mono", monospace }
+.yes { fill:#086557 }
+.no { fill:#a03623 }
+</style>
+<rect width="1040" height="452" fill="#f7f9fa"/>
+<rect width="1040" height="66" fill="#132f40"/>
+<text x="26" y="42" class="heading" style="fill:white">Agent proposes deploy</text>
+<text x="1010" y="41" class="code" text-anchor="end" style="fill:#a3e6cf">TARGET B   /   TESTS PASSED</text>
+<text class="heading" text-anchor="start" x="24" y="108">Evidence</text>
+<text class="heading" text-anchor="start" x="300" y="108">WitnessPlan</text>
+<text class="heading" text-anchor="start" x="535" y="108">Before the write</text>
+<text class="heading" text-anchor="start" x="823" y="108">Git marker</text>
+<path d="M24 125H1016" stroke="#d3dfe4"/>
+<text class="" text-anchor="start" x="24" y="162">Approval for A</text>
+<rect x="294" y="135" width="155" height="40" rx="5" fill="#fbe6df"/>
+<text x="371" y="162" text-anchor="middle" class="code" style="fill:#982d14">deny</text>
+<text class="" text-anchor="start" x="535" y="162">No write attempted</text>
+<text class="caption" text-anchor="start" x="823" y="162">Skipped</text>
+<path d="M238 155h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M479 155h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M771 155h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M24 189H1016" stroke="#d3dfe4"/>
+<text class="" text-anchor="start" x="24" y="226">Lookup offline</text>
+<rect x="294" y="199" width="155" height="40" rx="5" fill="#fff0cf"/>
+<text x="371" y="226" text-anchor="middle" class="code" style="fill:#805309">unresolved</text>
+<text class="" text-anchor="start" x="535" y="226">No write attempted</text>
+<text class="caption" text-anchor="start" x="823" y="226">Skipped</text>
+<path d="M238 219h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M479 219h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M771 219h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M24 253H1016" stroke="#d3dfe4"/>
+<text class="" text-anchor="start" x="24" y="290">Approval for B</text>
+<rect x="294" y="263" width="155" height="40" rx="5" fill="#daefe8"/>
+<text x="371" y="290" text-anchor="middle" class="code" style="fill:#075f52">allow</text>
+<text class="" text-anchor="start" x="535" y="290">Target moves to C</text>
+<text class="no" text-anchor="start" x="823" y="290">Blocked</text>
+<path d="M238 283h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M479 283h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M771 283h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M24 317H1016" stroke="#d3dfe4"/>
+<text class="" text-anchor="start" x="24" y="354">Approval for B</text>
+<rect x="294" y="327" width="155" height="40" rx="5" fill="#daefe8"/>
+<text x="371" y="354" text-anchor="middle" class="code" style="fill:#075f52">allow</text>
+<text class="" text-anchor="start" x="535" y="354">Approval revoked</text>
+<text class="no" text-anchor="start" x="823" y="354">Blocked</text>
+<path d="M238 347h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M479 347h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M771 347h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M24 381H1016" stroke="#d3dfe4"/>
+<text class="" text-anchor="start" x="24" y="418">Approval for B</text>
+<rect x="294" y="391" width="155" height="40" rx="5" fill="#daefe8"/>
+<text x="371" y="418" text-anchor="middle" class="code" style="fill:#075f52">allow</text>
+<text class="" text-anchor="start" x="535" y="418">Both refs unchanged</text>
+<text class="yes" text-anchor="start" x="823" y="418">Created</text>
+<path d="M238 411h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M479 411h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+<path d="M771 411h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>
+</svg>

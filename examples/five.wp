@@ -1,0 +1,15 @@
+# A synthetic seven-row boundary case. Read positions are numbered from one.
+# Waiting is always legal. The question is whether release is permitted.
+read r1 1
+read r2 1
+read r3 1
+read r4 1
+read r5 1
+
+case p0 00000 -> wait release
+case p1 10001 -> wait release
+case p2 01001 -> wait release
+case p3 10100 -> wait release
+case n0 00011 -> wait
+case n1 01100 -> wait
+case n2 00110 -> wait

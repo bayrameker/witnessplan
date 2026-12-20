@@ -1,0 +1,52 @@
+{
+  "format": "witnessplan/preflight-v1",
+  "action": "retry",
+  "before": [
+    "prior"
+  ],
+  "budget": 1,
+  "failures": 0,
+  "status": "feasible",
+  "capture_cost": 1,
+  "policy": {
+    "read": "prior",
+    "0": {
+      "after": {
+        "read": "current",
+        "0": {
+          "verdict": "allow"
+        },
+        "1": {
+          "verdict": "deny"
+        }
+      }
+    },
+    "1": {
+      "after": {
+        "read": "current",
+        "0": {
+          "verdict": "deny"
+        },
+        "1": {
+          "verdict": "allow"
+        }
+      }
+    }
+  },
+  "lower_bound": {
+    "9/0/0": {
+      "bound": null,
+      "answers": {}
+    },
+    "f/2/0": {
+      "bound": null,
+      "answers": {
+        "current": "0"
+      }
+    },
+    "f/early/0": {
+      "bound": 1,
+      "answers": {}
+    }
+  }
+}

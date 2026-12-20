@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="448" viewBox="0 0 1040 448" role="img" aria-labelledby="title description">
+<title id="title">The first read changes the required budget</title>
+<desc id="description">Only r4 guarantees a decision within four attempts if one read can fail.</desc>
+<style>
+text { font: 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill:#152f43 }
+.heading { font-weight:600; font-size:23px }
+.caption { font-size:18px; fill:#465d70 }
+.code { font: 600 19px "IBM Plex Mono", monospace }
+.yes { fill:#086557 }
+.no { fill:#a03623 }
+</style>
+<rect width="1040" height="448" fill="#f7f9fa"/>
+<rect width="1040" height="70" fill="#152f43"/>
+<text x="30" y="44" class="heading" style="fill:white">Which source should the verifier read first?</text>
+<text x="1010" y="43" text-anchor="end" class="code" style="fill:#a3e6cf">BUDGET    4 READS</text>
+<text class="heading" text-anchor="start" x="33" y="114">Start</text>
+<text class="heading" text-anchor="start" x="170" y="114">All available</text>
+<text class="heading" text-anchor="start" x="488" y="114">One hidden failure</text>
+<text class="heading" text-anchor="start" x="855" y="114">Budget</text>
+<text class="code" text-anchor="start" x="36" y="163">r1</text>
+<rect x="170" y="146" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="220" y="146" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="270" y="146" width="46" height="22" rx="2" fill="#365a73"/>
+<text class="code" text-anchor="start" x="330" y="163">3</text>
+<rect x="488" y="146" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="538" y="146" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="588" y="146" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="638" y="146" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="688" y="146" width="46" height="22" rx="2" fill="#a03623"/>
+<text class="code" text-anchor="start" x="748" y="163">5</text>
+<text class="no" text-anchor="start" x="855" y="163">Over by 1</text>
+<text class="code" text-anchor="start" x="36" y="215">r2</text>
+<rect x="170" y="198" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="220" y="198" width="46" height="22" rx="2" fill="#365a73"/>
+<text class="code" text-anchor="start" x="280" y="215">2</text>
+<rect x="488" y="198" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="538" y="198" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="588" y="198" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="638" y="198" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="688" y="198" width="46" height="22" rx="2" fill="#a03623"/>
+<text class="code" text-anchor="start" x="748" y="215">5</text>
+<text class="no" text-anchor="start" x="855" y="215">Over by 1</text>
+<text class="code" text-anchor="start" x="36" y="267">r3</text>
+<rect x="170" y="250" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="220" y="250" width="46" height="22" rx="2" fill="#365a73"/>
+<text class="code" text-anchor="start" x="280" y="267">2</text>
+<rect x="488" y="250" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="538" y="250" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="588" y="250" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="638" y="250" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="688" y="250" width="46" height="22" rx="2" fill="#a03623"/>
+<text class="code" text-anchor="start" x="748" y="267">5</text>
+<text class="no" text-anchor="start" x="855" y="267">Over by 1</text>
+<rect x="14" y="290" width="1012" height="46" rx="4" fill="#d9efe8"/>
+<text class="code" text-anchor="start" x="36" y="319">r4</text>
+<rect x="170" y="302" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="220" y="302" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="270" y="302" width="46" height="22" rx="2" fill="#365a73"/>
+<text class="code" text-anchor="start" x="330" y="319">3</text>
+<rect x="488" y="302" width="46" height="22" rx="2" fill="#086557"/>
+<rect x="538" y="302" width="46" height="22" rx="2" fill="#086557"/>
+<rect x="588" y="302" width="46" height="22" rx="2" fill="#086557"/>
+<rect x="638" y="302" width="46" height="22" rx="2" fill="#086557"/>
+<text class="code" text-anchor="start" x="698" y="319">4</text>
+<text class="yes" text-anchor="start" x="855" y="319">Fits</text>
+<text class="code" text-anchor="start" x="36" y="371">r5</text>
+<rect x="170" y="354" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="220" y="354" width="46" height="22" rx="2" fill="#365a73"/>
+<rect x="270" y="354" width="46" height="22" rx="2" fill="#365a73"/>
+<text class="code" text-anchor="start" x="330" y="371">3</text>
+<rect x="488" y="354" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="538" y="354" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="588" y="354" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="638" y="354" width="46" height="22" rx="2" fill="#859baa"/>
+<rect x="688" y="354" width="46" height="22" rx="2" fill="#a03623"/>
+<text class="code" text-anchor="start" x="748" y="371">5</text>
+<text class="no" text-anchor="start" x="855" y="371">Over by 1</text>
+<path d="M686 133V390" stroke="#152f43" stroke-dasharray="4 4" stroke-width="1.5"/>
+<text class="caption" text-anchor="start" x="33" y="423">Each block is one paid attempt. Both columns include the first read and an optimal continuation.</text>
+</svg>

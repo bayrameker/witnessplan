@@ -119,3 +119,55 @@ def regression(before, after, cert, case):
             "regression h = elim h [ ]",
         ]
     )
+
+
+def proposal(model, action, binary, cert):
+    """Relate a classifier to the original action table in the same AnTT module."""
+    if cert["status"] == "impossible":
+        return emit(binary, cert)
+    commands = sorted({action}.union(*(r.actions for r in model.cases)))
+    lines = [
+        emit(binary, cert, ("allow", "deny")),
+        "",
+        "-- Check the generated classifier against the original permissions.",
+        "data Command : Type 0 where",
+        *(f"  c_{key} : Command" for key in commands),
+        "",
+        "data Permitted : World → Command → Type 0 where",
+        *(
+            f"  permit{i}n{commands.index(a)} : Permitted w_{r.name} c_{a}"
+            for i, r in enumerate(model.cases)
+            for a in sorted(r.actions)
+        ),
+        "",
+        "data Void : Type 0 where",
+        "",
+        "data Correct : World → Action → Type 0 where",
+        f"  positive : (w : World) → Permitted w c_{action} → Correct w a_allow",
+        f"  negative : (w : World) → (Permitted w c_{action} → Void) → Correct w a_deny",
+        "",
+    ]
+    for i, row in enumerate(model.cases):
+        if action not in row.actions:
+            lines.extend(
+                [
+                    f"reject{i} : Permitted w_{row.name} c_{action} → Void",
+                    f"reject{i} h = elim h [ ]",
+                    "",
+                ]
+            )
+    lines.extend(
+        [
+            "exact : (w : World) → Correct w (decide (observe w))",
+            "unfolding observe decide pick",
+        ]
+    )
+    for i, row in enumerate(model.cases):
+        world = "w_" + row.name
+        proof = (
+            f"positive {world} permit{i}n{commands.index(action)}"
+            if action in row.actions
+            else f"negative {world} reject{i}"
+        )
+        lines.append(f"exact {world} = {proof}")
+    return "\n".join(lines)

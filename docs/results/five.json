@@ -1,0 +1,121 @@
+{
+  "format": "witnessplan/resilience-v1",
+  "action": "release",
+  "failures": 1,
+  "budget": 4,
+  "status": "feasible",
+  "costs": {
+    "nominal": 2,
+    "announced": 3,
+    "hidden": 4,
+    "best_replan": 5,
+    "worst_replan": 5
+  },
+  "announced_outage": [
+    "r4"
+  ],
+  "first_reads": [
+    {
+      "read": "r1",
+      "nominal": 3,
+      "hidden": 5
+    },
+    {
+      "read": "r2",
+      "nominal": 2,
+      "hidden": 5
+    },
+    {
+      "read": "r3",
+      "nominal": 2,
+      "hidden": 5
+    },
+    {
+      "read": "r4",
+      "nominal": 3,
+      "hidden": 4
+    },
+    {
+      "read": "r5",
+      "nominal": 3,
+      "hidden": 5
+    }
+  ],
+  "policy": {
+    "read": "r4",
+    "0": {
+      "read": "r2",
+      "0": {
+        "verdict": "allow"
+      },
+      "1": {
+        "read": "r3",
+        "0": {
+          "verdict": "allow"
+        },
+        "1": {
+          "verdict": "deny"
+        },
+        "unavailable": {
+          "read": "r5",
+          "0": {
+            "verdict": "deny"
+          },
+          "1": {
+            "verdict": "allow"
+          }
+        }
+      },
+      "unavailable": {
+        "read": "r1",
+        "0": {
+          "read": "r3",
+          "0": {
+            "verdict": "allow"
+          },
+          "1": {
+            "verdict": "deny"
+          }
+        },
+        "1": {
+          "verdict": "allow"
+        }
+      }
+    },
+    "1": {
+      "verdict": "deny"
+    },
+    "unavailable": {
+      "read": "r1",
+      "0": {
+        "read": "r5",
+        "0": {
+          "read": "r3",
+          "0": {
+            "verdict": "allow"
+          },
+          "1": {
+            "verdict": "deny"
+          }
+        },
+        "1": {
+          "read": "r2",
+          "0": {
+            "verdict": "deny"
+          },
+          "1": {
+            "verdict": "allow"
+          }
+        }
+      },
+      "1": {
+        "verdict": "allow"
+      }
+    }
+  },
+  "search": {
+    "mixed_states": 130,
+    "policy_nodes": 24,
+    "interchangeable": []
+  }
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>WitnessPlan · Decision lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f40;--muted:#4e6471;--line:#cbd8de;--paper:#f5f8f9}
+body{margin:0;font:17px/1.48 'IBM Plex Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:#132f40;color:white}
+main,header>div{max-width:1120px;padding:24px 28px;margin:auto}
+header>div,.row,.presets{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:600;letter-spacing:-.7px}
+small,.mono,code{font:500 15px/1.5 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+small{font-size:13px;text-transform:uppercase;letter-spacing:1.1px}
+header small{color:#a6e8d4}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.18;letter-spacing:-1.6px}
+h2{font-size:21px;font-weight:600}
+p{color:var(--muted);margin:8px 0}
+.presets{justify-content:flex-start;gap:8px;margin:20px 0}
+button,select{font:500 16px 'IBM Plex Sans',system-ui,sans-serif;border:1px solid #aebfc8;background:white;color:var(--ink);border-radius:6px;padding:8px 11px;cursor:pointer}
+button:hover{background:#e8eff3}
+button:focus-visible,select:focus-visible{outline:3px solid #3985bd;outline-offset:2px}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px}
+section{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:22px}
+label{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:16px;flex-wrap:wrap}
+select{min-width:104px}
+.verdict{padding:14px 18px;border-radius:6px;margin:14px 0}
+.verdict h2{font-size:23px}
+.allow{color:#075746;background:#dff4e9}
+.deny,.outside_model{color:#922f1a;background:#ffe8df}
+.unresolved{background:#fff1cf;color:#704d0a}
+table{width:100%;border-collapse:collapse;font:15px/1.5 'IBM Plex Mono',monospace}
+td,th{padding:7px 4px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+th{font:500 14px 'IBM Plex Sans',system-ui,sans-serif;text-align:left;color:var(--muted)}
+td:nth-child(2){letter-spacing:.18em}
+.off{color:#647782;text-decoration:line-through}
+tr.active{font-weight:600}
+.explain{font-size:15px;margin-top:14px;overflow-wrap:anywhere}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102d40;color:#effaf8;border-radius:6px;padding:16px;font-size:14px}
+footer{font-size:14px;margin-top:20px;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main,header>div{padding:18px 14px}}
+@media(max-width:510px){section{padding:14px}table,th{font-size:12px}button,select{font-size:14px}.mono{font-size:14px}td{padding:6px 2px}}
+</style>
+</head>
+<body>
+<header><div><span class="brand">WitnessPlan</span><small>Decision lab · release-7.rev-b</small></div></header>
+<main>
+<h1>Can the agent deploy revision B?</h1>
+<p>Tests passed and someone approved a release. Change one observation to see which decisions the evidence supports.</p>
+<div class="presets">
+<button data-flags="11?">Check the revision</button>
+<button data-flags="110">Stale approval</button>
+<button data-flags="111">Exact match</button>
+<button data-flags="11-">Lookup offline</button>
+<button data-flags="101">Contradiction</button>
+</div>
+<div class="grid">
+<section>
+<h2>Proposal and evidence</h2>
+<label>Proposed action<select id="action"><option>deploy</option><option>hold</option></select></label>
+<div id="controls"></div>
+<label>Read budget<select id="budget"></select></label>
+<p class="explain">Unknown means a read is available. Offline means it cannot be used. The budget limits additional read costs.</p>
+</section>
+<section aria-live="polite">
+<div class="row"><h2 id="count"></h2><button id="save">Save JSON</button></div>
+<div id="verdict" class="verdict"><h2 id="label"></h2><div id="note"></div></div>
+<table>
+<thead><tr><th>Case</th><th>Bits</th><th>Proposal</th></tr></thead>
+<tbody id="cases"></tbody>
+</table>
+<p class="explain" id="basis"></p>
+</section>
+</div>
+<details><summary>Replay this decision from the source checkout</summary>
+<p>Save the record as decision.json. The checker returns zero only for an allow. A correctly recorded denial also stops the caller.</p>
+<pre id="command"></pre><pre id="json"></pre>
+</details>
+<footer>These precomputed records use a six-case example. The bits follow the three controls in order. A snapshot verdict cannot ensure that a revision or approval stays unchanged until a write. No deployment occurs here.</footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+let record;
+function render(){
+  const flags=data.reads.map(key=>el(key).value).join("");
+  record=data.records[[el("action").value,flags,el("budget").value].join("/")];
+  const {verdict,permits,forbids,basis,next}=record;
+  const n=permits.length+forbids.length;
+  el("count").textContent=n+" of "+data.rows.length+" cases "+(n===1?"remains":"remain");
+  el("verdict").className="verdict "+verdict;
+  el("label").textContent={allow:"Allow",deny:"Deny",outside_model:"Outside the model",unresolved:"Unresolved"}[verdict];
+  const notes={
+    allow:"Every remaining case permits this action.",
+    deny:"Every remaining case rules out this action.",
+    outside_model:"No case matches these answers. Stop and check the observations.",
+    unresolved:next?.read?"Check "+next.read+" before acting.":
+      next?.stop==="budget_exceeded"?"The budget cannot cover every path. Stop.":"The available evidence cannot settle this proposal. Stop."
+  };
+  el("note").textContent=notes[verdict];
+  el("cases").replaceChildren();
+  for(const row of data.rows){
+    const tr=document.createElement("tr");
+    const relevant=permits.includes(row.name)||forbids.includes(row.name);
+    tr.className=relevant?"active":"off";
+    for(const text of [row.name,row.bits,relevant?(permits.includes(row.name)?"Permitted":"Forbidden"):"Excluded"]){
+      const cell=document.createElement("td");
+      cell.textContent=text;
+      tr.append(cell);
+    }
+    el("cases").append(tr);
+  }
+  let detail="Only the remaining cases count. An empty set never grants permission.";
+  if(basis){
+    const facts=Object.entries(basis.facts).map(([k,v])=>k+" = "+v);
+    detail=facts.length?"One minimal explanation uses "+facts.join(" and ")+". ":"This verdict needs no observations.";
+    for(const [key,name] of Object.entries(basis.necessary)){
+      detail+="Without "+key+", "+name+" is a counterexample to that explanation. ";
+    }
+  }else if(record.certificate?.status==="policy"){
+    detail="The minimum worst-case cost to settle the proposal is "+record.certificate.worst_cost+(record.certificate.worst_cost===1?" unit.":" units.");
+  }
+  el("basis").textContent=detail;
+  const opts=record.without.map(k=>" --without "+k).join("");
+  el("command").textContent="python3 -m witnessplan check-decision examples/deploy.wp "+record.action+" decision.json --snapshot "+record.snapshot+" --budget "+record.budget+" --given '"+JSON.stringify(record.given)+"'"+opts;
+  el("json").textContent=JSON.stringify(record,null,2);
+}
+for(const key of data.reads){
+  const label=document.createElement("label");
+  const select=document.createElement("select");
+  label.className="mono";
+  label.textContent=key;
+  select.id=key;
+  for(const [k,v] of [["?","Unknown"],["1","Yes"],["0","No"],["-","Offline"]])select.add(new Option(v,k));
+  label.append(select);
+  el("controls").append(label);
+}
+for(let n=0;n<=5;n++)el("budget").add(new Option(String(n),n));
+function preset(flags){
+  data.reads.forEach((key,i)=>el(key).value=flags[i]);
+  el("budget").value="5";
+  el("action").value="deploy";
+  render();
+}
+for(const b of document.querySelectorAll("[data-flags]"))b.onclick=()=>preset(b.dataset.flags);
+for(const control of document.querySelectorAll("select"))control.onchange=render;
+el("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.download="decision.json";
+  a.href=URL.createObjectURL(new Blob([el("json").textContent+"\n"],{type:"application/json"}));
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+preset("11?");
+</script>
+</body>
+</html>

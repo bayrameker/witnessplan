@@ -1,0 +1,11 @@
+{
+  "incidents": {
+    "accept_lag": {"may_miss": ["accepted"], "down": ["heartbeat"]},
+    "reject_lag": {"may_miss": ["rejected"]}
+  },
+  "upgrades": {
+    "heartbeat": {"setup": 1, "cost": 1},
+    "accepted": {"setup": 2, "cost": 1},
+    "rejected": {"setup": 3, "cost": 1}
+  }
+}

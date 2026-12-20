@@ -1,0 +1,78 @@
+{
+  "format": "witnessplan/incidents-v1",
+  "action": "retry",
+  "budget": 7,
+  "installed": [],
+  "guard_upgrades": false,
+  "current": {
+    "status": "impossible",
+    "conflict": {
+      "permits": {
+        "case": "absent",
+        "incident": "healthy"
+      },
+      "forbids": {
+        "case": "legacy",
+        "incident": "projection_lag"
+      },
+      "identical_replies": {
+        "legacy_index": 0,
+        "legacy_receipt": 0,
+        "journal": 0,
+        "new_store": 0
+      },
+      "upgrade_one_of": [
+        "legacy_index",
+        "legacy_receipt",
+        "journal"
+      ],
+      "keep_one_of": []
+    }
+  },
+  "recommendation": {
+    "add": [
+      "journal",
+      "legacy_index",
+      "new_store"
+    ],
+    "setup": 15,
+    "status": "feasible",
+    "future_conflict": null,
+    "cost": 7,
+    "policy": {
+      "read": "legacy_index",
+      "0": {
+        "read": "journal",
+        "0": {
+          "verdict": "allow"
+        },
+        "1": {
+          "verdict": "deny"
+        },
+        "unavailable": {
+          "read": "new_store",
+          "0": {
+            "verdict": "allow"
+          },
+          "1": {
+            "verdict": "deny"
+          }
+        }
+      },
+      "1": {
+        "verdict": "deny"
+      },
+      "unavailable": {
+        "read": "journal",
+        "0": {
+          "verdict": "allow"
+        },
+        "1": {
+          "verdict": "deny"
+        }
+      }
+    }
+  },
+  "over_budget_alternative": null,
+  "overlap": true
+}

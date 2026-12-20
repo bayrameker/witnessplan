@@ -1,0 +1,327 @@
+-- Action retry. Columns in order: legacy_index legacy_receipt journal new_store
+-- Installed ['journal', 'legacy_index', 'new_store']. Prices (2, 1, 2, 3). Check these rows against the contract.
+data Answer : Type 0 where
+  lo : Answer
+  hi : Answer
+  lost : Answer
+data Verdict : Type 0 where
+  allow : Verdict
+  deny : Verdict
+data Run : Type 0 where
+  done : Verdict → Run
+  pay : Run → Run
+  invalid : Run
+data Fuel : Type 0 where
+  empty : Fuel
+  more : Fuel → Fuel
+
+data Within : Verdict → Run → Fuel → Type 0 where
+  ready : (v : Verdict) (n : Fuel) → Within v (done v) n
+  paid : (v : Verdict) (r : Run) (n : Fuel) → Within v r n → Within v (pay r) (more n)
+
+choose : Answer → Run → Run → Run → Run
+choose lo a b c = a
+choose hi a b c = b
+choose lost a b c = c
+
+data View : Type 0 where
+  bits : Answer → Answer → Answer → Answer → View
+data World : Type 0 where
+  w0 : World  -- absent healthy
+  w1 : World  -- absent projection_lag
+  w2 : World  -- absent index_offline
+  w3 : World  -- absent receipt_offline
+  w4 : World  -- absent journal_offline
+  w5 : World  -- absent store_offline
+  w6 : World  -- absent overlap_0_0
+  w7 : World  -- absent overlap_0_1
+  w8 : World  -- absent overlap_0_2
+  w9 : World  -- absent overlap_0_3
+  w10 : World  -- legacy healthy
+  w11 : World  -- legacy projection_lag
+  w12 : World  -- legacy projection_lag
+  w13 : World  -- legacy index_offline
+  w14 : World  -- legacy receipt_offline
+  w15 : World  -- legacy journal_offline
+  w16 : World  -- legacy store_offline
+  w17 : World  -- legacy overlap_0_0
+  w18 : World  -- legacy overlap_0_0
+  w19 : World  -- legacy overlap_0_1
+  w20 : World  -- legacy overlap_0_2
+  w21 : World  -- legacy overlap_0_2
+  w22 : World  -- legacy overlap_0_3
+  w23 : World  -- legacy overlap_0_3
+  w24 : World  -- new_only healthy
+  w25 : World  -- new_only projection_lag
+  w26 : World  -- new_only index_offline
+  w27 : World  -- new_only receipt_offline
+  w28 : World  -- new_only journal_offline
+  w29 : World  -- new_only store_offline
+  w30 : World  -- new_only overlap_0_0
+  w31 : World  -- new_only overlap_0_1
+  w32 : World  -- new_only overlap_0_2
+  w33 : World  -- new_only overlap_0_3
+  w34 : World  -- indexed healthy
+  w35 : World  -- indexed projection_lag
+  w36 : World  -- indexed index_offline
+  w37 : World  -- indexed receipt_offline
+  w38 : World  -- indexed journal_offline
+  w39 : World  -- indexed store_offline
+  w40 : World  -- indexed overlap_0_0
+  w41 : World  -- indexed overlap_0_1
+  w42 : World  -- indexed overlap_0_2
+  w43 : World  -- indexed overlap_0_3
+  w44 : World  -- receipted healthy
+  w45 : World  -- receipted projection_lag
+  w46 : World  -- receipted projection_lag
+  w47 : World  -- receipted index_offline
+  w48 : World  -- receipted receipt_offline
+  w49 : World  -- receipted journal_offline
+  w50 : World  -- receipted store_offline
+  w51 : World  -- receipted overlap_0_0
+  w52 : World  -- receipted overlap_0_0
+  w53 : World  -- receipted overlap_0_1
+  w54 : World  -- receipted overlap_0_2
+  w55 : World  -- receipted overlap_0_2
+  w56 : World  -- receipted overlap_0_3
+  w57 : World  -- receipted overlap_0_3
+  w58 : World  -- mirrored healthy
+  w59 : World  -- mirrored projection_lag
+  w60 : World  -- mirrored projection_lag
+  w61 : World  -- mirrored index_offline
+  w62 : World  -- mirrored receipt_offline
+  w63 : World  -- mirrored journal_offline
+  w64 : World  -- mirrored store_offline
+  w65 : World  -- mirrored overlap_0_0
+  w66 : World  -- mirrored overlap_0_0
+  w67 : World  -- mirrored overlap_0_1
+  w68 : World  -- mirrored overlap_0_2
+  w69 : World  -- mirrored overlap_0_2
+  w70 : World  -- mirrored overlap_0_3
+  w71 : World  -- mirrored overlap_0_3
+
+observe : World → View
+observe w0 = bits lo lo lo lo
+observe w1 = bits lo lo lo lo
+observe w2 = bits lost lo lo lo
+observe w3 = bits lo lost lo lo
+observe w4 = bits lo lo lost lo
+observe w5 = bits lo lo lo lost
+observe w6 = bits lost lo lo lo
+observe w7 = bits lo lost lo lo
+observe w8 = bits lo lo lost lo
+observe w9 = bits lo lo lo lost
+observe w10 = bits hi hi hi lo
+observe w11 = bits hi lo hi lo
+observe w12 = bits hi hi hi lo
+observe w13 = bits lost hi hi lo
+observe w14 = bits hi lost hi lo
+observe w15 = bits hi hi lost lo
+observe w16 = bits hi hi hi lost
+observe w17 = bits lost lo hi lo
+observe w18 = bits lost hi hi lo
+observe w19 = bits hi lost hi lo
+observe w20 = bits hi lo lost lo
+observe w21 = bits hi hi lost lo
+observe w22 = bits hi lo hi lost
+observe w23 = bits hi hi hi lost
+observe w24 = bits lo lo hi hi
+observe w25 = bits lo lo hi hi
+observe w26 = bits lost lo hi hi
+observe w27 = bits lo lost hi hi
+observe w28 = bits lo lo lost hi
+observe w29 = bits lo lo hi lost
+observe w30 = bits lost lo hi hi
+observe w31 = bits lo lost hi hi
+observe w32 = bits lo lo lost hi
+observe w33 = bits lo lo hi lost
+observe w34 = bits hi lo hi hi
+observe w35 = bits hi lo hi hi
+observe w36 = bits lost lo hi hi
+observe w37 = bits hi lost hi hi
+observe w38 = bits hi lo lost hi
+observe w39 = bits hi lo hi lost
+observe w40 = bits lost lo hi hi
+observe w41 = bits hi lost hi hi
+observe w42 = bits hi lo lost hi
+observe w43 = bits hi lo hi lost
+observe w44 = bits lo hi hi hi
+observe w45 = bits lo lo hi hi
+observe w46 = bits lo hi hi hi
+observe w47 = bits lost hi hi hi
+observe w48 = bits lo lost hi hi
+observe w49 = bits lo hi lost hi
+observe w50 = bits lo hi hi lost
+observe w51 = bits lost lo hi hi
+observe w52 = bits lost hi hi hi
+observe w53 = bits lo lost hi hi
+observe w54 = bits lo lo lost hi
+observe w55 = bits lo hi lost hi
+observe w56 = bits lo lo hi lost
+observe w57 = bits lo hi hi lost
+observe w58 = bits hi hi hi hi
+observe w59 = bits hi lo hi hi
+observe w60 = bits hi hi hi hi
+observe w61 = bits lost hi hi hi
+observe w62 = bits hi lost hi hi
+observe w63 = bits hi hi lost hi
+observe w64 = bits hi hi hi lost
+observe w65 = bits lost lo hi hi
+observe w66 = bits lost hi hi hi
+observe w67 = bits hi lost hi hi
+observe w68 = bits hi lo lost hi
+observe w69 = bits hi hi lost hi
+observe w70 = bits hi lo hi lost
+observe w71 = bits hi hi hi lost
+
+target : World → Verdict
+target w0 = allow
+target w1 = allow
+target w2 = allow
+target w3 = allow
+target w4 = allow
+target w5 = allow
+target w6 = allow
+target w7 = allow
+target w8 = allow
+target w9 = allow
+target w10 = deny
+target w11 = deny
+target w12 = deny
+target w13 = deny
+target w14 = deny
+target w15 = deny
+target w16 = deny
+target w17 = deny
+target w18 = deny
+target w19 = deny
+target w20 = deny
+target w21 = deny
+target w22 = deny
+target w23 = deny
+target w24 = deny
+target w25 = deny
+target w26 = deny
+target w27 = deny
+target w28 = deny
+target w29 = deny
+target w30 = deny
+target w31 = deny
+target w32 = deny
+target w33 = deny
+target w34 = deny
+target w35 = deny
+target w36 = deny
+target w37 = deny
+target w38 = deny
+target w39 = deny
+target w40 = deny
+target w41 = deny
+target w42 = deny
+target w43 = deny
+target w44 = deny
+target w45 = deny
+target w46 = deny
+target w47 = deny
+target w48 = deny
+target w49 = deny
+target w50 = deny
+target w51 = deny
+target w52 = deny
+target w53 = deny
+target w54 = deny
+target w55 = deny
+target w56 = deny
+target w57 = deny
+target w58 = deny
+target w59 = deny
+target w60 = deny
+target w61 = deny
+target w62 = deny
+target w63 = deny
+target w64 = deny
+target w65 = deny
+target w66 = deny
+target w67 = deny
+target w68 = deny
+target w69 = deny
+target w70 = deny
+target w71 = deny
+
+decide : View → Run
+decide (bits b0 b1 b2 b3) = (pay (pay (choose b0 (pay (pay (choose b2 (done allow) (done deny) (pay (pay (pay (choose b3 (done allow) (done deny) invalid))))))) (done deny) (pay (pay (choose b2 (done allow) (done deny) invalid))))))
+
+bounded : (w : World) → Within (target w) (decide (observe w)) (more (more (more (more (more (more (more empty)))))))
+unfolding target decide observe choose
+bounded w0 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w1 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w2 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w3 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w4 = paid allow (pay (pay (pay (pay (pay (pay (done allow))))))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (pay (pay (pay (done allow)))))) (more (more (more (more (more empty))))) (paid allow (pay (pay (pay (pay (done allow))))) (more (more (more (more empty)))) (paid allow (pay (pay (pay (done allow)))) (more (more (more empty))) (paid allow (pay (pay (done allow))) (more (more empty)) (paid allow (pay (done allow)) (more empty) (paid allow (done allow) empty (ready allow empty)))))))
+bounded w5 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w6 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w7 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w8 = paid allow (pay (pay (pay (pay (pay (pay (done allow))))))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (pay (pay (pay (done allow)))))) (more (more (more (more (more empty))))) (paid allow (pay (pay (pay (pay (done allow))))) (more (more (more (more empty)))) (paid allow (pay (pay (pay (done allow)))) (more (more (more empty))) (paid allow (pay (pay (done allow))) (more (more empty)) (paid allow (pay (done allow)) (more empty) (paid allow (done allow) empty (ready allow empty)))))))
+bounded w9 = paid allow (pay (pay (pay (done allow)))) (more (more (more (more (more (more empty)))))) (paid allow (pay (pay (done allow))) (more (more (more (more (more empty))))) (paid allow (pay (done allow)) (more (more (more (more empty)))) (paid allow (done allow) (more (more (more empty))) (ready allow (more (more (more empty)))))))
+bounded w10 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w11 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w12 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w13 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w14 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w15 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w16 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w17 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w18 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w19 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w20 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w21 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w22 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w23 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w24 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w25 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w26 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w27 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w28 = paid deny (pay (pay (pay (pay (pay (pay (done deny))))))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (pay (pay (pay (done deny)))))) (more (more (more (more (more empty))))) (paid deny (pay (pay (pay (pay (done deny))))) (more (more (more (more empty)))) (paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty)))))))
+bounded w29 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w30 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w31 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w32 = paid deny (pay (pay (pay (pay (pay (pay (done deny))))))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (pay (pay (pay (done deny)))))) (more (more (more (more (more empty))))) (paid deny (pay (pay (pay (pay (done deny))))) (more (more (more (more empty)))) (paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty)))))))
+bounded w33 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w34 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w35 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w36 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w37 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w38 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w39 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w40 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w41 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w42 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w43 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w44 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w45 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w46 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w47 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w48 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w49 = paid deny (pay (pay (pay (pay (pay (pay (done deny))))))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (pay (pay (pay (done deny)))))) (more (more (more (more (more empty))))) (paid deny (pay (pay (pay (pay (done deny))))) (more (more (more (more empty)))) (paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty)))))))
+bounded w50 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w51 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w52 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w53 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w54 = paid deny (pay (pay (pay (pay (pay (pay (done deny))))))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (pay (pay (pay (done deny)))))) (more (more (more (more (more empty))))) (paid deny (pay (pay (pay (pay (done deny))))) (more (more (more (more empty)))) (paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty)))))))
+bounded w55 = paid deny (pay (pay (pay (pay (pay (pay (done deny))))))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (pay (pay (pay (done deny)))))) (more (more (more (more (more empty))))) (paid deny (pay (pay (pay (pay (done deny))))) (more (more (more (more empty)))) (paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty)))))))
+bounded w56 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w57 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w58 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w59 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w60 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w61 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w62 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w63 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w64 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w65 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w66 = paid deny (pay (pay (pay (done deny)))) (more (more (more (more (more (more empty)))))) (paid deny (pay (pay (done deny))) (more (more (more (more (more empty))))) (paid deny (pay (done deny)) (more (more (more (more empty)))) (paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty)))))))
+bounded w67 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w68 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w69 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w70 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))
+bounded w71 = paid deny (pay (done deny)) (more (more (more (more (more (more empty)))))) (paid deny (done deny) (more (more (more (more (more empty))))) (ready deny (more (more (more (more (more empty)))))))

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Render the dispatch figures from contract rows and checked audits."""
+"""Render diagrams from checked contracts and local experiment results."""
 
 import json
 import sys
@@ -193,8 +193,297 @@ def workflow():
     )
 
 
+def git_timeline():
+    """Connect the decision snapshot to the outcome of each Git transaction."""
+    results = json.loads((ASSETS.parent / "results" / "git.json").read_text())
+    records = {row["scenario"]: row for row in results}
+    labels = [
+        ("stale", "Approval for A", "No write attempted"),
+        ("lookup_offline", "Lookup offline", "No write attempted"),
+        ("target_moved", "Approval for B", "Target moves to C"),
+        ("approval_revoked", "Approval for B", "Approval revoked"),
+        ("approved", "Approval for B", "Both refs unchanged"),
+    ]
+    colors = {
+        "allow": ("#daefe8", "#075f52"),
+        "deny": ("#fbe6df", "#982d14"),
+        "unresolved": ("#fff0cf", "#805309"),
+    }
+    parts = [
+        '<rect width="1040" height="66" fill="#132f40"/>',
+        '<text x="26" y="42" class="heading" style="fill:white">Agent proposes deploy</text>',
+        '<text x="1010" y="41" class="code" text-anchor="end" style="fill:#a3e6cf">TARGET B   /   TESTS PASSED</text>',
+    ]
+    for x, label in [
+        (24, "Evidence"),
+        (300, "WitnessPlan"),
+        (535, "Before the write"),
+        (823, "Git marker"),
+    ]:
+        parts.append(_text(x, 108, label, "heading", "start"))
+    for i, (name, evidence, detail) in enumerate(labels):
+        y = 155 + 64 * i
+        row = records[name]
+        verdict = row["verdict"]
+        bg, ink = colors[verdict]
+        status = {"changed": "Blocked", "created": "Created", "skipped": "Skipped"}[
+            row["transaction"]
+        ]
+        if (row["transaction"] == "created") != row["marker"]:
+            raise ValueError("inconsistent Git marker")
+        parts += [
+            f'<path d="M24 {y - 30}H1016" stroke="#d3dfe4"/>',
+            _text(24, y + 7, evidence, "", "start"),
+            f'<rect x="294" y="{y - 20}" width="155" height="40" rx="5" fill="{bg}"/>',
+            f'<text x="371" y="{y + 7}" text-anchor="middle" class="code" style="fill:{ink}">{verdict}</text>',
+            _text(535, y + 7, detail, "", "start"),
+            _text(
+                823,
+                y + 7,
+                status,
+                {"changed": "no", "created": "yes", "skipped": "caption"}[
+                    row["transaction"]
+                ],
+                "start",
+            ),
+        ]
+        for x in [266, 507, 799]:
+            parts.append(
+                f'<path d="M{x - 28} {y}h28m-7 -5l7 5-7 5" stroke="#879ca8" stroke-width="1.7" fill="none"/>'
+            )
+    return _svg(
+        "A valid proposal can still be stopped at write time",
+        "Five Git lab runs. Two valid snapshot decisions meet changed refs. Only unchanged refs create a marker.",
+        452,
+        "\n".join(parts),
+    )
+
+
+def first_reads():
+    """Compare the best continuation after each forced first read."""
+    from witnessplan import parse, resilience
+
+    model = parse(Path(__file__).with_name("five.wp").read_text())
+    report = resilience(model, "release", failures=1, budget=4)
+    if report != json.loads((ASSETS.parent / "results" / "five.json").read_text()):
+        raise ValueError("the five-read report changed")
+    parts = [
+        '<rect width="1040" height="70" fill="#152f43"/>',
+        '<text x="30" y="44" class="heading" style="fill:white">Which source should the verifier read first?</text>',
+        '<text x="1010" y="43" text-anchor="end" class="code" style="fill:#a3e6cf">BUDGET    4 READS</text>',
+        _text(33, 114, "Start", "heading", "start"),
+        _text(170, 114, "All available", "heading", "start"),
+        _text(488, 114, "One hidden failure", "heading", "start"),
+        _text(855, 114, "Budget", "heading", "start"),
+    ]
+    for i, row in enumerate(report["first_reads"]):
+        y = 157 + i * 52
+        ok = row["hidden"] <= report["budget"]
+        if ok:
+            parts.append(
+                f'<rect x="14" y="{y - 23}" width="1012" height="46" rx="4" fill="#d9efe8"/>'
+            )
+        parts.append(_text(36, y + 6, row["read"], "code", "start"))
+        for x, key in [(170, "nominal"), (488, "hidden")]:
+            value = row[key]
+            for j in range(value):
+                color = (
+                    "#365a73" if key == "nominal" else ("#086557" if ok else "#859baa")
+                )
+                if j >= report["budget"]:
+                    color = "#a03623"
+                parts.append(
+                    f'<rect x="{x + j * 50}" y="{y - 11}" width="46" height="22" rx="2" fill="{color}"/>'
+                )
+            parts.append(_text(x + value * 50 + 10, y + 6, value, "code", "start"))
+        parts.append(
+            _text(
+                855,
+                y + 6,
+                "Fits" if ok else "Over by 1",
+                "yes" if ok else "no",
+                "start",
+            )
+        )
+    parts.extend(
+        [
+            '<path d="M686 133V390" stroke="#152f43" stroke-dasharray="4 4" stroke-width="1.5"/>',
+            _text(
+                33,
+                423,
+                "Each block is one paid attempt. Both columns include the first read and an optimal continuation.",
+                "caption",
+                "start",
+            ),
+        ]
+    )
+    return _svg(
+        "The first read changes the required budget",
+        "Only r4 guarantees a decision within four attempts if one read can fail.",
+        448,
+        "\n".join(parts),
+    )
+
+
+def retry_trace():
+    """Compare recorded decisions after the same lost response and joint incident."""
+    data = json.loads((ASSETS.parent / "results" / "overlap.json").read_text())
+    rows = {
+        row["strategy"]: row
+        for row in data["runs"]
+        if row["case"] == "legacy"
+        and row["outage"] == "legacy_index"
+        and row["behind"] == ["legacy_receipt"]
+    }
+    sources = {
+        "legacy_index": "Index",
+        "legacy_receipt": "Receipt",
+        "journal": "Journal",
+        "new_store": "Store",
+    }
+    policies = {
+        "resilient": "Outage only",
+        "upgraded": "Separate incidents",
+        "overlap": "Joint incidents",
+    }
+    parts = [
+        _text(
+            26,
+            41,
+            "Order committed   /   Reply lost   /   Index offline   /   Receipt stale",
+            "heading",
+            "start",
+        ),
+        '<path d="M25 62H1015" stroke="#bfd1d9"/>',
+        _text(26, 96, "Policy", "caption", "start"),
+        _text(256, 96, "Reads in sequence", "caption", "start"),
+        _text(790, 96, "Cost", "caption"),
+        _text(922, 96, "Final state", "caption"),
+    ]
+    for i, (strategy, label) in enumerate(policies.items()):
+        row = rows[strategy]
+        y = 146 + i * 78
+        parts.append(_text(26, y + 7, label, "", "start"))
+        for j, event in enumerate(row["events"]):
+            x = 256 + j * 166
+            value = event["value"]
+            bg = "#fbe7df" if value is None else "#d9efe8" if value else "#e2ebf0"
+            if j:
+                parts.append(_text(x - 13, y + 6, "→", "caption"))
+            parts.append(
+                f'<rect x="{x}" y="{y - 25}" width="140" height="50" rx="6" fill="{bg}"/>'
+            )
+            parts.append(
+                _text(
+                    x + 70,
+                    y + 6,
+                    sources[event["read"]]
+                    + " "
+                    + ("off" if value is None else str(value)),
+                    "code",
+                )
+            )
+        parts.append(_text(790, y + 7, row["spent"], "code"))
+        parts.append(
+            _text(
+                922,
+                y + 7,
+                "Duplicate" if row["orders"] == 2 else "One order",
+                "no heading" if row["orders"] == 2 else "yes heading",
+            )
+        )
+    parts.extend(
+        [
+            '<path d="M25 351H1015" stroke="#bfd1d9"/>',
+            _text(
+                26,
+                392,
+                "The receipt returns 0 with HTTP 200. Only the last policy asks the current journal.",
+                "caption",
+                "start",
+            ),
+        ]
+    )
+    return _svg(
+        "Which policy retries a committed order?",
+        "When the index is offline the first two trees accept a stale receipt. The third sees the commit in the journal and stops the retry.",
+        418,
+        "\n".join(parts),
+    )
+
+
+def retry_evidence():
+    """Report only decisions visible at the first repeat, in archived call order."""
+    data = json.loads((ASSETS.parent / "results" / "saferetry.json").read_text())[
+        "full"
+    ]["all"]
+    groups = [
+        ("Decided already", "retry_needed", "hold_duplicate", "#006660"),
+        ("One more lookup", "read_needed", "read_duplicate", "#24518c"),
+        ("Baseline missing", "ambiguous_needed", "ambiguous_duplicate", "#964328"),
+    ]
+    n = data["proposals"]
+    parts = [
+        _text(
+            29,
+            43,
+            f"What could a verifier know before {n} first retries?",
+            "heading",
+            "start",
+        )
+    ]
+    x = 30
+    for name, left, right, color in groups:
+        size = data[left] + data[right]
+        width = 980 * size / n
+        parts.append(
+            f'<rect x="{x:.2f}" y="73" width="{width:.2f}" height="44" fill="{color}"/>'
+        )
+        parts.append(
+            f'<text x="{x + width / 2:.2f}" y="102" text-anchor="middle" class="code" style="fill:white">{size}</text>'
+        )
+        x += width
+    if abs(x - 1010) > 0.001:
+        raise ValueError("unaccounted first retries")
+    for x, label in [(469, "Needed retry"), (705, "Duplicate"), (913, "Total")]:
+        parts.append(_text(x, 162, label, "caption"))
+    for j, (label, left, right, color) in enumerate(groups):
+        y = 207 + 52 * j
+        parts.extend(
+            [
+                f'<rect x="30" y="{y - 15}" width="16" height="16" fill="{color}"/>',
+                _text(63, y, label, "", "start"),
+                _text(469, y, data[left], "code"),
+                _text(705, y, data[right], "code"),
+                _text(913, y, data[left] + data[right], "code"),
+            ]
+        )
+    parts.extend(
+        [
+            '<path d="M30 336H1010" stroke="#bfd1d9"/>',
+            _text(
+                30,
+                374,
+                "SafeRetry-Bench   /   Single writes, no key   /   Offline replay of published agent calls",
+                "caption",
+                "start",
+            ),
+        ]
+    )
+    return _svg(
+        "Evidence available at retry time",
+        "The first group already has enough evidence. One additional lookup resolves the middle group. The last group lacks the original aggregate value.",
+        400,
+        "\n".join(parts),
+    )
+
+
 def figures():
     return {
+        "evidence.svg": retry_evidence(),
+        "order.svg": retry_trace(),
+        "first-reads.svg": first_reads(),
+        "git.svg": git_timeline(),
         "workflow.svg": workflow(),
         "collision.svg": collision(),
         "availability.svg": availability(),

@@ -1,0 +1,7 @@
+# A closed request is either recorded as accepted or rejected.
+# A third endpoint has no verdict information in healthy operation.
+read accepted 1
+read rejected 1
+read heartbeat 1
+case accepted_row 100 -> wait
+case rejected_row 010 -> wait retry

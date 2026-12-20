@@ -1,0 +1,22 @@
+{
+  "status": {
+    "designs": 8,
+    "impossible": 1,
+    "fragile": 1
+  },
+  "order": {
+    "designs": 16,
+    "impossible": 5,
+    "fragile": 0
+  },
+  "overlap": {
+    "designs": 16,
+    "impossible": 13,
+    "fragile": 0
+  },
+  "random": {
+    "designs": 2048,
+    "impossible": 1710,
+    "fragile": 54
+  }
+}

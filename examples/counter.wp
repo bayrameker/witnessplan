@@ -1,0 +1,8 @@
+# The first attempt has closed. Its sole possible effect increments the
+# counter once, with no other writers. Observe parity on each side.
+read prior 1
+read current 1
+case absent_even 00 -> hold retry
+case applied_even 01 -> hold
+case absent_odd 11 -> hold retry
+case applied_odd 10 -> hold

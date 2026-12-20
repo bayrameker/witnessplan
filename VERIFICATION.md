@@ -50,7 +50,7 @@ python3 check_antt.py examples/triangle.wp
 (cd proof && ANTT_NO_PROJECT_YAML=1 antt check --no-cache src)
 ```
 
-In 27 runs per toolchain, each accepted nine policies and three impossibility results for the full examples, five conditional examples, eight checks of diagram nodes and two regression examples using both kernels. Both surface checkers rejected an altered decision branch, an altered observation table and an altered counterexample. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
+Each toolchain ran 34 checks using both kernels. The runs cover ten policies and three impossibility results for the full examples, five conditional examples, eight availability diagram nodes, six proposal checks and two regressions. Both surface checkers rejected an altered decision branch, an altered observation table, an altered counterexample and an extra permission for a stale approval. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
 
 For manual review, place the output of the antt command in src/Lib.antt in a disposable copy of the proof project. Run `antt check src` with a fresh ANTT_CACHE_DIR. Then use `antt-core --kernel both --show witness.sound "$ANTT_CACHE_DIR"` or substitute witness.impossible. Follow upstream guidance and use trusted local inputs and isolated caches.
 
@@ -111,3 +111,87 @@ For the [availability diagram](docs/assets/availability.svg), the runner conditi
 The JSON checker validates both certificates and reconstructs every result, including read order, costs, issues, added and removed labels, and the final decision. It compares JSON values with strict numeric types. It runs no optimizer. The builder and checker share the replay code, so a bug in that code can affect both. The tests compare the results with the existing comparison command and controlled ledger observations.
 
 The reviewer covers only revised rows. Omitting a case can hide an unsafe behavior. The optional trusted baseline binds the review to one exact certificate. Without it, any valid baseline for the supplied original contract is eligible. A report is an unsigned explanation. It cannot establish the authenticity of either contract, the availability of the sources or deployment of the candidate. The AnTT checks cover the underlying finite examples. They do not certify the report renderer or the CLI.
+
+## Proposed actions
+
+Fix an action a, a finite model and evidence E. Let S be all rows matching E. Split S into Y, the rows whose allowed sets contain a, and N, the remaining rows. The [checker](witnessplan/decision_check.py) computes these sets directly from the original table.
+
+| Y | N | Verdict |
+| --- | --- | --- |
+| Nonempty | Empty | Allow |
+| Empty | Nonempty | Deny |
+| Nonempty | Nonempty | Unresolved |
+| Empty | Empty | Outside the model |
+
+A unanimous result requires nonempty support. For a decisive result, the [producer](witnessplan/decisions.py) discards a fact if the remaining facts still force the same verdict. Each retained fact has a counterexample under the other retained facts. A counterexample remains possible when more facts are removed. Consequently no proper subset can prove the same verdict. The checker verifies both sufficiency and each named counterexample. This is inclusion minimality. It makes no claim about the fewest facts or the lowest historical cost.
+
+For mixed evidence, replace each allowed set with the singleton containing its membership verdict for a. A decision tree over this derived model solves exactly the membership question. Existing minimax certificates bound the additional cost of answering it. The check is conservative. If two opposite cases remain indistinguishable, the verifier stops even if another branch could resolve the proposal. A separate action such as hold can be universally possible while deployment remains unresolved.
+
+### Inspect the theorem
+
+Run the following command and compare its output with [the checked example](examples/deploy.antt).
+
+```sh
+python3 -m witnessplan antt examples/deploy.wp --action deploy \
+  --given '{"tests_passed":1,"approval_seen":1}'
+```
+
+For a feasible classifier, the emitted module includes the original permissions of the selected rows. Its theorem is
+
+```text
+exact : (w : World) → Correct w (decide (observe w))
+```
+
+The positive constructor requires a permission for the proposed command. The negative constructor requires a function from that permission to the empty type. Adding a permission to deploy a stale revision invalidates the negative proof and is a rejection control. For an impossible classifier, the module proves impossibility over the translated binary table. The user must inspect that translation against the original contract. Neither result verifies the parser, budget, recorded evidence, Git authorization or the deployed code.
+
+### Independent checks and scope
+
+The [decision tests](tests/test_decisions.py) enumerate 81 four-row contracts with two possible actions. Every row permits the first, the second or both. For each declared action and each of 16 combinations of missing, hidden, zero and one across two reads, a direct oracle checks the verdict. Two undeclared action and contract pairs are excluded, leaving 2,560 comparisons. A [second oracle](tests/test_decision_oracle.py) checks 2,500 seeded sparse tables with repeated views, one to six reads, variable prices and unavailable sources. For mixed cases it tries all informative first reads recursively and compares the optimal worst cost or impossibility result.
+
+The [offline lab](examples/decision_lab.py) records two actions, four states per read across three reads and six budgets, for 768 checked records.
+
+Replay compares the supplied scope and evidence with the record. It validates the claims against the caller's model. It does not authenticate a model version, bind action arguments, guarantee freshness or prevent reuse. A matching snapshot label is a caller assertion. The [Git experiment](docs/decisions.md#reproduce-the-race) exercises the separate conditional write.
+
+## Hidden failures
+
+[Budget analysis](docs/resilience.md) operates on a fixed proposed action. An erasure consumes a read and leaves every surviving row possible. Success filters rows by the returned bit. Both outcomes permanently remove the column. A pair with opposite permissions at distance at most the failure limit is a direct impossibility witness. Conversely, if no such pair exists, reading all available columns separates every opposite pair.
+
+At a mixed node, the robust price is the minimum over informative first reads of the attempt price plus the maximum child price. The erasure child is present only while failures remain possible. A read constant on all remaining rows can be skipped by simulating success. Each remaining failure pattern has a compatible extension with that column working. Nominal replanning restricts the choice to first reads that minimize residual cost assuming no further failures. The two tie extrema minimize and maximize over that restricted set.
+
+The [five-column case](examples/five.wp) includes 42 fixed scenarios. The CLI emits [a charged policy](examples/five.antt). The [example-specific generator](examples/five_bounds.py) also encodes all full ternary trees through depth four. Both AnTT checkouts listed above replayed twelve named results with both kernels. Target reversal, reducing the bound, and replacing failure with zero separately in each evaluator all produced type mismatches. These results concern this finite case. See the [scope and reproduction steps](docs/resilience.md#what-the-kernels-check).
+
+## Incident policies
+
+The [incident guide](docs/incidents.md) gives runnable examples. In a fixed scenario, one row and one hidden incident mode apply for the whole run. The set of possible views is the Cartesian product of the reply sets for its coordinates. All pairs of scenarios with opposite verdicts must be compared, including pairs in different modes.
+
+### Evidence that no policy can work
+
+For an opposite pair let P collect the sources whose replacement reply sets are disjoint across the pair. Let K do the same for the original sources. Given an installed set U, this pair is separated precisely if U contains a member of P or leaves out a member of K. If P and K intersect, every design separates the pair.
+
+A failed condition gives a common reply at each coordinate. Their product is a complete view admitted by both scenarios. Every adaptive tree follows the same path on this view even though the required verdicts differ. Conversely, when every pair is separated, querying every column is sufficient. The [search](witnessplan/incidents.py) checks this condition before pricing a tree.
+
+For an already separated pair to become ambiguous, U must contain no member of P, and we must install all remaining members of K. For a pair with disjoint P and K those additions alone suffice. Minimizing their count over such pairs gives the smallest number of further upgrades that break decidability. The [heartbeat case](docs/results/fragile.json) attains one. The guard keeps only designs that separate every pair through an installed member of P or a coordinate in both sets. This protects the existence of a tree, with no bound on its future price.
+
+### Pricing and auditing
+
+At each mixed state retain the scenarios admitting the reply, charge the full read price and remove the queried column. A scenario may survive in two children. If one response retains the entire state, a policy can simulate that branch for free without ruling out any remaining view. The recurrence minimizes the read price plus the maximum child price over other reads. The [runtime checker](witnessplan/incident_check.py) separately verifies the output's reachable branches and maximum charge. It shares the input normalization.
+
+The [saved-tree audit](witnessplan/incident_audit.py) also handles partial trees and redundant queries. At a verdict or missing branch, every remaining scenario contributes the product of the sizes of its unqueried reply sets. Each complete labeled view contributes at exactly one terminal node. The [policy matrix](examples/policy_matrix.py) checks the counts by directly executing 183 input schedules per cell and deduplicating full views. The [second solver](examples/incident_oracle.py) expands replies and considers every unused read without the universal-reply shortcut. It checks feasibility, prices, smallest upgrades causing failure and recommendations on 40 fixture designs and 2,048 generated designs.
+
+### Why seven units are necessary in the joint order example
+
+A simultaneous outage and lag can force every unupgraded read to zero while erasing any one upgraded source, or none. Simulating those zeros at no cost reduces any successful policy to a one-erasure tree on upgraded sources. Ignoring the unupgraded sources gives the converse. Distinguishing the absent row from a new-only order needs both journal and new store. A legacy order needs one more upgraded legacy source. There are exactly three feasible installations.
+
+Work on the projected tree, trimmed to stop as soon as the verdict is known. With the journal erased an absent order must be distinguished from both a legacy and a new-only order, costing at least five for successful reads. If the policy also asks the failed journal, the total is at least seven. If it skips the journal, erase the last successful query on the absent path instead. That path remains ambiguous at that step and any additional probe costs at least two. The [generated tree](docs/results/overlap-plan.json) attains seven.
+
+The [order AnTT module](examples/order.antt) covers 72 labeled worlds with 28 distinct views. Both kernels in each of the Rattle builds above checked its priced upper bound. Changing a target, interpreting an outage as zero, or reducing fuel led to rejection. The argument for the lower bound is separate. Neither result checks the deployed adapter, remote timing, service semantics or incident coverage.
+
+## Evidence before dispatch
+
+In [preflight](docs/preflight.md) every history supplies early and late bits. Let L(S) be the worst-case price of the optimal late tree on the surviving histories S. Late failures are charged, fixed and hidden. If L(S) fits the late budget B, switching immediately achieves zero additional early cost. Otherwise an exact policy must make an early read. A constant early answer can be simulated for free. Minimize over splitting early reads the price plus the maximum remaining early cost over the two replies. An empty minimum is infinity. Each split shrinks S, so induction gives both necessity and sufficiency.
+
+The [planner](witnessplan/preflight.py) returns an explicit early tree with a late tree at every handoff. The [checker](witnessplan/preflight_check.py) traverses all reachable paths. It verifies a positive early lower bound by demanding a late bound strictly larger than B and an adversarial reply for every splitting early root priced below the claim. The child bound plus the read price must reach the claim. Late states use the same test and also admit a paid erasure branch while failures remain possible. A late erasure preserves every surviving row and removes that source. An infinite claim must cover every splitting root with an infinite child. The checker rejects missing replies, unsupported branches, unused proof records and changed scope. It runs without a search procedure.
+
+[Tests](tests/test_preflight.py) expand explicit failed sets and enumerate alternatives for 256 seeded tables, including repeated rows, weighted costs and inadequate budgets. The [routed counter lab](examples/preflight_lab.py) verifies the fixed and adaptive costs. After q of d address replies, there are still 2^(d−q) possible addresses. Each corresponding parity must have been measured before handoff, since changing an omitted bit at its address flips the verdict while preserving all observations. Hence q + 2^(d−q) ≥ d + 1 early reads are necessary. Querying the address and its selected counter attains the bound. This proof assumes the full product of early bits and the independent late value.
+
+The Python preflight certificate has a separate checker from the AnTT case studies. None of these guarantees establishes the fidelity of a caller's event model, the absence of concurrent writers, or the cause of a logged action.

@@ -1,0 +1,14 @@
+# The first attempt has closed. No more writes can race this snapshot.
+# Legacy orders have both legacy records. A new order can be partly indexed.
+# The journal is authoritative across both backends. Costs are illustrative.
+read legacy_index 1
+read legacy_receipt 1
+read journal 2
+read new_store 3
+
+case absent    0000 -> hold retry
+case legacy    1110 -> hold
+case new_only  0011 -> hold
+case indexed   1011 -> hold
+case receipted 0111 -> hold
+case mirrored  1111 -> hold

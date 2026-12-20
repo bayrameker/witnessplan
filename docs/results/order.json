@@ -1,0 +1,1922 @@
+{
+  "budget": 5,
+  "prices": {
+    "nominal": 2,
+    "announced": 4,
+    "hidden": 5,
+    "best_replan": 6,
+    "worst_replan": 6
+  },
+  "summary": {
+    "blind": {
+      "one": 5,
+      "duplicate": 25,
+      "missing": 0,
+      "stopped": 0,
+      "max_spent": 0
+    },
+    "keyed": {
+      "one": 30,
+      "duplicate": 0,
+      "missing": 0,
+      "stopped": 0,
+      "max_spent": 0
+    },
+    "nominal": {
+      "one": 29,
+      "duplicate": 0,
+      "missing": 1,
+      "stopped": 6,
+      "max_spent": 2
+    },
+    "resilient": {
+      "one": 30,
+      "duplicate": 0,
+      "missing": 0,
+      "stopped": 0,
+      "max_spent": 5
+    }
+  },
+  "runs": [
+    {
+      "case": "absent",
+      "outage": null,
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_index",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_receipt",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "journal",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "new_store",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": null,
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_index",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_receipt",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "legacy",
+      "outage": "journal",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "legacy",
+      "outage": "new_store",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "new_only",
+      "outage": null,
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_index",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_receipt",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "new_only",
+      "outage": "journal",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "new_only",
+      "outage": "new_store",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "indexed",
+      "outage": null,
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_index",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_receipt",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "indexed",
+      "outage": "journal",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "indexed",
+      "outage": "new_store",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "receipted",
+      "outage": null,
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_index",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_receipt",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "receipted",
+      "outage": "journal",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "receipted",
+      "outage": "new_store",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "mirrored",
+      "outage": null,
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_index",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_receipt",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "mirrored",
+      "outage": "journal",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "mirrored",
+      "outage": "new_store",
+      "strategy": "blind",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 2
+    },
+    {
+      "case": "absent",
+      "outage": null,
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_index",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_receipt",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "journal",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "new_store",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": null,
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_index",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_receipt",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "journal",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "new_store",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": null,
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_index",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_receipt",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "journal",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "new_store",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": null,
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_index",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_receipt",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "journal",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "new_store",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": null,
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_index",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_receipt",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "journal",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "new_store",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": null,
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_index",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_receipt",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "journal",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "new_store",
+      "strategy": "keyed",
+      "events": [],
+      "spent": 0,
+      "decision": {
+        "repeat": true
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": null,
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_index",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_receipt",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "journal",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": null
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "stop": "budget_exceeded"
+      },
+      "retried": false,
+      "orders": 0
+    },
+    {
+      "case": "absent",
+      "outage": "new_store",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": null,
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_index",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_receipt",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "journal",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": null
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "stop": "budget_exceeded"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "new_store",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": null,
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_index",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_receipt",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "journal",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": null
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "stop": "budget_exceeded"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "new_store",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": null,
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_index",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_receipt",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "journal",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": null
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "stop": "budget_exceeded"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "new_store",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": null,
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_index",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_receipt",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "journal",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": null
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "stop": "budget_exceeded"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "new_store",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": null,
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_index",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_receipt",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "journal",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": null
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "stop": "budget_exceeded"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "new_store",
+      "strategy": "nominal",
+      "events": [
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 2,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": null,
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 4,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_index",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "legacy_receipt",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "legacy_receipt",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 4,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "journal",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 4,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "absent",
+      "outage": "new_store",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "allow"
+      },
+      "retried": true,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": null,
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 4,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_index",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "legacy_receipt",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "legacy_receipt",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 4,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "journal",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 0
+        },
+        {
+          "read": "legacy_index",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 4,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "legacy",
+      "outage": "new_store",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": null,
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_index",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "legacy_receipt",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "journal",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "new_only",
+      "outage": "new_store",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": null,
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_index",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "legacy_receipt",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "journal",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "indexed",
+      "outage": "new_store",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": null,
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_index",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "legacy_receipt",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "journal",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "receipted",
+      "outage": "new_store",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": null,
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_index",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "legacy_receipt",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "journal",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 3,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    },
+    {
+      "case": "mirrored",
+      "outage": "new_store",
+      "strategy": "resilient",
+      "events": [
+        {
+          "read": "new_store",
+          "snapshot": "intent-7.closed",
+          "value": null
+        },
+        {
+          "read": "journal",
+          "snapshot": "intent-7.closed",
+          "value": 1
+        }
+      ],
+      "spent": 5,
+      "decision": {
+        "act": "deny"
+      },
+      "retried": false,
+      "orders": 1
+    }
+  ]
+}

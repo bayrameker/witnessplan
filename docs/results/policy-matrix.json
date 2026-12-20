@@ -1,0 +1,2172 @@
+[
+  {
+    "policy": "resilient",
+    "setup": 0,
+    "duplicates": 57,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 183,
+      "outcomes": {
+        "correct": 126,
+        "false_allow": 57,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 5,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 0,
+    "duplicates": 47,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 183,
+      "outcomes": {
+        "correct": 136,
+        "false_allow": 47,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 0,
+    "duplicates": 53,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 183,
+      "outcomes": {
+        "correct": 130,
+        "false_allow": 53,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 2,
+    "duplicates": 36,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 139,
+      "outcomes": {
+        "correct": 108,
+        "false_allow": 31,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 2,
+    "duplicates": 38,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 139,
+      "outcomes": {
+        "correct": 109,
+        "false_allow": 30,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 2,
+    "duplicates": 30,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 139,
+      "outcomes": {
+        "correct": 109,
+        "false_allow": 30,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 3,
+    "duplicates": 51,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 139,
+      "outcomes": {
+        "correct": 102,
+        "false_allow": 37,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 3,
+    "duplicates": 27,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 139,
+      "outcomes": {
+        "correct": 112,
+        "false_allow": 27,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 3,
+    "duplicates": 53,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 139,
+      "outcomes": {
+        "correct": 102,
+        "false_allow": 37,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 9,
+    "duplicates": 44,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 120,
+      "outcomes": {
+        "correct": 94,
+        "false_allow": 26,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 5,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 9,
+    "duplicates": 25,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 120,
+      "outcomes": {
+        "correct": 105,
+        "false_allow": 15,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 9,
+    "duplicates": 8,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 120,
+      "outcomes": {
+        "correct": 112,
+        "false_allow": 8,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_2",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 4,
+    "duplicates": 23,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 132,
+      "outcomes": {
+        "correct": 109,
+        "false_allow": 23,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 5,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 4,
+    "duplicates": 27,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 132,
+      "outcomes": {
+        "correct": 111,
+        "false_allow": 21,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 4,
+    "duplicates": 47,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 132,
+      "outcomes": {
+        "correct": 101,
+        "false_allow": 31,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 5,
+    "duplicates": 30,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 108,
+      "outcomes": {
+        "correct": 89,
+        "false_allow": 19,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 5,
+    "duplicates": 24,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 108,
+      "outcomes": {
+        "correct": 90,
+        "false_allow": 18,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 5,
+    "duplicates": 30,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 108,
+      "outcomes": {
+        "correct": 87,
+        "false_allow": 21,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 11,
+    "duplicates": 23,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 94,
+      "outcomes": {
+        "correct": 81,
+        "false_allow": 13,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 11,
+    "duplicates": 16,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 94,
+      "outcomes": {
+        "correct": 85,
+        "false_allow": 9,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 11,
+    "duplicates": 3,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 94,
+      "outcomes": {
+        "correct": 91,
+        "false_allow": 3,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "overlap_0_2",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 7,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 6,
+    "duplicates": 15,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 101,
+      "outcomes": {
+        "correct": 91,
+        "false_allow": 10,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_3",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 6,
+    "duplicates": 24,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 101,
+      "outcomes": {
+        "correct": 89,
+        "false_allow": 12,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 6,
+    "duplicates": 27,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 101,
+      "outcomes": {
+        "correct": 85,
+        "false_allow": 16,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 12,
+    "duplicates": 38,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 94,
+      "outcomes": {
+        "correct": 77,
+        "false_allow": 17,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 12,
+    "duplicates": 10,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 94,
+      "outcomes": {
+        "correct": 88,
+        "false_allow": 6,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 12,
+    "duplicates": 8,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 94,
+      "outcomes": {
+        "correct": 89,
+        "false_allow": 5,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_2",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 7,
+    "duplicates": 21,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 101,
+      "outcomes": {
+        "correct": 88,
+        "false_allow": 13,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 7,
+    "duplicates": 17,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 101,
+      "outcomes": {
+        "correct": 90,
+        "false_allow": 11,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 7,
+    "duplicates": 47,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 101,
+      "outcomes": {
+        "correct": 80,
+        "false_allow": 21,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 3,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 13,
+    "duplicates": 10,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 90,
+      "outcomes": {
+        "correct": 84,
+        "false_allow": 6,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 5,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 13,
+    "duplicates": 5,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 90,
+      "outcomes": {
+        "correct": 87,
+        "false_allow": 3,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 13,
+    "duplicates": 2,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 90,
+      "outcomes": {
+        "correct": 88,
+        "false_allow": 2,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_2",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 14,
+    "duplicates": 17,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 76,
+      "outcomes": {
+        "correct": 68,
+        "false_allow": 8,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 14,
+    "duplicates": 7,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 76,
+      "outcomes": {
+        "correct": 72,
+        "false_allow": 4,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 7,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 14,
+    "duplicates": 3,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "legacy_receipt"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 76,
+      "outcomes": {
+        "correct": 74,
+        "false_allow": 2,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "overlap_0_2",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 7,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "new_store",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 9,
+    "duplicates": 13,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 80,
+      "outcomes": {
+        "correct": 75,
+        "false_allow": 5,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_3",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 5,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 9,
+    "duplicates": 17,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 80,
+      "outcomes": {
+        "correct": 73,
+        "false_allow": 7,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_1",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 9,
+    "duplicates": 27,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "legacy_index",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 80,
+      "outcomes": {
+        "correct": 69,
+        "false_allow": 11,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "new_only",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 15,
+    "duplicates": 2,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 72,
+      "outcomes": {
+        "correct": 71,
+        "false_allow": 1,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_0",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 15,
+    "duplicates": 2,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 72,
+      "outcomes": {
+        "correct": 71,
+        "false_allow": 1,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_0",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "legacy_receipt",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": true,
+              "value": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 15,
+    "duplicates": 0,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": true,
+      "labeled_views": 72,
+      "outcomes": {
+        "correct": 72,
+        "false_allow": 0,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {}
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 16,
+    "duplicates": 8,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 72,
+      "outcomes": {
+        "correct": 69,
+        "false_allow": 3,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "projection_lag",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 4,
+          "events": [
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            },
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 16,
+    "duplicates": 0,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": true,
+      "labeled_views": 72,
+      "outcomes": {
+        "correct": 72,
+        "false_allow": 0,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {}
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 16,
+    "duplicates": 2,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": false,
+      "labeled_views": 72,
+      "outcomes": {
+        "correct": 71,
+        "false_allow": 1,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 6,
+      "over_budget": 0,
+      "witnesses": {
+        "false_allow": {
+          "case": "legacy",
+          "incident": "overlap_0_2",
+          "expected": "deny",
+          "actual": "allow",
+          "cost": 6,
+          "events": [
+            {
+              "read": "legacy_index",
+              "upgraded": false,
+              "value": 0
+            },
+            {
+              "read": "journal",
+              "upgraded": true,
+              "value": null
+            },
+            {
+              "read": "new_store",
+              "upgraded": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "policy": "resilient",
+    "setup": 18,
+    "duplicates": 0,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": true,
+      "labeled_views": 60,
+      "outcomes": {
+        "correct": 60,
+        "false_allow": 0,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {}
+    }
+  },
+  {
+    "policy": "upgraded",
+    "setup": 18,
+    "duplicates": 0,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": true,
+      "labeled_views": 60,
+      "outcomes": {
+        "correct": 60,
+        "false_allow": 0,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {}
+    }
+  },
+  {
+    "policy": "overlap",
+    "setup": 18,
+    "duplicates": 0,
+    "schedules": 183,
+    "audit": {
+      "format": "witnessplan/incident-audit-v1",
+      "action": "retry",
+      "installed": [
+        "journal",
+        "legacy_index",
+        "legacy_receipt",
+        "new_store"
+      ],
+      "budget": 7,
+      "passes": true,
+      "labeled_views": 60,
+      "outcomes": {
+        "correct": 60,
+        "false_allow": 0,
+        "false_deny": 0,
+        "missing_branch": 0
+      },
+      "max_cost": 7,
+      "over_budget": 0,
+      "witnesses": {}
+    }
+  }
+]

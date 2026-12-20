@@ -1,0 +1,29 @@
+{
+  "format": "witnessplan/decision-v1",
+  "snapshot": "release-7.rev-b",
+  "action": "deploy",
+  "given": {
+    "tests_passed": 1,
+    "approval_seen": 1,
+    "approval_matches": 1
+  },
+  "without": [],
+  "budget": 5,
+  "verdict": "allow",
+  "permits": [
+    "approved"
+  ],
+  "forbids": [],
+  "next": null,
+  "basis": {
+    "facts": {
+      "tests_passed": 1,
+      "approval_matches": 1
+    },
+    "necessary": {
+      "approval_matches": "stale",
+      "tests_passed": "failed_approved"
+    }
+  },
+  "certificate": null
+}

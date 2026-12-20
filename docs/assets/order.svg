@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="418" viewBox="0 0 1040 418" role="img" aria-labelledby="title description">
+<title id="title">Which policy retries a committed order?</title>
+<desc id="description">When the index is offline the first two trees accept a stale receipt. The third sees the commit in the journal and stops the retry.</desc>
+<style>
+text { font: 20px "IBM Plex Sans", "Segoe UI", sans-serif; fill:#152f43 }
+.heading { font-weight:600; font-size:23px }
+.caption { font-size:18px; fill:#465d70 }
+.code { font: 600 19px "IBM Plex Mono", monospace }
+.yes { fill:#086557 }
+.no { fill:#a03623 }
+</style>
+<rect width="1040" height="418" fill="#f7f9fa"/>
+<text class="heading" text-anchor="start" x="26" y="41">Order committed   /   Reply lost   /   Index offline   /   Receipt stale</text>
+<path d="M25 62H1015" stroke="#bfd1d9"/>
+<text class="caption" text-anchor="start" x="26" y="96">Policy</text>
+<text class="caption" text-anchor="start" x="256" y="96">Reads in sequence</text>
+<text class="caption" text-anchor="middle" x="790" y="96">Cost</text>
+<text class="caption" text-anchor="middle" x="922" y="96">Final state</text>
+<text class="" text-anchor="start" x="26" y="153">Outage only</text>
+<rect x="256" y="121" width="140" height="50" rx="6" fill="#e2ebf0"/>
+<text class="code" text-anchor="middle" x="326" y="152">Store 0</text>
+<text class="caption" text-anchor="middle" x="409" y="152">→</text>
+<rect x="422" y="121" width="140" height="50" rx="6" fill="#fbe7df"/>
+<text class="code" text-anchor="middle" x="492" y="152">Index off</text>
+<text class="caption" text-anchor="middle" x="575" y="152">→</text>
+<rect x="588" y="121" width="140" height="50" rx="6" fill="#e2ebf0"/>
+<text class="code" text-anchor="middle" x="658" y="152">Receipt 0</text>
+<text class="code" text-anchor="middle" x="790" y="153">5</text>
+<text class="no heading" text-anchor="middle" x="922" y="153">Duplicate</text>
+<text class="" text-anchor="start" x="26" y="231">Separate incidents</text>
+<rect x="256" y="199" width="140" height="50" rx="6" fill="#e2ebf0"/>
+<text class="code" text-anchor="middle" x="326" y="230">Receipt 0</text>
+<text class="caption" text-anchor="middle" x="409" y="230">→</text>
+<rect x="422" y="199" width="140" height="50" rx="6" fill="#e2ebf0"/>
+<text class="code" text-anchor="middle" x="492" y="230">Store 0</text>
+<text class="caption" text-anchor="middle" x="575" y="230">→</text>
+<rect x="588" y="199" width="140" height="50" rx="6" fill="#fbe7df"/>
+<text class="code" text-anchor="middle" x="658" y="230">Index off</text>
+<text class="code" text-anchor="middle" x="790" y="231">6</text>
+<text class="no heading" text-anchor="middle" x="922" y="231">Duplicate</text>
+<text class="" text-anchor="start" x="26" y="309">Joint incidents</text>
+<rect x="256" y="277" width="140" height="50" rx="6" fill="#fbe7df"/>
+<text class="code" text-anchor="middle" x="326" y="308">Index off</text>
+<text class="caption" text-anchor="middle" x="409" y="308">→</text>
+<rect x="422" y="277" width="140" height="50" rx="6" fill="#d9efe8"/>
+<text class="code" text-anchor="middle" x="492" y="308">Journal 1</text>
+<text class="code" text-anchor="middle" x="790" y="309">4</text>
+<text class="yes heading" text-anchor="middle" x="922" y="309">One order</text>
+<path d="M25 351H1015" stroke="#bfd1d9"/>
+<text class="caption" text-anchor="start" x="26" y="392">The receipt returns 0 with HTTP 200. Only the last policy asks the current journal.</text>
+</svg>

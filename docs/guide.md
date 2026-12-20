@@ -2,6 +2,19 @@
 
 Run these commands from the repository root. [Start with the dispatch lab](../README.md) or go straight to the [command reference](#language-and-commands).
 
+## Which question are you asking?
+
+| Question | Command |
+| --- | --- |
+| What must be captured before dispatch? | [preflight](preflight.md) |
+| Is the action the agent proposed permitted given the current evidence? | [assess](decisions.md) |
+| What should the application do next if any allowed action will do? | [plan](#replan-from-what-is-already-known) |
+| Would our current policy still work after an API change? | [review](review.md) |
+| Can delayed and missing answers jointly mislead our existing tree? | [check-incidents](incidents.md#check-a-saved-rule) |
+| Could a different route or a different policy fit our budget? | [diagnose](incidents.md#price-the-repair) |
+| Can we verify the action if sources fail mid-plan? | [resilience](resilience.md) |
+| Which missing observations would block a decision? | [audit](#audit-the-interface) |
+
 ## A completed task with missing output
 
 Suppose an agent must deliver a complete result, reconcile missing artifacts or wait. All it can see is whether the task completed.
@@ -94,6 +107,8 @@ Every pair has a way forward. The intersection of all three sets is empty. Dropp
 
 ## Audit the interface
 
+![When the primary receipt may lag, a working primary alone cannot resolve the job status.](assets/availability.svg)
+
 An audit asks which sets of available reads suffice for some valid policy. Each reported set is inclusion-minimal. Removing even one member makes that set insufficient. Different sets can have different prices or sizes. Use `plan` to enforce a budget.
 
 ```sh
@@ -124,6 +139,13 @@ Each `read NAME COST` declares a deterministic binary observation of the same st
 | --- | --- |
 | `review OLD NEW [--policy FILE] [--budget N] [--format FORMAT]` | [Gate the current policy and inspect a checked candidate](review.md) |
 | `check-review OLD NEW FILE [--policy FILE] [--budget N]` | Replay a JSON review with no search. Use - for stdin |
+| `assess MODEL ACTION --snapshot LABEL` | [Assess one proposal](decisions.md) with optional `--given`, `--without` and `--budget` |
+| `check-decision MODEL ACTION FILE --snapshot LABEL` | Check a decision record against the same external arguments. Only allow exits zero |
+| `preflight MODEL ACTION --budget N [--before KEY] [--failures K]` | [Minimize early read cost under a late budget](preflight.md) |
+| `check-preflight MODEL ACTION FILE --budget N [--before KEY] [--failures K]` | Replay a tree and its lower-bound certificate |
+| `diagnose MODEL ACTION SPEC [--installed KEY] [--budget N] [--overlap] [--guard-upgrades] [--format FORMAT]` | [Test the installed design and price a repair](incidents.md) |
+| `check-incidents MODEL ACTION SPEC FILE [--installed KEY] [--budget N] [--overlap]` | [Find counterexamples for a saved policy](incidents.md#check-a-saved-rule) |
+| `resilience MODEL ACTION --failures K [--budget N] [--format FORMAT]` | [Compare decision costs and emit a ternary policy](resilience.md) |
 | `audit MODEL [--given JSON]` | Enumerate minimal sufficient read sets and minimal blocking outages |
 | `check-audit MODEL FILE [--given JSON]` | Check an audit, its conflict certificates and coverage. Use - for stdin |
 | `compile MODEL [--optimal]` | A tree minimizing worst-case read cost, or an inclusion-minimal conflicting group. Add `--optimal` for a lower bound |
@@ -134,11 +156,11 @@ Each `read NAME COST` declares a deterministic binary observation of the same st
 | `compare OLD NEW` | Replay a prior policy on revised cases. Use `--policy FILE` for a saved policy or `--antt` for a counterexample |
 | `step MODEL [JSON]` | Next read or action for a feasible contract. Supply accumulated answers as integer bits |
 | `extend MODEL PROPOSAL` | Cheapest sufficient extra columns by sum of costs. Existing reads, cases and action sets must be preserved |
-| `antt MODEL` | A standalone AnTT module for the whole model or a subset selected by `--given` and `--without` |
+| `antt MODEL [--action ACTION]` | A standalone AnTT module for the whole model or a subset selected by `--given` and `--without` |
 
 For an installed CLI, run `python3 -m pip install .` and use `witnessplan`. Examples and the proof runner live in the source checkout.
 
-Exit 0 means success, including verification of a valid impossibility certificate. Exit 1 indicates an impossible compile, an insufficient extension, a stopped plan, an incompatible comparison or blocked policy review, a requested counterexample that cannot be emitted, or observations outside the model. Exit 2 indicates invalid data or invocation. Exit 3 is a search or size limit. No decision follows from a limit.
+Exit 0 means success, including verification of a valid impossibility certificate. For `assess` and `check-decision`, exit 1 covers all valid non-allow verdicts. For `preflight` and `check-preflight`, a certified impossibility exits 1. For `diagnose`, only a passing installed design exits zero. For `check-incidents`, a wrong verdict, missing branch or excessive charge exits 1. For `resilience`, exit 1 means impossible or over budget. For other commands, exit 1 indicates an impossible compile, an insufficient extension, a stopped plan, an incompatible comparison or blocked policy review, a requested counterexample that cannot be emitted, or observations outside the model. Exit 2 indicates invalid data or invocation. Exit 3 is a search or size limit. No decision follows from a limit.
 
 ## Check the compiler's output
 
@@ -148,4 +170,4 @@ python3 -m unittest -v
 python3 -m witnessplan antt examples/triangle.wp
 ```
 
-With `antt` and `antt-core` on PATH, run `python3 check_antt.py`. The optional runner creates a new cache per contract, requires both kernels, and checks that three intentionally altered certificates fail type checking. See [verification and limits](../VERIFICATION.md) for toolchain revisions and the trust boundary.
+With `antt` and `antt-core` on PATH, run `python3 check_antt.py`. The optional runner creates a new cache per contract, requires both kernels, and checks that four intentionally altered examples fail type checking. See [verification and limits](../VERIFICATION.md) for toolchain revisions and the trust boundary.

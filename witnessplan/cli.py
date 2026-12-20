@@ -9,10 +9,18 @@ from pathlib import Path
 
 from .audit_check import verify_audit
 from .check import require, verify
+from .decision_check import classification, verify_decision
+from .decisions import assess
+from .incident_audit import audit_incident_policy
+from .incidents import diagnose
+from .incident_model import overlap_incidents
 from .model import Limit, parse, restrict
 from .outages import audit
 from .planning import plan, step, verify_plan
+from .preflight import preflight
+from .preflight_check import verify_preflight
 from .reporting import render
+from .resilience import resilience
 from .reviews import review, verify_review
 from .revision import compare, extend
 from .solver import synthesize
@@ -28,6 +36,22 @@ def _arguments(argv):
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="command", required=True)
     for name, help_text in [
+        (
+            "check-incidents",
+            "Test a saved tree against the installed routes without replanning",
+        ),
+        (
+            "preflight",
+            "Find the least evidence needed before a write to permit recovery",
+        ),
+        (
+            "check-preflight",
+            "Verify a preflight tree and its lower bound without search",
+        ),
+        ("diagnose", "Check for stale or missing replies and price possible upgrades"),
+        ("resilience", "Price an action check when reads can fail without notice"),
+        ("assess", "Check one proposed action against every compatible case"),
+        ("check-decision", "Replay a decision. Only a verified allow exits zero"),
         ("review", "Review a policy change and propose a checked alternative"),
         ("check-review", "Replay a JSON review without search"),
         ("audit", "Find minimal sufficient read sets and blocking outages"),
@@ -44,7 +68,81 @@ def _arguments(argv):
     ]:
         p = sub.add_parser(name, help=help_text, description=help_text)
         p.add_argument("model", type=Path)
-        if name in ("check", "check-plan", "check-trace", "check-audit"):
+        if name in ("assess", "check-decision"):
+            p.add_argument("action", help="proposed action declared by the model")
+            p.add_argument("--snapshot", required=True)
+        if name in ("preflight", "check-preflight"):
+            p.add_argument("action", help="action to classify after dispatch")
+            p.add_argument(
+                "--before",
+                action="append",
+                default=[],
+                metavar="READ",
+                help="available only before dispatch, repeatable",
+            )
+            p.add_argument(
+                "--budget",
+                type=int,
+                required=True,
+                help="maximum recovery cost after dispatch",
+            )
+            p.add_argument(
+                "--failures",
+                type=int,
+                default=0,
+                help="number of possible failed recovery reads",
+            )
+            if name == "check-preflight":
+                p.add_argument("file", help="preflight JSON or - for stdin")
+        if name == "diagnose":
+            p.add_argument("--format", choices=("json", "antt"), default="json")
+            p.add_argument(
+                "--guard-upgrades",
+                action="store_true",
+                help="require a decision to remain possible after any further upgrades",
+            )
+        if name in ("diagnose", "check-incidents"):
+            p.add_argument("action", help="proposed action")
+            p.add_argument(
+                "--overlap",
+                action="store_true",
+                help="also combine each pure lag mode with each pure outage",
+            )
+            p.add_argument("spec", help="incident and upgrade JSON file or - for stdin")
+            p.add_argument(
+                "--installed",
+                action="append",
+                default=[],
+                metavar="READ",
+                help="already upgraded source, repeatable",
+            )
+            p.add_argument(
+                "--budget", type=int, help="worst-case per-decision read budget"
+            )
+        if name == "check-incidents":
+            p.add_argument("file", help="saved tree or planner report, or - for stdin")
+        if name == "resilience":
+            p.add_argument("action", help="proposed action declared by the model")
+            p.add_argument(
+                "--failures", type=int, required=True, help="maximum failed attempts"
+            )
+            p.add_argument(
+                "--budget",
+                type=int,
+                help="block if the hidden optimum exceeds this cost",
+            )
+            p.add_argument("--format", choices=("json", "antt"), default="json")
+        if name == "antt":
+            p.add_argument(
+                "--action", help="check the binary classifier for a proposal"
+            )
+        if name in (
+            "check",
+            "check-plan",
+            "check-trace",
+            "check-audit",
+            "check-decision",
+        ):
             p.add_argument("file", help="JSON file or - for stdin")
         if name in ("compile", "check"):
             p.add_argument(
@@ -52,13 +150,21 @@ def _arguments(argv):
                 action="store_true",
                 help="include or require a worst-cost lower bound for policies",
             )
-        if name in ("plan", "check-plan", "antt", "audit", "check-audit"):
+        if name in (
+            "assess",
+            "check-decision",
+            "plan",
+            "check-plan",
+            "antt",
+            "audit",
+            "check-audit",
+        ):
             p.add_argument(
                 "--given",
                 default="{}",
                 help="JSON object of known bits from this snapshot",
             )
-        if name in ("plan", "check-plan", "antt"):
+        if name in ("assess", "check-decision", "plan", "check-plan", "antt"):
             p.add_argument(
                 "--without",
                 action="append",
@@ -66,7 +172,7 @@ def _arguments(argv):
                 metavar="READ",
                 help="unavailable observation, repeatable",
             )
-        if name in ("plan", "check-plan"):
+        if name in ("assess", "check-decision", "plan", "check-plan"):
             p.add_argument(
                 "--budget", type=int, help="maximum additional cost on every path"
             )
@@ -174,14 +280,21 @@ def _check(args, model, evidence):
 
 
 def _emit(args, model, evidence):
-    from .antt import emit
+    from .antt import emit, proposal
 
-    subset = restrict(model, evidence, args.without)
+    original = restrict(model, evidence, args.without)
+    subset = (
+        original
+        if args.action is None
+        else restrict(classification(model, args.action), evidence, args.without)
+    )
     if not subset.cases:
         print("No matching cases. No theorem emitted.", file=sys.stderr)
         return 1
     cert = synthesize(subset)
     verify(subset, cert)
+    if args.action is not None:
+        print("-- Binary classifier for the proposed action " + args.action)
     if evidence or args.without:
         print(
             "-- Conditional model. Given "
@@ -190,7 +303,11 @@ def _emit(args, model, evidence):
             + json.dumps(sorted(args.without))
             + "."
         )
-    print(emit(subset, cert))
+    print(
+        emit(subset, cert)
+        if args.action is None
+        else proposal(original, args.action, subset, cert)
+    )
     return 0
 
 
@@ -200,6 +317,108 @@ def _run(args, model):
         if hasattr(args, "given")
         else {}
     )
+    if args.command in ("preflight", "check-preflight"):
+        params = dict(before=args.before, budget=args.budget, failures=args.failures)
+        if args.command == "check-preflight":
+            report = _load(args.file)
+            verify_preflight(model, args.action, report, **params)
+        else:
+            report = preflight(model, args.action, **params)
+            print(json.dumps(report, indent=2))
+        return int(report["status"] != "feasible")
+    if args.command in ("diagnose", "check-incidents"):
+        spec = _load(args.spec)
+        if args.overlap:
+            spec = overlap_incidents(model, args.action, spec)
+        if args.command == "check-incidents":
+            saved = _load(args.file)
+            require(type(saved) is dict)
+            tree = saved
+            if "format" in saved:
+                require(saved.get("action") == args.action)
+                if saved["format"] == "witnessplan/incidents-v1":
+                    saved = saved.get("current")
+                    require(type(saved) is dict)
+                else:
+                    require(saved["format"] == "witnessplan/resilience-v1")
+                tree = saved.get("policy")
+            audit_result = audit_incident_policy(
+                model,
+                args.action,
+                spec,
+                tree,
+                installed=args.installed,
+                budget=args.budget,
+            )
+            audit_result["overlap"] = args.overlap
+            print(json.dumps(audit_result, indent=2))
+            return int(not audit_result["passes"])
+        report = diagnose(
+            model,
+            args.action,
+            spec,
+            installed=args.installed,
+            budget=args.budget,
+            guard_upgrades=args.guard_upgrades,
+        )
+        if args.format == "antt":
+            from .resilience_antt import emit_incident
+
+            current = report["current"]
+            if current["status"] != "feasible":
+                print(
+                    "Installed design does not pass. No theorem emitted.",
+                    file=sys.stderr,
+                )
+                return 1
+            print(
+                emit_incident(
+                    model,
+                    args.action,
+                    spec,
+                    current["policy"],
+                    installed=args.installed,
+                    cost=current["cost"],
+                ),
+                end="",
+            )
+            return 0
+        report["overlap"] = args.overlap
+        print(json.dumps(report, indent=2))
+        return int(report["current"]["status"] != "feasible")
+    if args.command == "resilience":
+        report = resilience(
+            model, args.action, failures=args.failures, budget=args.budget
+        )
+        if args.format == "antt":
+            from .resilience_antt import emit_resilience
+
+            if report["status"] != "feasible":
+                print("No in-budget policy. No theorem emitted.", file=sys.stderr)
+                return 1
+            print(
+                emit_resilience(
+                    model,
+                    args.action,
+                    report["policy"],
+                    failures=args.failures,
+                    cost=report["costs"]["hidden"],
+                ),
+                end="",
+            )
+        else:
+            print(json.dumps(report, indent=2))
+        return int(report["status"] != "feasible")
+    if args.command in ("assess", "check-decision"):
+        scope = dict(snapshot=args.snapshot, without=args.without, budget=args.budget)
+        if args.command == "assess":
+            record = assess(model, args.action, evidence, **scope)
+            print(json.dumps(record, indent=2))
+            return int(record["verdict"] != "allow")
+        record = _load(args.file)
+        allowed = verify_decision(model, args.action, evidence, record, **scope)
+        print(json.dumps({"verified": "decision", "verdict": record["verdict"]}))
+        return int(not allowed)
     if args.command in ("audit", "check-audit"):
         model = restrict(model, evidence)
         if not model.cases:

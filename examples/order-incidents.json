@@ -1,0 +1,15 @@
+{
+  "incidents": {
+    "projection_lag": {"may_miss": ["legacy_index", "legacy_receipt", "journal", "new_store"]},
+    "index_offline": {"down": ["legacy_index"]},
+    "receipt_offline": {"down": ["legacy_receipt"]},
+    "journal_offline": {"down": ["journal"]},
+    "store_offline": {"down": ["new_store"]}
+  },
+  "upgrades": {
+    "legacy_index": {"setup": 2, "cost": 2, "down_in": ["index_offline"]},
+    "legacy_receipt": {"setup": 3, "cost": 2, "down_in": ["receipt_offline"]},
+    "new_store": {"setup": 4, "cost": 3, "down_in": ["store_offline"]},
+    "journal": {"setup": 9, "cost": 2, "down_in": ["journal_offline"]}
+  }
+}

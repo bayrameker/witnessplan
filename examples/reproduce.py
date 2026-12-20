@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Replay the README counterexample and verify three diagrams locally."""
+"""Replay the README counterexample and verify seven diagrams locally."""
 
 import json
 from pathlib import Path
@@ -56,7 +56,7 @@ def reproduce():
     verify_trace(MODEL, trace, snapshot=SNAPSHOT, budget=15)
     if trace != json.loads((RESULTS / "trace.json").read_text()):
         raise ValueError("outage trace changed")
-    print("Verified both audits, three diagrams and the HTTP 503 trace.")
+    print("Verified both audits, seven diagrams and the HTTP 503 trace.")
 
 
 if __name__ == "__main__":

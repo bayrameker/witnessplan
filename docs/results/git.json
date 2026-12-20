@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "unreviewed",
+    "presence_rule": false,
+    "verdict": "deny",
+    "transaction": "skipped",
+    "marker": false
+  },
+  {
+    "scenario": "stale",
+    "presence_rule": true,
+    "verdict": "deny",
+    "transaction": "skipped",
+    "marker": false
+  },
+  {
+    "scenario": "tests_failed",
+    "presence_rule": false,
+    "verdict": "deny",
+    "transaction": "skipped",
+    "marker": false
+  },
+  {
+    "scenario": "lookup_offline",
+    "presence_rule": true,
+    "verdict": "unresolved",
+    "transaction": "skipped",
+    "marker": false
+  },
+  {
+    "scenario": "approved",
+    "presence_rule": true,
+    "verdict": "allow",
+    "transaction": "created",
+    "marker": true
+  },
+  {
+    "scenario": "target_moved",
+    "presence_rule": true,
+    "verdict": "allow",
+    "transaction": "changed",
+    "marker": false
+  },
+  {
+    "scenario": "approval_revoked",
+    "presence_rule": true,
+    "verdict": "allow",
+    "transaction": "changed",
+    "marker": false
+  }
+]

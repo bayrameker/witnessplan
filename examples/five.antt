@@ -1,0 +1,207 @@
+-- Action release. Columns in order: r1 r2 r3 r4 r5
+-- At most 1 lost. Check these rows against the contract.
+data Answer : Type 0 where
+  lo : Answer
+  hi : Answer
+  lost : Answer
+data Verdict : Type 0 where
+  allow : Verdict
+  deny : Verdict
+data Run : Type 0 where
+  done : Verdict → Run
+  pay : Run → Run
+  invalid : Run
+data Fuel : Type 0 where
+  empty : Fuel
+  more : Fuel → Fuel
+
+data Within : Verdict → Run → Fuel → Type 0 where
+  ready : (v : Verdict) (n : Fuel) → Within v (done v) n
+  paid : (v : Verdict) (r : Run) (n : Fuel) → Within v r n → Within v (pay r) (more n)
+
+choose : Answer → Run → Run → Run → Run
+choose lo a b c = a
+choose hi a b c = b
+choose lost a b c = c
+
+data View : Type 0 where
+  bits : Answer → Answer → Answer → Answer → Answer → View
+data World : Type 0 where
+  w0 : World  -- p0
+  w1 : World  -- p0
+  w2 : World  -- p0
+  w3 : World  -- p0
+  w4 : World  -- p0
+  w5 : World  -- p0
+  w6 : World  -- p1
+  w7 : World  -- p1
+  w8 : World  -- p1
+  w9 : World  -- p1
+  w10 : World  -- p1
+  w11 : World  -- p1
+  w12 : World  -- p2
+  w13 : World  -- p2
+  w14 : World  -- p2
+  w15 : World  -- p2
+  w16 : World  -- p2
+  w17 : World  -- p2
+  w18 : World  -- p3
+  w19 : World  -- p3
+  w20 : World  -- p3
+  w21 : World  -- p3
+  w22 : World  -- p3
+  w23 : World  -- p3
+  w24 : World  -- n0
+  w25 : World  -- n0
+  w26 : World  -- n0
+  w27 : World  -- n0
+  w28 : World  -- n0
+  w29 : World  -- n0
+  w30 : World  -- n1
+  w31 : World  -- n1
+  w32 : World  -- n1
+  w33 : World  -- n1
+  w34 : World  -- n1
+  w35 : World  -- n1
+  w36 : World  -- n2
+  w37 : World  -- n2
+  w38 : World  -- n2
+  w39 : World  -- n2
+  w40 : World  -- n2
+  w41 : World  -- n2
+
+observe : World → View
+observe w0 = bits lo lo lo lo lo
+observe w1 = bits lost lo lo lo lo
+observe w2 = bits lo lost lo lo lo
+observe w3 = bits lo lo lost lo lo
+observe w4 = bits lo lo lo lost lo
+observe w5 = bits lo lo lo lo lost
+observe w6 = bits hi lo lo lo hi
+observe w7 = bits lost lo lo lo hi
+observe w8 = bits hi lost lo lo hi
+observe w9 = bits hi lo lost lo hi
+observe w10 = bits hi lo lo lost hi
+observe w11 = bits hi lo lo lo lost
+observe w12 = bits lo hi lo lo hi
+observe w13 = bits lost hi lo lo hi
+observe w14 = bits lo lost lo lo hi
+observe w15 = bits lo hi lost lo hi
+observe w16 = bits lo hi lo lost hi
+observe w17 = bits lo hi lo lo lost
+observe w18 = bits hi lo hi lo lo
+observe w19 = bits lost lo hi lo lo
+observe w20 = bits hi lost hi lo lo
+observe w21 = bits hi lo lost lo lo
+observe w22 = bits hi lo hi lost lo
+observe w23 = bits hi lo hi lo lost
+observe w24 = bits lo lo lo hi hi
+observe w25 = bits lost lo lo hi hi
+observe w26 = bits lo lost lo hi hi
+observe w27 = bits lo lo lost hi hi
+observe w28 = bits lo lo lo lost hi
+observe w29 = bits lo lo lo hi lost
+observe w30 = bits lo hi hi lo lo
+observe w31 = bits lost hi hi lo lo
+observe w32 = bits lo lost hi lo lo
+observe w33 = bits lo hi lost lo lo
+observe w34 = bits lo hi hi lost lo
+observe w35 = bits lo hi hi lo lost
+observe w36 = bits lo lo hi hi lo
+observe w37 = bits lost lo hi hi lo
+observe w38 = bits lo lost hi hi lo
+observe w39 = bits lo lo lost hi lo
+observe w40 = bits lo lo hi lost lo
+observe w41 = bits lo lo hi hi lost
+
+target : World → Verdict
+target w0 = allow
+target w1 = allow
+target w2 = allow
+target w3 = allow
+target w4 = allow
+target w5 = allow
+target w6 = allow
+target w7 = allow
+target w8 = allow
+target w9 = allow
+target w10 = allow
+target w11 = allow
+target w12 = allow
+target w13 = allow
+target w14 = allow
+target w15 = allow
+target w16 = allow
+target w17 = allow
+target w18 = allow
+target w19 = allow
+target w20 = allow
+target w21 = allow
+target w22 = allow
+target w23 = allow
+target w24 = deny
+target w25 = deny
+target w26 = deny
+target w27 = deny
+target w28 = deny
+target w29 = deny
+target w30 = deny
+target w31 = deny
+target w32 = deny
+target w33 = deny
+target w34 = deny
+target w35 = deny
+target w36 = deny
+target w37 = deny
+target w38 = deny
+target w39 = deny
+target w40 = deny
+target w41 = deny
+
+decide : View → Run
+decide (bits b0 b1 b2 b3 b4) = (pay (choose b3 (pay (choose b1 (done allow) (pay (choose b2 (done allow) (done deny) (pay (choose b4 (done deny) (done allow) invalid)))) (pay (choose b0 (pay (choose b2 (done allow) (done deny) invalid)) (done allow) invalid)))) (done deny) (pay (choose b0 (pay (choose b4 (pay (choose b2 (done allow) (done deny) invalid)) (pay (choose b1 (done deny) (done allow) invalid)) invalid)) (done allow) invalid))))
+
+bounded : (w : World) → Within (target w) (decide (observe w)) (more (more (more (more empty))))
+unfolding target decide observe choose
+bounded w0 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w1 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w2 = paid allow (pay (pay (pay (done allow)))) (more (more (more empty))) (paid allow (pay (pay (done allow))) (more (more empty)) (paid allow (pay (done allow)) (more empty) (paid allow (done allow) empty (ready allow empty))))
+bounded w3 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w4 = paid allow (pay (pay (pay (done allow)))) (more (more (more empty))) (paid allow (pay (pay (done allow))) (more (more empty)) (paid allow (pay (done allow)) (more empty) (paid allow (done allow) empty (ready allow empty))))
+bounded w5 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w6 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w7 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w8 = paid allow (pay (pay (done allow))) (more (more (more empty))) (paid allow (pay (done allow)) (more (more empty)) (paid allow (done allow) (more empty) (ready allow (more empty))))
+bounded w9 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w10 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w11 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w12 = paid allow (pay (pay (done allow))) (more (more (more empty))) (paid allow (pay (done allow)) (more (more empty)) (paid allow (done allow) (more empty) (ready allow (more empty))))
+bounded w13 = paid allow (pay (pay (done allow))) (more (more (more empty))) (paid allow (pay (done allow)) (more (more empty)) (paid allow (done allow) (more empty) (ready allow (more empty))))
+bounded w14 = paid allow (pay (pay (pay (done allow)))) (more (more (more empty))) (paid allow (pay (pay (done allow))) (more (more empty)) (paid allow (pay (done allow)) (more empty) (paid allow (done allow) empty (ready allow empty))))
+bounded w15 = paid allow (pay (pay (pay (done allow)))) (more (more (more empty))) (paid allow (pay (pay (done allow))) (more (more empty)) (paid allow (pay (done allow)) (more empty) (paid allow (done allow) empty (ready allow empty))))
+bounded w16 = paid allow (pay (pay (pay (done allow)))) (more (more (more empty))) (paid allow (pay (pay (done allow))) (more (more empty)) (paid allow (pay (done allow)) (more empty) (paid allow (done allow) empty (ready allow empty))))
+bounded w17 = paid allow (pay (pay (done allow))) (more (more (more empty))) (paid allow (pay (done allow)) (more (more empty)) (paid allow (done allow) (more empty) (ready allow (more empty))))
+bounded w18 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w19 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w20 = paid allow (pay (pay (done allow))) (more (more (more empty))) (paid allow (pay (done allow)) (more (more empty)) (paid allow (done allow) (more empty) (ready allow (more empty))))
+bounded w21 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w22 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w23 = paid allow (pay (done allow)) (more (more (more empty))) (paid allow (done allow) (more (more empty)) (ready allow (more (more empty))))
+bounded w24 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w25 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w26 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w27 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w28 = paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty))))
+bounded w29 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w30 = paid deny (pay (pay (done deny))) (more (more (more empty))) (paid deny (pay (done deny)) (more (more empty)) (paid deny (done deny) (more empty) (ready deny (more empty))))
+bounded w31 = paid deny (pay (pay (done deny))) (more (more (more empty))) (paid deny (pay (done deny)) (more (more empty)) (paid deny (done deny) (more empty) (ready deny (more empty))))
+bounded w32 = paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty))))
+bounded w33 = paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty))))
+bounded w34 = paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty))))
+bounded w35 = paid deny (pay (pay (done deny))) (more (more (more empty))) (paid deny (pay (done deny)) (more (more empty)) (paid deny (done deny) (more empty) (ready deny (more empty))))
+bounded w36 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w37 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w38 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w39 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))
+bounded w40 = paid deny (pay (pay (pay (done deny)))) (more (more (more empty))) (paid deny (pay (pay (done deny))) (more (more empty)) (paid deny (pay (done deny)) (more empty) (paid deny (done deny) empty (ready deny empty))))
+bounded w41 = paid deny (done deny) (more (more (more empty))) (ready deny (more (more (more empty))))

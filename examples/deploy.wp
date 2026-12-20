@@ -1,0 +1,13 @@
+# A proposed deployment concerns one immutable revision.
+# All evidence must refer to the same operation and revision.
+# approval_matches means a valid approval for the exact target revision.
+read tests_passed 1
+read approval_seen 1
+read approval_matches 3
+
+case failed_unreviewed 000 -> hold
+case failed_stale      010 -> hold
+case failed_approved   011 -> hold
+case unreviewed        100 -> hold
+case stale             110 -> hold
+case approved          111 -> hold deploy

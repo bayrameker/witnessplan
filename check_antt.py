@@ -64,7 +64,7 @@ def fail(log):
 
 
 def check_availability():
-    """Type-check every node in the README availability diagram."""
+    """Type-check every node in the availability diagram."""
     for name in ("dispatch", "dispatch_stale"):
         model = parse((ROOT / "examples" / (name + ".wp")).read_text(encoding="utf-8"))
         subset = restrict(model, {"lookup_hit": 0, "attempt_closed": 1})
@@ -80,6 +80,120 @@ def check_availability():
             print(f"{name} {visible.reads} {theorem}  both kernels passed")
 
 
+def check_proposals():
+    """Check exact allow/deny membership and failure when one read is hidden."""
+    known = {"tests_passed": 1, "approval_seen": 1}
+    for action, given, hidden in [
+        ("hold", {}, False),
+        ("deploy", {}, False),
+        ("deploy", known, False),
+        ("deploy", dict(known, approval_matches=1), False),
+        ("deploy", dict(known, approval_matches=0), False),
+        ("deploy", known, True),
+    ]:
+        cmd = [
+            sys.executable,
+            str(ROOT / "witnessplan.py"),
+            "antt",
+            str(ROOT / "examples/deploy.wp"),
+            "--action",
+            action,
+            "--given",
+            json.dumps(given),
+        ]
+        if hidden:
+            cmd.extend(["--without", "approval_matches"])
+        code = subprocess.check_output(cmd, text=True)
+        theorem = "impossible" if hidden else "exact"
+        check(code, theorem)
+        print(f"proposal {action} {theorem}  both kernels passed")
+        if action == "deploy" and given == known and not hidden:
+            if code != (ROOT / "examples/deploy.antt").read_text(encoding="utf-8"):
+                fail("deployment proof is out of sync")
+            altered = code.replace(
+                "  permit0n1 :",
+                "  unexpected : Permitted w_stale c_deploy\n  permit0n1 :",
+            )
+            check(altered, "exact", "MissingCases")
+            print("Rejected a forged stale approval")
+
+
+def check_resilience():
+    cmd = [
+        sys.executable,
+        str(ROOT / "witnessplan.py"),
+        "resilience",
+        str(ROOT / "examples/five.wp"),
+        "release",
+        "--failures",
+        "1",
+        "--budget",
+        "4",
+        "--format",
+        "antt",
+    ]
+    code = subprocess.check_output(cmd, text=True)
+    if code != (ROOT / "examples/five.antt").read_text(encoding="utf-8"):
+        fail("resilience proof is out of sync")
+    from examples.five_bounds import generate
+
+    code += generate(code)
+    for name in (
+        "bounded",
+        "noThree",
+        "noFourFrom1",
+        "noFourFrom2",
+        "noFourFrom3",
+        "noFourFrom5",
+        "noOneIntact",
+        "noTwoFrom1Intact",
+        "noTwoFrom4Intact",
+        "noTwoFrom5Intact",
+        "twoFrom2",
+        "twoFrom3",
+    ):
+        check(code, name)
+        print(f"five reads, 42 scenarios, {name}  both kernels passed")
+    for source, altered in [
+        ("target w0 = allow", "target w0 = deny"),
+        ("(more (more (more (more empty))))", "(more (more (more empty)))"),
+        ("choose lost a b c = c", "choose lost a b c = a"),
+        ("select lost a b c = c", "select lost a b c = a"),
+    ]:
+        check(code.replace(source, altered, 1), "bounded", "TypeMismatch")
+    print("Rejected changed verdict, reduced fuel and two failure-as-zero mutations")
+
+
+def check_incident():
+    args = [
+        sys.executable,
+        str(ROOT / "witnessplan.py"),
+        "diagnose",
+        str(ROOT / "examples/order.wp"),
+        "retry",
+        str(ROOT / "examples/order-incidents.json"),
+        "--overlap",
+        "--budget",
+        "7",
+        "--format",
+        "antt",
+    ]
+    for key in ("legacy_index", "journal", "new_store"):
+        args.extend(["--installed", key])
+    code = subprocess.check_output(args, text=True)
+    if code != (ROOT / "examples/order.antt").read_text(encoding="utf-8"):
+        fail("order proof is out of sync")
+    check(code, "bounded")
+    for old, new in (
+        ("target w0 = allow", "target w0 = deny"),
+        ("choose lost a b c = c", "choose lost a b c = a"),
+        ("(more (more empty))", "(more empty)"),
+    ):
+        check(code.replace(old, new, 1), "bounded", "TypeMismatch")
+    print("order policy, 72 scenarios, seven units  both kernels passed")
+    print("Rejected changed target, outage-as-zero and reduced fuel")
+
+
 def main():
     files = [Path(s) for s in sys.argv[1:]] or sorted((ROOT / "examples").glob("*.wp"))
     for source in files:
@@ -91,6 +205,9 @@ def main():
         check(code, theorem)
         print(f"{source.name}  {theorem}  both kernels passed")
     if len(sys.argv) == 1:
+        check_proposals()
+        check_resilience()
+        check_incident()
         check_availability()
         for name, given, hidden, theorem in (
             (
@@ -157,7 +274,7 @@ def main():
             "regression",
             "MissingCases",
         )
-        print("Rejected all three altered certificates")
+        print("Rejected three altered policy and regression examples")
         revised = subprocess.check_output(
             [
                 sys.executable,
