@@ -1,0 +1,178 @@
+{
+  "format": "witnessplan/trace-v1",
+  "snapshot": "job-7.v1",
+  "budget": 15,
+  "reports": [
+    {
+      "next": {
+        "read": "attempt_closed"
+      },
+      "remaining_cases": 4,
+      "remaining_reads": [
+        "lookup_hit",
+        "attempt_closed",
+        "receipt_exists",
+        "audit_receipt"
+      ],
+      "certificate": {
+        "status": "policy",
+        "worst_cost": 6,
+        "tree": {
+          "read": "attempt_closed",
+          "0": {
+            "act": "wait"
+          },
+          "1": {
+            "read": "receipt_exists",
+            "0": {
+              "act": "retry"
+            },
+            "1": {
+              "act": "use_receipt"
+            }
+          }
+        },
+        "lower_bound": {
+          "6": {
+            "bound": 4,
+            "answers": {}
+          },
+          "c": {
+            "bound": 2,
+            "answers": {}
+          },
+          "e": {
+            "bound": 6,
+            "answers": {
+              "attempt_closed": 1,
+              "receipt_exists": 0
+            }
+          },
+          "7": {
+            "bound": 4,
+            "answers": {
+              "lookup_hit": 0
+            }
+          },
+          "f": {
+            "bound": 6,
+            "answers": {
+              "lookup_hit": 0,
+              "attempt_closed": 1,
+              "receipt_exists": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "next": {
+        "read": "receipt_exists"
+      },
+      "remaining_cases": 3,
+      "remaining_reads": [
+        "lookup_hit",
+        "receipt_exists",
+        "audit_receipt"
+      ],
+      "certificate": {
+        "status": "policy",
+        "worst_cost": 4,
+        "tree": {
+          "read": "receipt_exists",
+          "0": {
+            "act": "retry"
+          },
+          "1": {
+            "act": "use_receipt"
+          }
+        },
+        "lower_bound": {
+          "6": {
+            "bound": 4,
+            "answers": {}
+          },
+          "7": {
+            "bound": 4,
+            "answers": {
+              "lookup_hit": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "next": {
+        "read": "audit_receipt"
+      },
+      "remaining_cases": 3,
+      "remaining_reads": [
+        "lookup_hit",
+        "audit_receipt"
+      ],
+      "certificate": {
+        "status": "policy",
+        "worst_cost": 9,
+        "tree": {
+          "read": "audit_receipt",
+          "0": {
+            "act": "retry"
+          },
+          "1": {
+            "act": "use_receipt"
+          }
+        },
+        "lower_bound": {
+          "6": {
+            "bound": 9,
+            "answers": {}
+          },
+          "7": {
+            "bound": 9,
+            "answers": {
+              "lookup_hit": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "next": {
+        "act": "use_receipt"
+      },
+      "remaining_cases": 2,
+      "remaining_reads": [
+        "lookup_hit"
+      ],
+      "certificate": {
+        "status": "policy",
+        "worst_cost": 0,
+        "tree": {
+          "act": "use_receipt"
+        },
+        "lower_bound": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "read": "attempt_closed",
+      "snapshot": "job-7.v1",
+      "value": 1
+    },
+    {
+      "read": "receipt_exists",
+      "snapshot": "job-7.v1",
+      "value": null
+    },
+    {
+      "read": "audit_receipt",
+      "snapshot": "job-7.v1",
+      "value": 1
+    }
+  ],
+  "spent": 15,
+  "next": {
+    "act": "use_receipt"
+  }
+}

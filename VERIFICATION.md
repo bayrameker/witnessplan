@@ -10,7 +10,7 @@ A conflict certificate lists worlds in one group. Removing redundant rows until 
 
 ## Two different cost questions
 
-For an unresolved set S, a read q splits it into S0 and S1. The minimum worst-case cost is zero if there is already a shared action. Otherwise it is the minimum over splitting reads of:
+For an unresolved set S, a read q splits it into S0 and S1. The minimum worst-case cost is zero if there is already a shared action. Otherwise it is the minimum over splitting reads of the following expression.
 
 ```text
 cost(q) + max(value(S0), value(S1))
@@ -42,7 +42,7 @@ Both toolchains were built independently on Linux using the pinned Rust nightly,
 | [Anthropic Rattle](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt) | 3237c1496 |
 | [Open Rattle](https://github.com/openrattleorg/rattle/tree/d674e0c42f199caa71c2902a4118d46e333d5c2a/antt) | d674e0c42 |
 
-From the selected checkout's antt directory, build with `cargo build --locked -p antt -p antt-core`. Put that checkout's target/debug directory on PATH. From WitnessPlan run:
+From the selected checkout's antt directory, build with `cargo build --locked -p antt -p antt-core`. Put that checkout's target/debug directory on PATH. Run the following checks from WitnessPlan.
 
 ```sh
 python3 check_antt.py
@@ -50,7 +50,7 @@ python3 check_antt.py examples/triangle.wp
 (cd proof && ANTT_NO_PROJECT_YAML=1 antt check --no-cache src)
 ```
 
-Each toolchain accepted eight policies and three impossibility results for the full examples, four conditional modules and one regression module using both kernels. Both surface checkers rejected an altered decision branch, an altered observation table and an altered counterexample. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
+Each toolchain accepted nine policies and three impossibility results for the full examples, five conditional modules and two regression modules using both kernels. Both surface checkers rejected an altered decision branch, an altered observation table and an altered counterexample. The altered observation table invalidates the displayed proof term. Recompiling a different model might still produce a different valid impossibility proof.
 
 For manual review, place the output of the antt command in src/Lib.antt in a disposable copy of the proof project. Run `antt check src` with a fresh ANTT_CACHE_DIR. Then use `antt-core --kernel both --show witness.sound "$ANTT_CACHE_DIR"` or substitute witness.impossible. Follow upstream guidance and use trusted local inputs and isolated caches.
 
@@ -80,3 +80,9 @@ The scoped report does not authenticate its origin. Replaying a report asks whet
 `compare` validates the supplied policy on the original contract, or synthesizes one if none is supplied. Every new row follows the original tree using read names, even if columns have moved. A missing read matters only if a path reaches it. Replayed cost uses updated prices and is unavailable if any path is incomplete. A compatible result means each selected action is permitted. It does not imply cost optimality or require the original branches to remain reachable.
 
 For a disallowed action, `compare --antt` requires all original columns. The emitted module keeps the original `sound` theorem and defines the first failing view and revised action relation. The theorem `regression : RevisedAllowed (decide revised) → Void` rules out that specific old decision. It does not rule out a different policy. A missing column alone is insufficient to emit such a proof.
+
+## Session replay
+
+The [session checker](witnessplan_session.py) applies the plan checker before consuming each event. Each selected read belongs to the remaining columns and is removed after one attempt. Its cost cannot exceed the remaining budget because the verified tree fits that budget. A valid bit restricts the rows. Unavailability removes only the column. A changed label ends the session before the value can enter the evidence. A complete trace therefore has at most one attempt per declared read.
+
+The [session tests](test_session.py) enumerate 4 dispatch cases × 16 outage masks × 17 budgets, including zero. For each of these 1,088 runs the test checks spend, uniqueness and the permitted actions of every row consistent with the successful reads. Separate cases alter the transcript, change the snapshot and disable synthesis during replay. The [HTTP experiments](docs/experiments.md) test the observation assumptions separately. The AnTT checks cover the finite policies, conflicts and regression examples. Session execution and the HTTP adapters remain outside those proofs.

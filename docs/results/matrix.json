@@ -1,0 +1,50 @@
+{
+  "repeats": 20,
+  "scenarios": [
+    "delayed_index",
+    "never_accepted",
+    "still_in_flight"
+  ],
+  "rows_per_trial": {
+    "retry": [
+      2,
+      1,
+      2
+    ],
+    "skip": [
+      1,
+      0,
+      1
+    ],
+    "keyed": [
+      1,
+      1,
+      1
+    ],
+    "plan": [
+      1,
+      1,
+      1
+    ]
+  },
+  "stale_receipt": {
+    "original": {
+      "rows": 2,
+      "action": "retry",
+      "spent": 6,
+      "reads": [
+        "attempt_closed",
+        "receipt_exists"
+      ]
+    },
+    "revised": {
+      "rows": 1,
+      "action": "use_receipt",
+      "spent": 11,
+      "reads": [
+        "attempt_closed",
+        "audit_receipt"
+      ]
+    }
+  }
+}

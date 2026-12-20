@@ -365,6 +365,7 @@ def _arguments(argv):
         ("check", "Replay a policy or impossibility certificate"),
         ("plan", "Choose a next step from current evidence and remaining budget"),
         ("check-plan", "Replay a plan against independently supplied evidence"),
+        ("check-trace", "Replay a complete read session without search"),
         ("step", "Follow the original policy from the root"),
         ("compare", "Test an old policy on a revised contract"),
         ("extend", "Select sufficient additional reads"),
@@ -372,7 +373,7 @@ def _arguments(argv):
     ]:
         p = sub.add_parser(name, help=help_text, description=help_text)
         p.add_argument("model", type=Path)
-        if name in ("check", "check-plan"):
+        if name in ("check", "check-plan", "check-trace"):
             p.add_argument("file", help="JSON file or - for stdin")
         if name in ("compile", "check"):
             p.add_argument(
@@ -397,6 +398,9 @@ def _arguments(argv):
             p.add_argument(
                 "--budget", type=int, help="maximum additional cost on every path"
             )
+        if name == "check-trace":
+            p.add_argument("--snapshot", required=True)
+            p.add_argument("--budget", type=int, required=True)
         if name == "step":
             p.add_argument("answers", nargs="?", default="{}")
         if name == "compare":
@@ -449,14 +453,21 @@ def main(argv=None):
             return int(result["status"] == "insufficient")
         if args.command in ("plan", "check-plan", "antt"):
             evidence = json.loads(args.given, object_pairs_hook=unique)
-        if args.command in ("check", "check-plan"):
+        if args.command in ("check", "check-plan", "check-trace"):
             raw = (
                 sys.stdin.read()
                 if args.file == "-"
                 else Path(args.file).read_text(encoding="utf-8")
             )
             cert = json.loads(raw, object_pairs_hook=unique)
-            if args.command == "check-plan":
+            if args.command == "check-trace":
+                from witnessplan_session import verify_trace
+
+                decision = verify_trace(
+                    model, cert, snapshot=args.snapshot, budget=args.budget
+                )
+                print(json.dumps({"verified": "trace", "next": decision}))
+            elif args.command == "check-plan":
                 verify_plan(
                     model, cert, evidence, without=args.without, budget=args.budget
                 )

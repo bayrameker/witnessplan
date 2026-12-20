@@ -74,6 +74,12 @@ def main():
         print(f"{source.name}  {theorem}  both kernels passed")
     if len(sys.argv) == 1:
         for name, given, hidden, theorem in (
+            (
+                "dispatch_stale",
+                {"attempt_closed": 1, "receipt_exists": 0},
+                ["audit_receipt"],
+                "impossible",
+            ),
             ("blind", {"completed": 0}, [], "sound"),
             ("blind", {"completed": 1}, [], "impossible"),
             ("dispatch", {"lookup_hit": 0}, ["receipt_exists"], "sound"),
@@ -133,6 +139,19 @@ def main():
             "MissingCases",
         )
         print("Rejected all three altered certificates")
+        revised = subprocess.check_output(
+            [
+                sys.executable,
+                str(ROOT / "witnessplan.py"),
+                "compare",
+                str(ROOT / "examples/dispatch.wp"),
+                str(ROOT / "examples/dispatch_stale.wp"),
+                "--antt",
+            ],
+            text=True,
+        )
+        check(revised, "regression")
+        print("stale receipt regression  both kernels passed")
 
 
 if __name__ == "__main__":

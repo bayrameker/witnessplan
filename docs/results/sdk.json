@@ -1,0 +1,94 @@
+{
+  "versions": {
+    "openai-agents": "0.28.0",
+    "langgraph": "1.3.5",
+    "langchain-core": "1.9.5",
+    "httpx": "0.29.0"
+  },
+  "trials": [
+    {
+      "sdk": "langgraph",
+      "guarded": false,
+      "scenario": "delayed_index",
+      "rows": 2,
+      "posts": 2
+    },
+    {
+      "sdk": "langgraph",
+      "guarded": false,
+      "scenario": "never_accepted",
+      "rows": 1,
+      "posts": 2
+    },
+    {
+      "sdk": "langgraph",
+      "guarded": false,
+      "scenario": "still_in_flight",
+      "rows": 2,
+      "posts": 2
+    },
+    {
+      "sdk": "langgraph",
+      "guarded": true,
+      "scenario": "delayed_index",
+      "rows": 1,
+      "posts": 1
+    },
+    {
+      "sdk": "langgraph",
+      "guarded": true,
+      "scenario": "never_accepted",
+      "rows": 1,
+      "posts": 2
+    },
+    {
+      "sdk": "langgraph",
+      "guarded": true,
+      "scenario": "still_in_flight",
+      "rows": 1,
+      "posts": 1
+    },
+    {
+      "sdk": "openai-agents",
+      "guarded": false,
+      "scenario": "delayed_index",
+      "rows": 2,
+      "posts": 2
+    },
+    {
+      "sdk": "openai-agents",
+      "guarded": false,
+      "scenario": "never_accepted",
+      "rows": 1,
+      "posts": 2
+    },
+    {
+      "sdk": "openai-agents",
+      "guarded": false,
+      "scenario": "still_in_flight",
+      "rows": 2,
+      "posts": 2
+    },
+    {
+      "sdk": "openai-agents",
+      "guarded": true,
+      "scenario": "delayed_index",
+      "rows": 1,
+      "posts": 1
+    },
+    {
+      "sdk": "openai-agents",
+      "guarded": true,
+      "scenario": "never_accepted",
+      "rows": 1,
+      "posts": 2
+    },
+    {
+      "sdk": "openai-agents",
+      "guarded": true,
+      "scenario": "still_in_flight",
+      "rows": 1,
+      "posts": 1
+    }
+  ]
+}

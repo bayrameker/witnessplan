@@ -1,0 +1,12 @@
+# A primary receipt can be late even after the attempt closes.
+# Only the audit ledger is complete for a closed attempt.
+read lookup_hit 1
+read attempt_closed 2
+read receipt_exists 4
+read audit_receipt 9
+
+case acknowledged 1111 -> use_receipt
+case delayed_index 0111 -> use_receipt
+case never_accepted 0100 -> retry
+case still_in_flight 0000 -> wait
+case stale_receipt 0101 -> use_receipt
